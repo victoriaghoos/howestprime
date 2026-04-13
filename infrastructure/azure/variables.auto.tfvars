@@ -1,0 +1,28 @@
+location = "francecentral"
+
+resource_names = {
+  azurerm_resource_group_howestprime     = "howestprime-wide-p-arg"
+  azurerm_key_vault_howestprime          = "howestprime-wide-p-kv"
+  azurerm_container_registry_howestprime = "howestprimewidepcr"
+  cloudamqp_instance_howestprime         = "howestprime-wide-p-mb"
+  azurerm_log_analytics_workspace_howestprime = "howestprime-wide-p-law"
+  azurerm_container_app_environment_howestprime = "howestprime-wide-p-ace"
+  azurerm_user_assigned_identity_keyvaultreader = "howestprime-wide-p-mi-keyvaultreader"
+  azurerm_postgresql_flexible_server_movies = "howestprime-movies-p-psql"
+  azurerm_cosmosdb_account_ticketing        = "howestprime-ticketing-p-cosmos"
+}
+
+resource_login_names = {
+  howestprime_microservice_movies_db    = "movies_db_user"
+  howestprime_microservice_ticketing_db = "ticketing_db_user"
+}
+
+howestprime_allowed_ip_ranges = [
+  {
+    name             = "allow_all"
+    start_ip_address = "0.0.0.0"
+    end_ip_address   = "255.255.255.255"
+  }
+]
+
+github_organization = "victoriamarinus"
