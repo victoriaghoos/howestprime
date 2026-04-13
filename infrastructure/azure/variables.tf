@@ -1,16 +1,40 @@
 # --- Basis Azure authenticatie ---
-variable "howestprime_subscription_id" { type = string }
-variable "howestprime_tenant_id" { type = string }
-variable "service_principal_terraform_client_id" { type = string }
-variable "service_principal_terraform_secret" { type = string, sensitive = true }
-variable "service_principal_terraform_sp_id" { type = string }
+variable "howestprime_subscription_id" { 
+  type = string 
+}
+
+variable "howestprime_tenant_id" { 
+  type = string 
+}
+
+variable "service_principal_terraform_client_id" { 
+  type = string 
+}
+
+variable "service_principal_terraform_secret" { 
+  type      = string
+  sensitive = true 
+}
+
+variable "service_principal_terraform_sp_id" { 
+  type = string 
+}
 
 # --- Algemene project configuratie ---
-variable "location" { type = string; default = "francecentral" }
-variable "resource_names" { type = map(string) }
+variable "location" { 
+  type    = string
+  default = "francecentral" 
+}
+
+variable "resource_names" { 
+  type = map(string) 
+}
 
 # --- Database configuratie ---
-variable "resource_login_names" { type = map(string) }
+variable "resource_login_names" { 
+  type = map(string) 
+}
+
 variable "howestprime_allowed_ip_ranges" {
   type = list(object({
     name             = string
@@ -20,8 +44,17 @@ variable "howestprime_allowed_ip_ranges" {
 }
 
 # --- CloudAMQP (Message Broker) ---
-variable "cloudamqp_api_token" { type = string, sensitive = true }
+variable "cloudamqp_api_token" { 
+  type      = string
+  sensitive = true 
+}
 
 # --- GitHub configuratie ---
-variable "github_token" { type = string, sensitive = true }
-variable "github_organization" { type = string }
+variable "github_token" { 
+  type      = string
+  sensitive = true 
+}
+
+variable "github_organization" { 
+  type = string 
+}
