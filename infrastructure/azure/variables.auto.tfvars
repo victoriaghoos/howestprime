@@ -2,7 +2,7 @@ location = "francecentral"
 
 resource_names = {
   azurerm_resource_group_howestprime     = "howestprime-wide-p-arg"
-  azurerm_key_vault_howestprime          = "howestprime-wide-p-kv"
+  azurerm_key_vault_howestprime          = "howestprime-wide-p-kv-vm"
   azurerm_container_registry_howestprime = "howestprimewidepcr"
   cloudamqp_instance_howestprime         = "howestprime-wide-p-mb"
   azurerm_log_analytics_workspace_howestprime = "howestprime-wide-p-law"
