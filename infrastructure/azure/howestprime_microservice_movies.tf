@@ -10,8 +10,11 @@ resource "azurerm_key_vault_secret" "movies_db_password" {
   name         = "movies-db-password"
   value        = random_password.movies_db_password.result
   key_vault_id = azurerm_key_vault.howestprime.id
-  
-  depends_on = [azurerm_key_vault.howestprime]
+  depends_on = [
+    azurerm_key_vault.howestprime,
+    azurerm_postgresql_flexible_server.movies,
+    azurerm_postgresql_flexible_server_database.movies
+  ]
 }
 
 # 3. De PostgreSQL server
@@ -27,6 +30,11 @@ resource "azurerm_postgresql_flexible_server" "movies" {
   
   administrator_login    = var.resource_login_names["howestprime_microservice_movies_db"]
   administrator_password = random_password.movies_db_password.result
+
+  # Lifecycle toegevoegd om zone recreation te voorkomen
+  lifecycle {
+    ignore_changes = [zone]
+  }
 }
 
 # 4. De database zelf in die server
