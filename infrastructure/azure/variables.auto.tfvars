@@ -12,6 +12,8 @@ resource_names = {
   azurerm_cosmosdb_account_ticketing        = "howestprime-ticketing-p-cosmos"
   azurerm_service_plan_backoffice    = "howestprime-backoffice-p-plan"
   azurerm_linux_web_app_backoffice   = "howestprime-backoffice-p-webapp"
+  azurerm_service_plan_webapp   = "howestprime-webapp-p-plan"
+  azurerm_linux_web_app_webapp  = "howestprime-webapp-p-web"
 }
 
 resource_login_names = {
