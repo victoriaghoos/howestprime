@@ -25,4 +25,4 @@ howestprime_allowed_ip_ranges = [
   }
 ]
 
-github_organization = "victoriamarinus"
+github_organization = "Howest-TI-Project-BnD"
