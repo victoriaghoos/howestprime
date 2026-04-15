@@ -8,7 +8,7 @@ resource_names = {
   azurerm_log_analytics_workspace_howestprime = "howestprime-wide-p-law"
   azurerm_container_app_environment_howestprime = "howestprime-wide-p-ace"
   azurerm_user_assigned_identity_keyvaultreader = "howestprime-wide-p-mi-keyvaultreader"
-  azurerm_postgresql_flexible_server_movies = "howestprime-movies-p-psql"
+  azurerm_postgresql_flexible_server_movies = "howestprime-movies-p-psql-vm"
   azurerm_cosmosdb_account_ticketing        = "howestprime-ticketing-p-cosmos"
 }
 
