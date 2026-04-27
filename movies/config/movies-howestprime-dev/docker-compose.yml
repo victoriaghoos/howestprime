@@ -10,7 +10,7 @@ volumes:
 
 services:
   movies-db.howestprime.dev:
-    image: postgres
+    image: postgres:16
     env_file:
       - .movies-db.howestprime.dev.env
     volumes:
