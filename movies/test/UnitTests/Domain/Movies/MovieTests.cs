@@ -1,7 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using Xunit;
 using Howestprime.Movies.Domain.Movies;
 using Howestprime.Movies.Domain.Movies.ValueObjects;
 using Howestprime.Movies.Domain.Movies.Events;
@@ -30,6 +26,12 @@ public class MovieTests
         Assert.NotNull(movie);
         Assert.Equal(description, movie.Description);
         Assert.Equal(releaseYear, movie.ReleaseYear);
+        Assert.Equal(title, movie.Title);
+        Assert.Equal(duration, movie.Duration);
+        Assert.Equal(ageRating, movie.AgeRating);
+        Assert.Equal(posterUrl, movie.PosterUrl);
+        Assert.Equal(genres, movie.Genres);
+        Assert.Equal(actors, movie.Actors);
         
         // Controle of events correct zijn toegevoegd
         Assert.Single(movie.DomainEvents);
@@ -39,6 +41,7 @@ public class MovieTests
         // Controleer of de lijsten correct zijn omgezet
         Assert.Equal("Sci-Fi, Action", domainEvent.Genres); 
         Assert.Equal("Keanu Reeves, Laurence Fishburne", domainEvent.Actors);
+        movie.ValidateState();
     }
 
     [Theory]
