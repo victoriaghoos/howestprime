@@ -88,6 +88,6 @@ public class RegisterMovieTests
         var savedMovie = fakeRepository.SavedMovies.First(); 
         
         Assert.Equal("The Matrix", savedMovie.Title.Value);
-        Assert.Equal(1999, savedMovie.ReleaseYear);
+        Assert.Equal(1999, savedMovie.ReleaseYear.Value); 
     }
 }
