@@ -53,7 +53,7 @@ public class Movie : AggregateRoot<MovieId>
         Asserts.EnsureNotEmpty(description);
 
         var movie = new Movie(
-            new MovieId(Guid.NewGuid()),
+            EntityId.New<MovieId>(),
             title,
             description,
             duration,
