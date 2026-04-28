@@ -20,10 +20,11 @@ public sealed class RegisterMovie(IUnitOfWork unitOfWork, ILogger<RegisterMovie>
 {
     public async Task<string> Execute(RegisterMovieInput input)
     {
-        logger.LogInformation("Start registreren van nieuwe film: {Title}", input.Title);
+        logger.LogInformation("Start registering new movie: {Title}", input.Title);
 
         var title = MovieTitle.Create(input.Title);
         var duration = MovieDuration.Create(input.Duration);
+        var releaseYear = ReleaseYear.Create(input.ReleaseYear);
         var ageRating = AgeRating.Create(input.AgeRating);
         var posterUrl = PosterUrl.Create(input.PosterUrl);
         var genres = input.Genres.Select(Genre.Create).ToList();
@@ -33,7 +34,7 @@ public sealed class RegisterMovie(IUnitOfWork unitOfWork, ILogger<RegisterMovie>
             title,
             input.Description,
             duration,
-            input.ReleaseYear,
+            releaseYear,
             ageRating,
             posterUrl,
             genres,
