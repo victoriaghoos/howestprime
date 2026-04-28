@@ -1,0 +1,50 @@
+using Microsoft.Extensions.Logging;
+using Howestprime.Movies.Application.Contracts.Ports;
+using Howestprime.Movies.Domain.Movies;
+using Howestprime.Movies.Domain.Movies.ValueObjects;
+
+namespace Howestprime.Movies.Application.Movies;
+
+public sealed record RegisterMovieInput(
+    string Title,
+    string Description,
+    int Duration,
+    int ReleaseYear,
+    List<string> Genres,
+    List<string> Actors,
+    int AgeRating,
+    string PosterUrl
+);
+
+public sealed class RegisterMovie(IUnitOfWork unitOfWork, ILogger<RegisterMovie> logger) : IUseCase<RegisterMovieInput, string>
+{
+    public async Task<string> Execute(RegisterMovieInput input)
+    {
+        logger.LogInformation("Start registreren van nieuwe film: {Title}", input.Title);
+
+        var title = MovieTitle.Create(input.Title);
+        var duration = MovieDuration.Create(input.Duration);
+        var ageRating = AgeRating.Create(input.AgeRating);
+        var posterUrl = PosterUrl.Create(input.PosterUrl);
+        var genres = input.Genres.Select(Genre.Create).ToList();
+        var actors = input.Actors.Select(Actor.Create).ToList();
+
+        var movie = Movie.Create(
+            title,
+            input.Description,
+            duration,
+            input.ReleaseYear,
+            ageRating,
+            posterUrl,
+            genres,
+            actors
+        );
+
+        await unitOfWork.Save<IMoviesRepository>(movie);
+        await unitOfWork.Do();
+
+        logger.LogInformation("Movie {Title} succesfully registered with ID: {MovieId}", input.Title, movie.Id.Value);
+
+        return movie.Id.Value.ToString();
+    }
+}
