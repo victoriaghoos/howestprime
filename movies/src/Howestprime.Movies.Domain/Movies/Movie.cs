@@ -11,14 +11,14 @@ public readonly record struct MovieId(Guid Value) : IEntityId;
 
 public class Movie : AggregateRoot<MovieId>
 {
-    public MovieTitle Title { get; private set; }
-    public string Description { get; private set; }
-    public MovieDuration Duration { get; private set; }
+    public MovieTitle Title { get; private set; } = default!;
+    public string Description { get; private set; } = default!;
+    public MovieDuration Duration { get; private set; } = default!;
     public int ReleaseYear { get; private set; }
-    public AgeRating AgeRating { get; private set; }
-    public PosterUrl PosterUrl { get; private set; }
-    public IReadOnlyList<Genre> Genres { get; private set; }
-    public IReadOnlyList<Actor> Actors { get; private set; }
+    public AgeRating AgeRating { get; private set; } = default!;
+    public PosterUrl PosterUrl { get; private set; } = default!;
+    public IReadOnlyList<Genre> Genres { get; private set; } = default!;
+    public IReadOnlyList<Actor> Actors { get; private set; } = default!;
 
     private Movie() : base(default) { }
 
