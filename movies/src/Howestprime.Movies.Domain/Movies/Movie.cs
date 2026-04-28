@@ -11,7 +11,7 @@ public class Movie : AggregateRoot<MovieId>
     public MovieTitle Title { get; private set; } = default!;
     public string Description { get; private set; } = default!;
     public MovieDuration Duration { get; private set; } = default!;
-    public int ReleaseYear { get; private set; }
+    public ReleaseYear ReleaseYear { get; private set; }
     public AgeRating AgeRating { get; private set; } = default!;
     public PosterUrl PosterUrl { get; private set; } = default!;
     public IReadOnlyList<Genre> Genres { get; private set; } = default!;
@@ -24,7 +24,7 @@ public class Movie : AggregateRoot<MovieId>
         MovieTitle title,
         string description,
         MovieDuration duration,
-        int releaseYear,
+        ReleaseYear releaseYear,
         AgeRating ageRating,
         PosterUrl posterUrl,
         IReadOnlyList<Genre> genres,
@@ -44,18 +44,13 @@ public class Movie : AggregateRoot<MovieId>
         MovieTitle title,
         string description,
         MovieDuration duration,
-        int releaseYear,
+        ReleaseYear releaseYear,
         AgeRating ageRating,
         PosterUrl posterUrl,
         IReadOnlyList<Genre> genres,
         IReadOnlyList<Actor> actors)
     {
         Asserts.EnsureNotEmpty(description);
-
-        if (releaseYear > DateTime.UtcNow.Year)
-        {
-            throw new ArgumentException("Release year cannot be in the future.", nameof(releaseYear));
-        }
 
         var movie = new Movie(
             new MovieId(Guid.NewGuid()),
@@ -72,7 +67,7 @@ public class Movie : AggregateRoot<MovieId>
         var movieRegisteredEvent = new MovieRegistered(
             movie.Id.Value,
             movie.Title.Value,
-            movie.ReleaseYear,
+            movie.ReleaseYear.Value,
             movie.Duration.Value,
             string.Join(", ", movie.Genres.Select(g => g.Value)),
             string.Join(", ", movie.Actors.Select(a => a.Value)),
