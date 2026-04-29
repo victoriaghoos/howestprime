@@ -27,7 +27,7 @@ public class PosterUrlTests
         // Act & Assert
         Assert.Throws<ArgumentException>(() => PosterUrl.Create(invalidUrl));
     }
-    
+
     [Theory]
     [InlineData(null)][InlineData("")]
     [InlineData(" ")]
@@ -37,6 +37,7 @@ public class PosterUrlTests
         Assert.Throws<ArgumentException>(() => PosterUrl.Create(emptyUrl));
     }
 
+    [Fact]
     public void Equals_SameUrls_ReturnsTrue()
     {
         // Act
@@ -46,7 +47,9 @@ public class PosterUrlTests
         // Assert
         Assert.Equal(url1, url2);
         Assert.True(url1 == url2);
-    }[Fact]
+    }
+    
+    [Fact]
     public void GetHashCode_SameUrls_ReturnsSameHashCode()
     {
         // Act
