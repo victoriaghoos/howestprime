@@ -15,6 +15,10 @@ public static class Routes
               .WithTags("Movies")
               .WithDescription("Register a new movie in the catalog.");
 
+        webApi.MapGet("/movie-catalog", SearchMovieCatalogController.Invoke)
+              .WithTags("Movies")
+              .WithDescription("Search the movie catalog by title and genres.");
+
         return app;
     }
 }
