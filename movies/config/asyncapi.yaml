@@ -123,13 +123,11 @@ components:
           duration:
             type: integer
           genres:
-            type: array
-            items:
-              type: string
+            type: string
+            description: List of genres separated by commas.
           actors:
-            type: array
-            items:
-              type: string
+            type: string
+            description: List of actors separated by commas.
           ageRating:
             type: integer
           posterUrl:
