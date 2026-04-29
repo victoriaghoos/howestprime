@@ -27,4 +27,43 @@ public class PosterUrlTests
         // Act & Assert
         Assert.Throws<ArgumentException>(() => PosterUrl.Create(invalidUrl));
     }
+    
+    [Theory]
+    [InlineData(null)][InlineData("")]
+    [InlineData(" ")]
+    public void Create_EmptyOrNullUrl_ThrowsArgumentException(string emptyUrl)
+    {
+        // Act & Assert
+        Assert.Throws<ArgumentException>(() => PosterUrl.Create(emptyUrl));
+    }
+
+    public void Equals_SameUrls_ReturnsTrue()
+    {
+        // Act
+        var url1 = PosterUrl.Create("https://example.com/poster.jpg");
+        var url2 = PosterUrl.Create("https://example.com/poster.jpg");
+
+        // Assert
+        Assert.Equal(url1, url2);
+        Assert.True(url1 == url2);
+    }[Fact]
+    public void GetHashCode_SameUrls_ReturnsSameHashCode()
+    {
+        // Act
+        var url1 = PosterUrl.Create("https://example.com/poster.jpg");
+        var url2 = PosterUrl.Create("https://example.com/poster.jpg");
+
+        // Assert
+        Assert.Equal(url1.GetHashCode(), url2.GetHashCode());
+    }
+
+    [Fact]
+    public void ToString_ReturnsExpectedFormat()
+    {
+        // Act
+        var url = PosterUrl.Create("https://example.com/poster.jpg");
+
+        // Assert
+        Assert.Contains("https://example.com/poster.jpg", url.ToString());
+    }
 }

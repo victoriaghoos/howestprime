@@ -29,4 +29,36 @@ public class MovieTitleTests
         // Act & Assert
         Assert.Throws<ArgumentException>(() => MovieTitle.Create(invalidTitle));
     }
+    [Fact]
+    public void Equals_SameTitles_ReturnsTrue()
+    {
+        // Act
+        var title1 = MovieTitle.Create("Inception");
+        var title2 = MovieTitle.Create("Inception");
+
+        // Assert 
+        Assert.Equal(title1, title2);
+        Assert.True(title1 == title2);
+    }
+
+    [Fact]
+    public void GetHashCode_SameTitles_ReturnsSameHashCode()
+    {
+        // Act
+        var title1 = MovieTitle.Create("The Matrix");
+        var title2 = MovieTitle.Create("The Matrix");
+
+        // Assert 
+        Assert.Equal(title1.GetHashCode(), title2.GetHashCode());
+    }
+
+    [Fact]
+    public void ToString_ReturnsExpectedFormat()
+    {
+        // Act
+        var title = MovieTitle.Create("Avatar");
+
+        // Assert 
+        Assert.Contains("Avatar", title.ToString());
+    }
 }

@@ -27,4 +27,36 @@ public class AgeRatingTests
         // Act & Assert
         Assert.Throws<ArgumentException>(() => AgeRating.Create(invalidAge));
     }
+    [Fact]
+    public void Equals_SameValues_ReturnsTrue()
+    {
+        // Act
+        var age1 = AgeRating.Create(12);
+        var age2 = AgeRating.Create(12);
+
+        // Assert 
+        Assert.Equal(age1, age2);
+        Assert.True(age1 == age2);
+    }
+
+    [Fact]
+    public void GetHashCode_SameValues_ReturnsSameHashCode()
+    {
+        // Act
+        var age1 = AgeRating.Create(18);
+        var age2 = AgeRating.Create(18);
+
+        // Assert 
+        Assert.Equal(age1.GetHashCode(), age2.GetHashCode());
+    }
+
+    [Fact]
+    public void ToString_ReturnsExpectedFormat()
+    {
+        // Act
+        var age = AgeRating.Create(12);
+
+        // Assert 
+        Assert.Contains("12", age.ToString());
+    }
 }
