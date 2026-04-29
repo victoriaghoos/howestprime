@@ -1,4 +1,5 @@
 using Howestprime.Movies.Application.Contracts.Ports;
+using Howestprime.Movies.Application.Contracts.Data;
 using Howestprime.Movies.Application.Movies; 
 
 namespace Howestprime.Movies.Main.Modules.Application;
@@ -14,6 +15,7 @@ public static class ApplicationModule
         services.AddScoped<IUseCase<RegisterMovieInput, string>, RegisterMovie>(); 
 
         // Register query use cases
+        services.AddScoped<IUseCase<SearchMovieCatalogInput, IReadOnlyList<MovieData>>, SearchMovieCatalog>();
         
         // Register Policies
         services.RegisterPolicies();
