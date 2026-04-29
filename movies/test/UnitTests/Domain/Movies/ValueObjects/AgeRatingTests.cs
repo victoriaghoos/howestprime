@@ -59,4 +59,28 @@ public class AgeRatingTests
         // Assert 
         Assert.Contains("12", age.ToString());
     }
+    
+    [Fact]
+    public void AgeRating_RecordMethods_AreCovered()
+    {
+        // Arrange
+        var age1 = AgeRating.Create(12);
+        var age2 = AgeRating.Create(12);
+
+        // 1. Dekt de onzichtbare Equals() en == / != operators af
+        Assert.Equal(age1, age2);
+        Assert.True(age1 == age2);
+        Assert.False(age1 != age2);
+
+        // 2. Dekt de onzichtbare GetHashCode() af
+        Assert.Equal(age1.GetHashCode(), age2.GetHashCode());
+
+        // 3. Dekt de onzichtbare PrintMembers() / ToString() af
+        Assert.NotNull(age1.ToString());
+
+        // 4. Dekt de onzichtbare Copy Constructor (<Clone>$) af!
+        var ageCopy = age1 with { }; 
+        Assert.NotNull(ageCopy);
+        Assert.NotSame(age1, ageCopy); 
+    }
 }

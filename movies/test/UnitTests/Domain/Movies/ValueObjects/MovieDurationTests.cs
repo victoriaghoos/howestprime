@@ -28,6 +28,7 @@ public class MovieDurationTests
         // Act & Assert
         Assert.Throws<ArgumentException>(() => MovieDuration.Create(invalidDuration));
     }
+
     [Fact]
     public void Equals_SameDurations_ReturnsTrue()
     {
@@ -59,5 +60,29 @@ public class MovieDurationTests
 
         // Assert 
         Assert.Contains("150", duration.ToString());
+    }
+
+    [Fact]
+    public void MovieDuration_RecordMethods_AreCovered()
+    {
+        // Arrange
+        var duration1 = MovieDuration.Create(120);
+        var duration2 = MovieDuration.Create(120);
+
+        // 1. Dekt de onzichtbare Equals() en == / != operators af
+        Assert.Equal(duration1, duration2);
+        Assert.True(duration1 == duration2);
+        Assert.False(duration1 != duration2);
+
+        // 2. Dekt de onzichtbare GetHashCode() af
+        Assert.Equal(duration1.GetHashCode(), duration2.GetHashCode());
+
+        // 3. Dekt de onzichtbare PrintMembers() / ToString() af
+        Assert.NotNull(duration1.ToString());
+
+        // 4. Dekt de onzichtbare Copy Constructor (<Clone>$) af!
+        var durationCopy = duration1 with { }; 
+        Assert.NotNull(durationCopy);
+        Assert.NotSame(duration1, durationCopy); 
     }
 }

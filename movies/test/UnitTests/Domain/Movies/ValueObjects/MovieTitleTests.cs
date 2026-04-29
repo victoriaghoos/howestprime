@@ -61,4 +61,28 @@ public class MovieTitleTests
         // Assert 
         Assert.Contains("Avatar", title.ToString());
     }
+
+    [Fact]
+    public void MovieTitle_RecordMethods_AreCovered()
+    {
+        // Arrange
+        var title1 = MovieTitle.Create("Inception");
+        var title2 = MovieTitle.Create("Inception");
+
+        // 1. Dekt de onzichtbare Equals() en == / != operators af
+        Assert.Equal(title1, title2);
+        Assert.True(title1 == title2);
+        Assert.False(title1 != title2);
+
+        // 2. Dekt de onzichtbare GetHashCode() af
+        Assert.Equal(title1.GetHashCode(), title2.GetHashCode());
+
+        // 3. Dekt de onzichtbare PrintMembers() / ToString() af
+        Assert.NotNull(title1.ToString());
+
+        // 4. Dekt de onzichtbare Copy Constructor (<Clone>$) af!
+        var titleCopy = title1 with { }; 
+        Assert.NotNull(titleCopy);
+        Assert.NotSame(title1, titleCopy); 
+    }
 }
