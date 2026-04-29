@@ -1,5 +1,7 @@
 using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
+using Howestprime.Movies.Infrastructure.WebApi.Controllers.Movies; 
 
 namespace Howestprime.Movies.Infrastructure.WebApi;
 
@@ -9,6 +11,9 @@ public static class Routes
     {
         RouteGroupBuilder webApi = app.MapGroup("/api");
 
+        webApi.MapPost("/movie-catalog", RegisterMovieController.Invoke)
+              .WithTags("Movies")
+              .WithDescription("Register a new movie in the catalog.");
 
         return app;
     }
