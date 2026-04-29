@@ -1,8 +1,8 @@
-using System;
+using Howestprime.Movies.Domain.Shared;
 
 namespace Howestprime.Movies.Domain.Movies.ValueObjects;
 
-public sealed record ReleaseYear
+public sealed record ReleaseYear : ValueObject
 {
     public int Value { get; }
 
