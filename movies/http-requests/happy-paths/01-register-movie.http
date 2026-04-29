@@ -22,9 +22,3 @@ Content-Type: application/json
   "ageRating": 16,
   "posterUrl": "https://example.com/matrix.jpg"
 }
-
-@movieLocation = {{registerMovie.response.headers.Location}}
-
-### Get the registered movie
-# @name getMovie
-GET {{baseUrl}}{{movieLocation}}
