@@ -7,18 +7,18 @@ POST {{apiBase}}/movie-catalog
 Content-Type: application/json
 
 {
-  "title": "The Matrix",
-  "description": "A computer hacker learns from mysterious rebels about the true nature of his reality.",
-  "duration": 136,
-  "releaseYear": 1999,
+  "title": "Godfather",
+  "description": "The aging patriarch of an organized crime dynasty transfers control of his clandestine empire to his reluctant son.",
+  "duration": 175,
+  "releaseYear": 1972,
   "genres": [
-    "Action",
-    "Sci-Fi"
+    "Crime",
+    "Drama"
   ],
   "actors": [
-    "Keanu Reeves",
-    "Laurence Fishburne"
+    "Marlon Brando",
+    "Al Pacino"
   ],
   "ageRating": 16,
-  "posterUrl": "https://example.com/matrix.jpg"
+  "posterUrl": "https://example.com/godfather.jpg"
 }
