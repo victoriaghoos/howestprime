@@ -1,0 +1,30 @@
+@baseUrl = http://localhost:8000
+@apiBase = {{baseUrl}}/api
+
+### Register a new movie
+# @name registerMovie
+POST {{apiBase}}/movie-catalog
+Content-Type: application/json
+
+{
+  "title": "The Matrix",
+  "description": "A computer hacker learns from mysterious rebels about the true nature of his reality.",
+  "duration": 136,
+  "releaseYear": 1999,
+  "genres": [
+    "Action",
+    "Sci-Fi"
+  ],
+  "actors": [
+    "Keanu Reeves",
+    "Laurence Fishburne"
+  ],
+  "ageRating": 16,
+  "posterUrl": "https://example.com/matrix.jpg"
+}
+
+@movieLocation = {{registerMovie.response.headers.Location}}
+
+### Get the registered movie
+# @name getMovie
+GET {{baseUrl}}{{movieLocation}}
