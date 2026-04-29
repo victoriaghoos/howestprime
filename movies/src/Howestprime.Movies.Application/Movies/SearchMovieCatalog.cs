@@ -4,7 +4,6 @@ using Howestprime.Movies.Application.Contracts.Ports;
 
 namespace Howestprime.Movies.Application.Movies;
 
-// input object 
 public sealed record SearchMovieCatalogInput(
     string Title, 
     IReadOnlyList<string> Genres, 
@@ -23,10 +22,10 @@ public sealed class SearchMovieCatalog(ISearchMovieCatalogQuery searchMovieCatal
             throw new UnauthorizedAccessException("Customers are not allowed to search the complete catalog.");
         }
 
-        // lijst van strings naar GenreData objecten
-        IReadOnlyList<GenreData> normalizedGenres = [
-            .. input.Genres.Select(genre => new GenreData(genre))
-        ];
+        // Normaliseer string-lijst naar `GenreData` lijst
+        IReadOnlyList<GenreData> normalizedGenres = input.Genres
+            .Select(genre => new GenreData { Value = genre })
+            .ToList();
 
         // roep query port aan met filter object
         return await searchMovieCatalogQuery.Fetch(
