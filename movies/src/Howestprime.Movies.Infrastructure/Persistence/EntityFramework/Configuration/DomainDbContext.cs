@@ -1,12 +1,16 @@
 using Microsoft.EntityFrameworkCore;
 using Howestprime.Movies.Domain.Shared.DomainEvents;
 using Howestprime.Movies.Infrastructure.Persistence.EntityFramework.Configuration.Converters;
+using Howestprime.Movies.Domain.Movies;
+using Howestprime.Movies.Infrastructure.Persistence.EntityFramework.Configuration.Domain;
 
 namespace Howestprime.Movies.Infrastructure.Persistence.EntityFramework.Configuration;
 
 public abstract class DomainDbContext : DbContext
 {
     private readonly Queue<IDomainEvent> _queuedDomainEvents = new();
+
+    public DbSet<Movie> Movies => Set<Movie>();
 
     protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
     {
@@ -19,6 +23,8 @@ public abstract class DomainDbContext : DbContext
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+        
+        modelBuilder.ApplyConfiguration(new MovieConfiguration());
     }
 
     public void QueueDomainEvent(IEnumerable<IDomainEvent> domainEvents)
