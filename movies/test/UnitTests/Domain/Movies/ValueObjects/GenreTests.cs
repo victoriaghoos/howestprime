@@ -27,4 +27,28 @@ public class GenreTests
         // Act & Assert
         Assert.Throws<ArgumentException>(() => Genre.Create(invalidName));
     }
+
+    [Fact]
+    public void Genre_RecordMethods_AreCovered()
+    {
+        // Arrange
+        var genre1 = Genre.Create("Action");
+        var genre2 = Genre.Create("Action");
+
+        // 1. Dekt de onzichtbare Equals() en == / != operators af
+        Assert.Equal(genre1, genre2);
+        Assert.True(genre1 == genre2);
+        Assert.False(genre1 != genre2);
+
+        // 2. Dekt de onzichtbare GetHashCode() af
+        Assert.Equal(genre1.GetHashCode(), genre2.GetHashCode());
+
+        // 3. Dekt de onzichtbare PrintMembers() / ToString() af
+        Assert.NotNull(genre1.ToString());
+
+        // 4. Dekt de onzichtbare Copy Constructor (<Clone>$) af!
+        var genreCopy = genre1 with { }; 
+        Assert.NotNull(genreCopy);
+        Assert.NotSame(genre1, genreCopy); 
+    }
 }
