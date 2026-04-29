@@ -45,7 +45,7 @@ channels:
           routingKey: howestprime.ticketing.payment.paymentsuccess
 
   # Send channels
-  MovieRegistered:
+  Howestprime.Movies.Movie.MovieRegistered:
     messages:
       MovieRegistered:
         $ref: '#/components/messages/MovieRegistered'
@@ -91,10 +91,10 @@ operations:
   MovieRegistered:
     action: send
     channel:
-      $ref: '#/channels/MovieRegistered'
-    description: Publishes a MovieRegistered event when a new movie is registered.
+      $ref: '#/channels/Howestprime.Movies.Movie.MovieRegistered'
+    description: Published when a new movie is registered in the catalog.
     messages:
-      - $ref: '#/channels/MovieRegistered/messages/MovieRegistered'
+      - $ref: '#/channels/Howestprime.Movies.Movie.MovieRegistered/messages/MovieRegistered'
 
   BookingOpened:
     action: send
