@@ -1,24 +1,26 @@
 using Howestprime.Movies.Application.Contracts.Ports;
 using Howestprime.Movies.Application.Contracts.Data;
-using Howestprime.Movies.Application.Movies; 
+using Howestprime.Movies.Application.Movies;
+using Howestprime.Movies.Application.MovieEvents;
 
 namespace Howestprime.Movies.Main.Modules.Application;
 
 public static class ApplicationModule
 {
     public static IServiceCollection AddApplicationModule(
-        this IServiceCollection services, 
+        this IServiceCollection services,
         IConfiguration _configuration
     )
     {
         // Register command use cases
-        services.AddScoped<IUseCase<RegisterMovieInput, string>, RegisterMovie>(); 
+        services.AddScoped<IUseCase<RegisterMovieInput, string>, RegisterMovie>();
+        
+        services.AddScoped<IUseCase<ScheduleMovieEventInput, Guid>, ScheduleMovieEvent>();
 
         // Register query use cases
         services.AddScoped<IUseCase<SearchMovieCatalogInput, IReadOnlyList<MovieData>>, SearchMovieCatalog>();
-        
         services.AddScoped<IUseCase<FindMovieByIdInput, MovieData>, FindMovieById>();
-        
+
         // Register Policies
         services.RegisterPolicies();
 
