@@ -41,7 +41,7 @@ public sealed class RegisterMovie(IUnitOfWork unitOfWork, ILogger<RegisterMovie>
             actors
         );
 
-        await unitOfWork.Save<IMoviesRepository>(movie);
+        await unitOfWork.Save<IMovieRepository>(movie);
         await unitOfWork.Do();
 
         logger.LogInformation("Movie {Title} succesfully registered with ID: {MovieId}", input.Title, movie.Id.Value);

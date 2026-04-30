@@ -43,7 +43,7 @@ public static class EFCoreServices
                 EntityFrameworkUoW uow = new (context, logger);
 
                 // Retrieve repo from DI container and register it in the UoW
-                uow.RegisterRepository(sp.GetRequiredService<IMoviesRepository>());
+                uow.RegisterRepository(sp.GetRequiredService<IMovieRepository>());
 
                 return uow;
             });
@@ -60,7 +60,7 @@ public static class EFCoreServices
     this IServiceCollection services
     )
     {
-        return services.AddScoped<IMoviesRepository, MoviesRepository>();
+        return services.AddScoped<IMovieRepository, MovieRepository>();
     }
 
     private static IServiceCollection AddQueries(

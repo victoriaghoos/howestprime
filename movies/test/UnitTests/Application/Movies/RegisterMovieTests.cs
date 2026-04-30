@@ -9,7 +9,7 @@ namespace UnitTests.Application.Movies;
 
 public class RegisterMovieTests
 {
-    private class FakeMoviesRepository : IMoviesRepository
+    private class FakeMoviesRepository : IMovieRepository
     {
         public List<Movie> SavedMovies { get; } = new();
 
@@ -227,7 +227,7 @@ public class RegisterMovieTests
         var resultId = await useCase.Execute(input);
         Assert.NotNull(resultId);
     }
-    
+
     [Fact]
     public void RegisterMovieInput_RecordNullChecksAndOperators_FullyCovered()
     {
