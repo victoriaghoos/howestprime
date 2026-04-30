@@ -24,7 +24,7 @@ public static class Routes
               .WithTags("Movies")
               .WithDescription("Find a specific movie in the catalog by its ID.");
 
-        webApi.MapPost("/movies-events", ScheduleMovieEventController.Invoke)
+        webApi.MapPost("/movie-events", ScheduleMovieEventController.Invoke)
               .WithTags("Movie Events")
               .WithDescription("Schedule a new movie event.");
 
