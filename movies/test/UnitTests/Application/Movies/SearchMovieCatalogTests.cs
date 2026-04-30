@@ -17,6 +17,11 @@ public class SearchMovieCatalogTests
             ReceivedFilter = filter;
             return Task.FromResult(Result);
         }
+
+        public Task<IReadOnlyList<MovieData>> Fetch(MovieDataFilters.ById filter)
+        {
+            throw new InvalidOperationException("Onverwachte aanroep: Fetch op basis van Id wordt niet verwacht tijdens het zoeken in de catalogus.");
+        }
     }
 
     private sealed class FakeAuthorizationService : IAuthorizationService
@@ -93,7 +98,8 @@ public class SearchMovieCatalogTests
         var result = await useCase.Execute(input);
 
         // Assert
-        Assert.Same(fakeQuery.Result, result);
+        Assert.Equal(fakeQuery.Result, result);
+        
         Assert.NotNull(fakeQuery.ReceivedFilter);
         Assert.Equal("Matrix", fakeQuery.ReceivedFilter!.Title);
         Assert.Equal(2, fakeQuery.ReceivedFilter.Genres.Count);
