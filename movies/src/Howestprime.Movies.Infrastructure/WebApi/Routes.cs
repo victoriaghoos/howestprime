@@ -19,6 +19,10 @@ public static class Routes
               .WithTags("Movies")
               .WithDescription("Search the movie catalog by title and genres.");
 
+        webApi.MapGet("/movie-catalog/{movieId:guid}", FindMovieByIdController.Invoke)
+              .WithTags("Movies")
+              .WithDescription("Find a specific movie in the catalog by its ID.");
+
         return app;
     }
 }
