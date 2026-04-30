@@ -36,6 +36,27 @@ public class MovieEventTests
     }
 
     [Fact]
+    public void ChangeMovie_ValidMovieId_UpdatesMovieId()
+    {
+        // Arrange
+        var initialMovieId = new MovieId(Guid.NewGuid());
+        var roomId = new RoomId(Guid.NewGuid());
+        var validTime = DateTime.Today.AddDays(1).AddHours(15); 
+        var showtime = Showtime.Create(validTime);
+        var capacity = MovieEventCapacity.Create(150);
+
+        var movieEvent = MovieEvent.Create(initialMovieId, roomId, showtime, capacity);
+        
+        var newMovieId = new MovieId(Guid.NewGuid());
+
+        // Act
+        movieEvent.ChangeMovie(newMovieId);
+
+        // Assert
+        Assert.Equal(newMovieId, movieEvent.MovieId);
+    }
+
+    [Fact]
     public void MovieEventId_Equality_WorksCorrectly()
     {
         // Arrange
