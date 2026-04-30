@@ -3,6 +3,7 @@ using Howestprime.Movies.Main.Modules.Messaging.DomainEvents;
 using Howestprime.Movies.Main.Modules.Messaging.IntegrationEvents;
 using Howestprime.Movies.Main.Modules.Persistence.EntityFramework;
 using Howestprime.Movies.Main.Modules.WebApi;
+using Howestprime.Movies.Main.Modules.Security; 
 
 namespace Howestprime.Movies.Main.Modules;
 
@@ -18,6 +19,7 @@ public static class ModuleExtensions
         services.AddMessagingModule(configuration);   
         services.AddEFCoreModule(configuration);      
         services.AddWebApiModule(configuration);
+        services.AddSecurityModule(configuration);
 
         return services;
     }
