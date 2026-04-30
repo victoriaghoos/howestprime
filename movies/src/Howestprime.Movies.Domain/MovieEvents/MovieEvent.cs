@@ -47,8 +47,13 @@ public class MovieEvent : AggregateRoot<MovieEventId>
         return movieEvent;
     }
 
+    public void ChangeMovie(MovieId newMovieId)
+    {
+        MovieId = newMovieId;
+    }
+
     public override void ValidateState()
     {
-        // Geen extra interne statusvalidatie nodig op dit moment
+        // geen extra interne statusvalidatie nodig op dit moment
     }
 }
