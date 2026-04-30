@@ -19,12 +19,27 @@ public class SearchMovieCatalogTests
         }
     }
 
+    private sealed class FakeAuthorizationService : IAuthorizationService
+    {
+        public bool ShouldAllow { get; set; } = true;
+        public string? ReceivedRole { get; private set; }
+        public string? ReceivedAction { get; private set; }
+
+        public bool HasPermission(string role, string action)
+        {
+            ReceivedRole = role;
+            ReceivedAction = action;
+            return ShouldAllow;
+        }
+    }
+
     [Fact]
-    public async Task Execute_WhenUserIsCustomer_ThrowsUnauthorizedAccessException()
+    public async Task Execute_WhenUserNotAuthorized_ThrowsUnauthorizedAccessException()
     {
         // Arrange
         var fakeQuery = new FakeSearchMovieCatalogQuery();
-        var useCase = new SearchMovieCatalog(fakeQuery);
+        var fakeAuthService = new FakeAuthorizationService { ShouldAllow = false }; 
+        var useCase = new SearchMovieCatalog(fakeQuery, fakeAuthService);
 
         var input = new SearchMovieCatalogInput(
             "Matrix",
@@ -33,12 +48,18 @@ public class SearchMovieCatalogTests
         );
 
         // Act & Assert
-        await Assert.ThrowsAsync<UnauthorizedAccessException>(() => useCase.Execute(input));
+        var exception = await Assert.ThrowsAsync<UnauthorizedAccessException>(() => useCase.Execute(input));
+        
+        Assert.Equal("You do not have permission to search the complete catalog.", exception.Message);
+        
         Assert.Null(fakeQuery.ReceivedFilter);
+        
+        Assert.Equal("customer", fakeAuthService.ReceivedRole);
+        Assert.Equal(nameof(SearchMovieCatalog), fakeAuthService.ReceivedAction);
     }
 
     [Fact]
-    public async Task Execute_WhenUserIsManager_UsesQueryWithNormalizedGenres()
+    public async Task Execute_WhenUserIsAuthorized_UsesQueryWithNormalizedGenres()
     {
         // Arrange
         var fakeQuery = new FakeSearchMovieCatalogQuery
@@ -59,7 +80,8 @@ public class SearchMovieCatalogTests
                 }
             }
         };
-        var useCase = new SearchMovieCatalog(fakeQuery);
+        var fakeAuthService = new FakeAuthorizationService { ShouldAllow = true }; 
+        var useCase = new SearchMovieCatalog(fakeQuery, fakeAuthService);
 
         var input = new SearchMovieCatalogInput(
             "Matrix",
@@ -77,27 +99,9 @@ public class SearchMovieCatalogTests
         Assert.Equal(2, fakeQuery.ReceivedFilter.Genres.Count);
         Assert.Equal("Sci-Fi", fakeQuery.ReceivedFilter.Genres[0].Value);
         Assert.Equal("Action", fakeQuery.ReceivedFilter.Genres[1].Value);
-    }
-
-    [Fact]
-    public async Task Execute_WhenUserRoleHasDifferentCasing_StillAllowsManager()
-    {
-        // Arrange
-        var fakeQuery = new FakeSearchMovieCatalogQuery();
-        var useCase = new SearchMovieCatalog(fakeQuery);
-
-        var input = new SearchMovieCatalogInput(
-            "Matrix",
-            new List<string> { "Action" },
-            "MANAGER"
-        );
-
-        // Act
-        await useCase.Execute(input);
-
-        // Assert
-        Assert.NotNull(fakeQuery.ReceivedFilter);
-        Assert.Equal("Matrix", fakeQuery.ReceivedFilter!.Title);
+        
+        Assert.Equal("manager", fakeAuthService.ReceivedRole);
+        Assert.Equal(nameof(SearchMovieCatalog), fakeAuthService.ReceivedAction);
     }
 
     [Fact]
