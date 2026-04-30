@@ -29,4 +29,13 @@ public sealed class SearchMovieCatalogQuery(
 
         return await query.ToListAsync();
     }
+
+    public async Task<IReadOnlyList<MovieData>> Fetch(MovieDataFilters.ById filter)
+    {
+        IQueryable<MovieData> query = context.Movies;
+
+        query = query.Where(movie => movie.Id == filter.Id);
+
+        return await query.ToListAsync();
+    }
 }
