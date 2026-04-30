@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using Howestprime.Movies.Domain.MovieEvents;
 using Howestprime.Movies.Domain.MovieEvents.ValueObjects;
 using Howestprime.Movies.Domain.Rooms;
@@ -8,12 +9,10 @@ namespace Howestprime.Movies.Infrastructure.Persistence.EntityFramework.Reposito
 public sealed class MovieEventRepository(DomainDbContext context)
     : EfCoreGenericRepository<MovieEvent, MovieEventId>(context), IMovieEventRepository
 {
-    public Task<MovieEvent?> ByShowtimeAndRoomID(Showtime showtime, RoomId roomId)
+    public async Task<MovieEvent?> ByShowtimeAndRoomID(Showtime showtime, RoomId roomId)
     {
-        return Task.FromResult(
-            _context.Set<MovieEvent>()
-                .FirstOrDefault(movieEvent =>
-                    movieEvent.Showtime == showtime && movieEvent.RoomId == roomId)
-        );
+        return await _context.Set<MovieEvent>()
+            .FirstOrDefaultAsync(movieEvent =>
+                movieEvent.Showtime == showtime && movieEvent.RoomId == roomId);
     }
 }
