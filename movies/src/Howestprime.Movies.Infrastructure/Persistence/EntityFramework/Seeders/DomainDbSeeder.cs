@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Howestprime.Movies.Domain.Movies;
@@ -7,7 +5,6 @@ using Howestprime.Movies.Domain.Movies.ValueObjects;
 using Howestprime.Movies.Domain.Rooms;
 using Howestprime.Movies.Domain.Rooms.ValueObjects;
 using Howestprime.Movies.Infrastructure.Persistence.EntityFramework.Configuration;
-
 namespace Howestprime.Movies.Infrastructure.Persistence.EntityFramework.Seeders;
 
 public class DomainDbSeeder(DomainDbContext context, ILogger<DomainDbSeeder> _logger)
