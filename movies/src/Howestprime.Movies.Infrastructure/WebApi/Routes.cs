@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
 using Howestprime.Movies.Infrastructure.WebApi.Controllers.Movies; 
+using Howestprime.Movies.Infrastructure.WebApi.Controllers.MovieEvents;
 
 namespace Howestprime.Movies.Infrastructure.WebApi;
 
@@ -22,6 +23,10 @@ public static class Routes
         webApi.MapGet("/movie-catalog/{movieId:guid}", FindMovieByIdController.Invoke)
               .WithTags("Movies")
               .WithDescription("Find a specific movie in the catalog by its ID.");
+
+        webApi.MapPost("/movies-events", ScheduleMovieEventController.Invoke)
+              .WithTags("Movie Events")
+              .WithDescription("Schedule a new movie event.");
 
         return app;
     }
