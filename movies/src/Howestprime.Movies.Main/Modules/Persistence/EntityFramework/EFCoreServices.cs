@@ -6,6 +6,8 @@ using Howestprime.Movies.Infrastructure.Persistence.EntityFramework.Configuratio
 using Howestprime.Movies.Infrastructure.Persistence.EntityFramework.Interceptors;
 using Howestprime.Movies.Infrastructure.Persistence.EntityFramework.Seeders;
 using Howestprime.Movies.Domain.Movies;
+using Howestprime.Movies.Domain.MovieEvents;
+using Howestprime.Movies.Domain.Rooms;
 using Howestprime.Movies.Infrastructure.Persistence.EntityFramework.Queries;
 using Howestprime.Movies.Infrastructure.Persistence.EntityFramework.Repositories;
 
@@ -44,6 +46,8 @@ public static class EFCoreServices
 
                 // Retrieve repo from DI container and register it in the UoW
                 uow.RegisterRepository(sp.GetRequiredService<IMovieRepository>());
+                uow.RegisterRepository(sp.GetRequiredService<IRoomRepository>());
+                uow.RegisterRepository(sp.GetRequiredService<IMovieEventRepository>());
 
                 return uow;
             });
@@ -60,7 +64,10 @@ public static class EFCoreServices
     this IServiceCollection services
     )
     {
-        return services.AddScoped<IMovieRepository, MovieRepository>();
+        return services
+            .AddScoped<IMovieRepository, MovieRepository>()
+            .AddScoped<IRoomRepository, RoomRepository>()
+            .AddScoped<IMovieEventRepository, MovieEventRepository>();
     }
 
     private static IServiceCollection AddQueries(
