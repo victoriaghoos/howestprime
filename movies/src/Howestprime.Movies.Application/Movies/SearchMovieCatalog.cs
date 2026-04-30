@@ -11,18 +11,19 @@ public sealed record SearchMovieCatalogInput(
 );
 
 // use case
-public sealed class SearchMovieCatalog(ISearchMovieCatalogQuery searchMovieCatalogQuery) 
-    : IUseCase<SearchMovieCatalogInput, IReadOnlyList<MovieData>>
+public sealed class SearchMovieCatalog(
+    ISearchMovieCatalogQuery searchMovieCatalogQuery,
+    IAuthorizationService authorizationService 
+) : IUseCase<SearchMovieCatalogInput, IReadOnlyList<MovieData>>
 {
     public async Task<IReadOnlyList<MovieData>> Execute(SearchMovieCatalogInput input)
     {
-        // alleen managers mogen zoeken
-        if (input.UserRole.Equals("customer", StringComparison.OrdinalIgnoreCase))
+        if (!authorizationService.HasPermission(input.UserRole, nameof(SearchMovieCatalog)))
         {
-            throw new UnauthorizedAccessException("Customers are not allowed to search the complete catalog.");
+            throw new UnauthorizedAccessException("You do not have permission to search the complete catalog.");
         }
 
-        // Normaliseer string-lijst naar `GenreData` lijst
+        // normaliseer string-lijst naar `GenreData` lijst
         IReadOnlyList<GenreData> normalizedGenres = input.Genres
             .Select(genre => new GenreData { Value = genre })
             .ToList();
