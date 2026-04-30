@@ -17,6 +17,8 @@ public static class ApplicationModule
         // Register query use cases
         services.AddScoped<IUseCase<SearchMovieCatalogInput, IReadOnlyList<MovieData>>, SearchMovieCatalog>();
         
+        services.AddScoped<IUseCase<FindMovieByIdInput, MovieData>, FindMovieById>();
+        
         // Register Policies
         services.RegisterPolicies();
 
