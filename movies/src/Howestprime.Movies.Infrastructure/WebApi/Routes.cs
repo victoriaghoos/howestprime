@@ -28,6 +28,10 @@ public static class Routes
               .WithTags("Movie Events")
               .WithDescription("Schedule a new movie event.");
 
+        webApi.MapGet("/howestprime-schedule", GetHowestprimeScheduleController.Invoke)
+              .WithTags("Movie Events")
+              .WithDescription("Get the movie schedule for the next 14 days.");
+
         return app;
     }
 }
