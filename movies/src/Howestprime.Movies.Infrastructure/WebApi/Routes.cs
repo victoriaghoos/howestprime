@@ -32,6 +32,10 @@ public static class Routes
               .WithTags("Movie Events")
               .WithDescription("Get the movie schedule for the next 14 days.");
 
+        webApi.MapGet("/movie-events", GetMovieEventsByMonthController.Invoke)
+              .WithTags("Movie Events")
+              .WithDescription("Retrieve details of all movie events for a specific month.");
+              
         return app;
     }
 }
