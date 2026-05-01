@@ -7,6 +7,8 @@ namespace Howestprime.Movies.Infrastructure.Persistence.EntityFramework.Configur
 public abstract class QueryDbContext : DbContext
 {
     public DbSet<MovieData> Movies => Set<MovieData>();
+    public DbSet<MovieEventData> MovieEvents => Set<MovieEventData>();
+    public DbSet<RoomData> Rooms => Set<RoomData>();
 
     protected QueryDbContext()
     {
@@ -18,5 +20,7 @@ public abstract class QueryDbContext : DbContext
         base.OnModelCreating(modelBuilder);
         
         modelBuilder.ApplyConfiguration(new MovieDataConfiguration());
+        modelBuilder.ApplyConfiguration(new MovieEventDataConfiguration());
+        modelBuilder.ApplyConfiguration(new RoomDataConfiguration());
     }
 }
