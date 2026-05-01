@@ -9,14 +9,14 @@ namespace Howestprime.Movies.Infrastructure.WebApi.Controllers.MovieEvents;
 
 public static class GetMovieEventsByMonthController
 {
-    public static async Task<Results<Ok<IReadOnlyList<MovieEventResponse>>, BadRequest<string>>> Invoke(
+    public static async Task<Ok<IReadOnlyList<MovieEventResponse>>> Invoke(
         [FromQuery] int year,
         [FromQuery] int month,
         [FromServices] IUseCase<SearchMovieEventsInTimerangeInput, IReadOnlyList<MovieEventData>> useCase)
     {
-        if (month < 1 || month > 12)
+        if (month < 1 || month > 12 || year < 1 || year > 9999)
         {
-            return TypedResults.BadRequest("Invalid month. Choose a value between 1 and 12.");
+            return TypedResults.Ok<IReadOnlyList<MovieEventResponse>>([]);
         }
 
         var fromDate = new DateTime(year, month, 1, 0, 0, 0, DateTimeKind.Utc);
@@ -33,6 +33,6 @@ public static class GetMovieEventsByMonthController
             Capacity: e.Capacity
         )).ToList();
 
-        return TypedResults.Ok((IReadOnlyList<MovieEventResponse>)response);
+        return TypedResults.Ok<IReadOnlyList<MovieEventResponse>>(response);
     }
 }
