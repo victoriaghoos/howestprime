@@ -82,7 +82,7 @@ paths:
                 $ref: '#/components/schemas/Movie'
         '400':
           description: Bad Request
-  /api/movie-events:
+  /api/movies-events:
     post:
       tags:
         - 'MovieEvent, MovieEvents, Movie Showtimes'
@@ -134,7 +134,7 @@ paths:
                   $ref: '#/components/schemas/MovieEvent'
         '400':
           description: Bad Request
-  '/api/movie-events/{movieEventId}/bookings':
+  '/api/movies-events/{movieEventId}/bookings':
     post:
       tags:
         - 'MovieEvent, MovieEvents, Movie Showtimes'
