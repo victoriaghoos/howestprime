@@ -74,7 +74,8 @@ public static class EFCoreServices
         this IServiceCollection services
     )
     {
-        return services.AddScoped<ISearchMovieCatalogQuery, SearchMovieCatalogQuery>();
+        return services.AddScoped<ISearchMovieCatalogQuery,                 SearchMovieCatalogQuery>()
+        .AddScoped<ISearchMovieEventsQuery, SearchMovieEventsQuery>();
     }
     
     public static WebApplication ApplyMigrations(this WebApplication app)
