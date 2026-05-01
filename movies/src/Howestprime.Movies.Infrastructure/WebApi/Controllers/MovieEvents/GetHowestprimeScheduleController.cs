@@ -7,8 +7,7 @@ using Howestprime.Movies.Application.MovieEvents;
 
 namespace Howestprime.Movies.Infrastructure.WebApi.Controllers.MovieEvents;
 
-// DTO's voor HTTP Response mappen naar OpenAPI specificaties
-public record HowestprimeSchedule(IReadOnlyList<MovieEventResponse> Data);
+public record HowestprimeSchedule(IReadOnlyList<Guid> MovieIds, IReadOnlyList<MovieEventResponse> MovieEvents);
 public record MovieEventResponse(Guid Id, MovieData Movie, RoomData Room, DateTime Showtime, int Capacity);
 
 public static class GetHowestprimeScheduleController
@@ -16,15 +15,18 @@ public static class GetHowestprimeScheduleController
     public static async Task<Ok<HowestprimeSchedule>> Invoke(
         [FromServices] IUseCase<SearchMovieEventsInTimerangeInput, IReadOnlyList<MovieEventData>> useCase)
     {
-        var fromDate = DateTime.UtcNow;
-        var toDate = DateTime.UtcNow.AddDays(14);
+        var now = DateTime.UtcNow;
+        var fromDate = now;
+        var toDate = now.AddDays(14);
 
         var input = new SearchMovieEventsInTimerangeInput(fromDate, toDate);
         var movieEvents = await useCase.Execute(input);
 
-        // vertaal MovieEventData naar Web API Response (HowestprimeSchedule)
+        var movieIds = movieEvents.Select(e => e.Movie.Id).Distinct().ToList();
+
         var response = new HowestprimeSchedule(
-            Data: movieEvents.Select(e => new MovieEventResponse(
+            MovieIds: movieIds,
+            MovieEvents: movieEvents.Select(e => new MovieEventResponse(
                 Id: e.Id,
                 Movie: e.Movie,
                 Room: e.Room,
