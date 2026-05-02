@@ -2,6 +2,7 @@ using Howestprime.Movies.Domain.Shared;
 using Howestprime.Movies.Domain.Movies; 
 using Howestprime.Movies.Domain.Rooms;  
 using Howestprime.Movies.Domain.MovieEvents.ValueObjects; 
+using Howestprime.Movies.Domain.MovieEvents.Events; 
 
 namespace Howestprime.Movies.Domain.MovieEvents;
 
@@ -13,6 +14,9 @@ public class MovieEvent : AggregateRoot<MovieEventId>
     public RoomId RoomId { get; private set; } = default!;
     public Showtime Showtime { get; private set; } = default!;
     public MovieEventCapacity Capacity { get; private set; } = default!;
+    public int Visitors { get; private set; } = 0;
+    private readonly List<Booking> _bookings = new();
+    public IReadOnlyList<Booking> Bookings => _bookings.AsReadOnly();
 
     private MovieEvent() : base(default) { }
 
@@ -27,6 +31,7 @@ public class MovieEvent : AggregateRoot<MovieEventId>
         RoomId = roomId;
         Showtime = showtime;
         Capacity = capacity;
+        Visitors = 0;
     }
 
     public static MovieEvent Create(
@@ -43,8 +48,41 @@ public class MovieEvent : AggregateRoot<MovieEventId>
             capacity
         );
 
-        // nog geen domein event
         return movieEvent;
+    }
+
+    public BookingId Book(
+        StandardVisitorCount standardVisitors,
+        DiscountVisitorCount discountVisitors,
+        List<string> seatNumbers,
+        string roomName) 
+    {
+        var totalNewVisitors = standardVisitors.Value + discountVisitors.Value;
+
+        Asserts.EnsureGreaterThan(totalNewVisitors, 0, "Total visitors for a booking must be greater than 0.");
+
+        if (Visitors + totalNewVisitors > Capacity.Value)
+        {
+            throw new ArgumentException("The total number of visitors exceeds the room capacity.");
+        }
+
+        var bookingId = EntityId.New<BookingId>();
+        var booking = Booking.Create(bookingId, standardVisitors, discountVisitors, seatNumbers);
+
+        _bookings.Add(booking);
+        Visitors += totalNewVisitors;
+
+        RaiseDomainEvent(new BookingOpened(
+            bookingId.Value,
+            MovieId.Value,
+            roomName,
+            Showtime.Value,
+            standardVisitors.Value,
+            discountVisitors.Value,
+            seatNumbers
+        ));
+
+        return bookingId;
     }
 
     public void ChangeMovie(MovieId newMovieId)
@@ -54,6 +92,5 @@ public class MovieEvent : AggregateRoot<MovieEventId>
 
     public override void ValidateState()
     {
-        // geen extra interne statusvalidatie nodig op dit moment
     }
 }
