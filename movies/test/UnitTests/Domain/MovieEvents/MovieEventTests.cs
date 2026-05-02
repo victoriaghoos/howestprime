@@ -3,19 +3,20 @@ using Howestprime.Movies.Domain.MovieEvents.ValueObjects;
 using Howestprime.Movies.Domain.MovieEvents.Events;
 using Howestprime.Movies.Domain.Movies;
 using Howestprime.Movies.Domain.Rooms;
+using System.Reflection;
+using System.Runtime.Serialization;
 
 namespace UnitTests.Domain.MovieEvents;
 
 public class MovieEventTests
 {
     [Fact]
-    public void Create_ValidMovieEventData_CreatesMovieEventSuccessfully()
+    public void Create_InitializesWithCorrectState()
     {
-        // Arrange
         var movieId = new MovieId(Guid.NewGuid());
         var roomId = new RoomId(Guid.NewGuid());
 
-        var validTime = DateTime.Today.AddDays(1).AddHours(15); 
+        var validTime = DateTime.Today.AddDays(1).AddHours(15);
         var showtime = Showtime.Create(validTime);
         var capacity = MovieEventCapacity.Create(150);
 
@@ -26,12 +27,15 @@ public class MovieEventTests
         Assert.NotNull(movieEvent);
 
         Assert.NotEqual(default(MovieEventId), movieEvent.Id);
-        
+
         Assert.Equal(movieId, movieEvent.MovieId);
         Assert.Equal(roomId, movieEvent.RoomId);
         Assert.Equal(showtime, movieEvent.Showtime);
         Assert.Equal(capacity, movieEvent.Capacity);
-        
+
+        Assert.Equal(0, movieEvent.Visitors);
+        Assert.Empty(movieEvent.Bookings);
+
         var exception = Record.Exception(() => movieEvent.ValidateState());
         Assert.Null(exception);
     }
@@ -39,15 +43,14 @@ public class MovieEventTests
     [Fact]
     public void ChangeMovie_ValidMovieId_UpdatesMovieId()
     {
-        // Arrange
         var initialMovieId = new MovieId(Guid.NewGuid());
         var roomId = new RoomId(Guid.NewGuid());
-        var validTime = DateTime.Today.AddDays(1).AddHours(15); 
+        var validTime = DateTime.Today.AddDays(1).AddHours(15);
         var showtime = Showtime.Create(validTime);
         var capacity = MovieEventCapacity.Create(150);
 
         var movieEvent = MovieEvent.Create(initialMovieId, roomId, showtime, capacity);
-        
+
         var newMovieId = new MovieId(Guid.NewGuid());
 
         // Act
@@ -60,7 +63,6 @@ public class MovieEventTests
     [Fact]
     public void MovieEventId_Equality_WorksCorrectly()
     {
-        // Arrange
         var guid = Guid.NewGuid();
         var id1 = new MovieEventId(guid);
         var id2 = new MovieEventId(guid);
@@ -74,14 +76,13 @@ public class MovieEventTests
         Assert.NotEqual(id1, id3);
         Assert.False(id1 == id3);
         Assert.True(id1 != id3);
-        
+
         Assert.Equal(id1.GetHashCode(), id2.GetHashCode());
     }
 
     [Fact]
     public void PrivateConstructor_ForEFCore_CanBeInvoked_AndInitializesDefault()
     {
-        // Arrange & Act
         var movieEvent = (MovieEvent)Activator.CreateInstance(typeof(MovieEvent), nonPublic: true)!;
 
         // Assert
@@ -90,15 +91,14 @@ public class MovieEventTests
 
         Assert.Equal(default(MovieId), movieEvent.MovieId);
         Assert.Equal(default(RoomId), movieEvent.RoomId);
-        
+
         Assert.Null(movieEvent.Showtime);
         Assert.Null(movieEvent.Capacity);
     }
 
     [Fact]
-    public void Book_HappyPath_AddsBooking_IncrementsVisitors_RaisesBookingOpened()
+    public void Book_HappyPath_AddsBooking_IncrementsVisitors_RaisesEvent()
     {
-        // Arrange
         var showtime = Showtime.Create(DateTime.UtcNow.Date.AddDays(5).AddHours(15));
         var capacity = MovieEventCapacity.Create(150);
         var movieEvent = MovieEvent.Create(new MovieId(Guid.NewGuid()), new RoomId(Guid.NewGuid()), showtime, capacity);
@@ -137,13 +137,12 @@ public class MovieEventTests
     [Fact]
     public void Book_ExceedsCapacity_ThrowsArgumentException()
     {
-        // Arrange
         var showtime = Showtime.Create(DateTime.UtcNow.Date.AddDays(5).AddHours(15));
         var capacity = MovieEventCapacity.Create(2);
         var movieEvent = MovieEvent.Create(new MovieId(Guid.NewGuid()), new RoomId(Guid.NewGuid()), showtime, capacity);
-        
+
         var standardVisitors = new StandardVisitorCount(2);
-        var discountVisitors = new DiscountVisitorCount(1); 
+        var discountVisitors = new DiscountVisitorCount(1);
 
         // Act & Assert
         var ex = Assert.Throws<ArgumentException>(() => movieEvent.Book(standardVisitors, discountVisitors, "Room A"));
@@ -152,12 +151,11 @@ public class MovieEventTests
 
     [Theory]
     [InlineData(15)]
-    public void Book_Outside14Days_ThrowsArgumentException(int daysOffset)
+    public void Book_Outside14Days_Future_Showtime_ThrowsArgumentException(int daysOffset)
     {
-        // Arrange
         var showtime = Showtime.Create(DateTime.UtcNow.Date.AddDays(daysOffset).AddHours(15));
         var movieEvent = MovieEvent.Create(new MovieId(Guid.NewGuid()), new RoomId(Guid.NewGuid()), showtime, MovieEventCapacity.Create(150));
-        
+
         var standardVisitors = new StandardVisitorCount(2);
         var discountVisitors = new DiscountVisitorCount(0);
 
@@ -167,15 +165,27 @@ public class MovieEventTests
     }
 
     [Fact]
-    public void Book_MultipleBookings_AccumulatesVisitorsAndBookings()
+    public void Book_Outside14Days_Past_Showtime_ThrowsArgumentException()
     {
-        // Arrange
+        var showtime = CreateShowtimeWithoutFactoryValidation(DateTime.UtcNow.AddDays(-1).Date.AddHours(15));
+        var movieEvent = MovieEvent.Create(new MovieId(Guid.NewGuid()), new RoomId(Guid.NewGuid()), showtime, MovieEventCapacity.Create(150));
+
+        var standardVisitors = new StandardVisitorCount(2);
+        var discountVisitors = new DiscountVisitorCount(0);
+
+        var ex = Assert.Throws<ArgumentException>(() => movieEvent.Book(standardVisitors, discountVisitors, "Room A"));
+        Assert.Contains("takes place within the next 14 days", ex.Message);
+    }
+
+    [Fact]
+    public void Book_MultipleBookings_CumulativeVisitors()
+    {
         var showtime = Showtime.Create(DateTime.UtcNow.Date.AddDays(5).AddHours(15));
         var movieEvent = MovieEvent.Create(new MovieId(Guid.NewGuid()), new RoomId(Guid.NewGuid()), showtime, MovieEventCapacity.Create(150));
-        
+
         var standardVisitors1 = new StandardVisitorCount(2);
         var discountVisitors1 = new DiscountVisitorCount(0);
-        
+
         var standardVisitors2 = new StandardVisitorCount(1);
         var discountVisitors2 = new DiscountVisitorCount(2);
 
@@ -185,6 +195,16 @@ public class MovieEventTests
 
         // Assert
         Assert.Equal(2, movieEvent.Bookings.Count);
-        Assert.Equal(5, movieEvent.Visitors); 
+        Assert.Equal(5, movieEvent.Visitors);
+    }
+
+    private static Showtime CreateShowtimeWithoutFactoryValidation(DateTime value)
+    {
+        var showtime = (Showtime)FormatterServices.GetUninitializedObject(typeof(Showtime));
+        typeof(Showtime)
+            .GetField("<Value>k__BackingField", BindingFlags.Instance | BindingFlags.NonPublic)!
+            .SetValue(showtime, value);
+
+        return showtime;
     }
 }
