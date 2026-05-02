@@ -1,5 +1,6 @@
 using Howestprime.Movies.Domain.MovieEvents;
 using Howestprime.Movies.Domain.MovieEvents.ValueObjects;
+using Howestprime.Movies.Domain.MovieEvents.Events;
 using Howestprime.Movies.Domain.Movies;
 using Howestprime.Movies.Domain.Rooms;
 
@@ -92,5 +93,98 @@ public class MovieEventTests
         
         Assert.Null(movieEvent.Showtime);
         Assert.Null(movieEvent.Capacity);
+    }
+
+    [Fact]
+    public void Book_HappyPath_AddsBooking_IncrementsVisitors_RaisesBookingOpened()
+    {
+        // Arrange
+        var showtime = Showtime.Create(DateTime.UtcNow.Date.AddDays(5).AddHours(15));
+        var capacity = MovieEventCapacity.Create(150);
+        var movieEvent = MovieEvent.Create(new MovieId(Guid.NewGuid()), new RoomId(Guid.NewGuid()), showtime, capacity);
+
+        var standardVisitors = new StandardVisitorCount(2);
+        var discountVisitors = new DiscountVisitorCount(1);
+
+        // Act
+        var bookingId = movieEvent.Book(standardVisitors, discountVisitors, "Room A");
+
+        // Assert
+        Assert.Single(movieEvent.Bookings);
+        Assert.Equal(bookingId, movieEvent.Bookings[0].Id);
+        Assert.Equal(3, movieEvent.Visitors);
+
+        var domainEvent = Assert.Single(movieEvent.DomainEvents);
+        var bookingOpened = Assert.IsType<BookingOpened>(domainEvent);
+        Assert.Equal(bookingId.Value, bookingOpened.BookingId);
+        Assert.Equal(3, bookingOpened.SeatNumbers.Count);
+    }
+
+    [Fact]
+    public void Book_ZeroVisitors_ThrowsArgumentException()
+    {
+        // Arrange
+        var showtime = Showtime.Create(DateTime.UtcNow.Date.AddDays(5).AddHours(15));
+        var movieEvent = MovieEvent.Create(new MovieId(Guid.NewGuid()), new RoomId(Guid.NewGuid()), showtime, MovieEventCapacity.Create(150));
+        
+        var standardVisitors = new StandardVisitorCount(0);
+        var discountVisitors = new DiscountVisitorCount(0);
+
+        // Act & Assert
+        Assert.Throws<ArgumentException>(() => movieEvent.Book(standardVisitors, discountVisitors, "Room A"));
+    }
+
+    [Fact]
+    public void Book_ExceedsCapacity_ThrowsArgumentException()
+    {
+        // Arrange
+        var showtime = Showtime.Create(DateTime.UtcNow.Date.AddDays(5).AddHours(15));
+        var capacity = MovieEventCapacity.Create(2);
+        var movieEvent = MovieEvent.Create(new MovieId(Guid.NewGuid()), new RoomId(Guid.NewGuid()), showtime, capacity);
+        
+        var standardVisitors = new StandardVisitorCount(2);
+        var discountVisitors = new DiscountVisitorCount(1); 
+
+        // Act & Assert
+        var ex = Assert.Throws<ArgumentException>(() => movieEvent.Book(standardVisitors, discountVisitors, "Room A"));
+        Assert.Equal("The total number of visitors exceeds the room capacity.", ex.Message);
+    }
+
+    [Theory]
+    [InlineData(15)]
+    public void Book_Outside14Days_ThrowsArgumentException(int daysOffset)
+    {
+        // Arrange
+        var showtime = Showtime.Create(DateTime.UtcNow.Date.AddDays(daysOffset).AddHours(15));
+        var movieEvent = MovieEvent.Create(new MovieId(Guid.NewGuid()), new RoomId(Guid.NewGuid()), showtime, MovieEventCapacity.Create(150));
+        
+        var standardVisitors = new StandardVisitorCount(2);
+        var discountVisitors = new DiscountVisitorCount(0);
+
+        // Act & Assert
+        var ex = Assert.Throws<ArgumentException>(() => movieEvent.Book(standardVisitors, discountVisitors, "Room A"));
+        Assert.Contains("takes place within the next 14 days", ex.Message);
+    }
+
+    [Fact]
+    public void Book_MultipleBookings_AccumulatesVisitorsAndBookings()
+    {
+        // Arrange
+        var showtime = Showtime.Create(DateTime.UtcNow.Date.AddDays(5).AddHours(15));
+        var movieEvent = MovieEvent.Create(new MovieId(Guid.NewGuid()), new RoomId(Guid.NewGuid()), showtime, MovieEventCapacity.Create(150));
+        
+        var standardVisitors1 = new StandardVisitorCount(2);
+        var discountVisitors1 = new DiscountVisitorCount(0);
+        
+        var standardVisitors2 = new StandardVisitorCount(1);
+        var discountVisitors2 = new DiscountVisitorCount(2);
+
+        // Act
+        movieEvent.Book(standardVisitors1, discountVisitors1, "Room A");
+        movieEvent.Book(standardVisitors2, discountVisitors2, "Room A");
+
+        // Assert
+        Assert.Equal(2, movieEvent.Bookings.Count);
+        Assert.Equal(5, movieEvent.Visitors); 
     }
 }
