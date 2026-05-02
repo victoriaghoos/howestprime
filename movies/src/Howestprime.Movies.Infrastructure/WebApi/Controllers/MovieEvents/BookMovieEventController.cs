@@ -29,8 +29,7 @@ public static class BookMovieEventController
         var input = new BookMovieEventInput(
             request.MovieEventId,
             request.Body.StandardVisitors,
-            request.Body.DiscountVisitors,
-            request.Body.SeatNumbers
+            request.Body.DiscountVisitors
         );
 
         var bookingId = await request.UseCase.Execute(input);
