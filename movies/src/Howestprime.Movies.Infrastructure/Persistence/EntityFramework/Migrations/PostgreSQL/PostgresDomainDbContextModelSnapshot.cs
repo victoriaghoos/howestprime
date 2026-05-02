@@ -116,6 +116,10 @@ namespace Howestprime.Movies.Infrastructure.Persistence.EntityFramework.Migratio
                                 .IsRequired()
                                 .HasColumnType("text");
 
+                            b1.PrimitiveCollection<string[]>("SeatNumbers")
+                                .IsRequired()
+                                .HasColumnType("text[]");
+
                             b1.Property<int>("StandardVisitors")
                                 .HasColumnType("integer");
 

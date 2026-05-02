@@ -9,8 +9,7 @@ namespace Howestprime.Movies.Infrastructure.WebApi.Controllers.MovieEvents;
 // DTO voor inkomende JSON body
 public sealed record BookMovieEventBody(
     int StandardVisitors,
-    int DiscountVisitors,
-    List<string> SeatNumbers
+    int DiscountVisitors
 );
 
 // request record dat route-parameters, de body en Use Case combineert
