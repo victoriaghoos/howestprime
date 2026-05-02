@@ -39,6 +39,9 @@ namespace Howestprime.Movies.Infrastructure.Persistence.EntityFramework.Migratio
                     b.Property<DateTime>("Showtime")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<int>("Visitors")
+                        .HasColumnType("integer");
+
                     b.HasKey("Id");
 
                     b.ToTable("movie_events", (string)null);
@@ -90,6 +93,43 @@ namespace Howestprime.Movies.Infrastructure.Persistence.EntityFramework.Migratio
                     b.HasKey("Id");
 
                     b.ToTable("rooms", (string)null);
+                });
+
+            modelBuilder.Entity("Howestprime.Movies.Domain.MovieEvents.MovieEvent", b =>
+                {
+                    b.OwnsMany("Howestprime.Movies.Domain.MovieEvents.Booking", "Bookings", b1 =>
+                        {
+                            b1.Property<Guid>("Id")
+                                .HasColumnType("uuid");
+
+                            b1.Property<string>("BookingStatus")
+                                .IsRequired()
+                                .HasColumnType("text");
+
+                            b1.Property<int>("DiscountVisitors")
+                                .HasColumnType("integer");
+
+                            b1.Property<Guid>("MovieEventId")
+                                .HasColumnType("uuid");
+
+                            b1.Property<string>("PaymentStatus")
+                                .IsRequired()
+                                .HasColumnType("text");
+
+                            b1.Property<int>("StandardVisitors")
+                                .HasColumnType("integer");
+
+                            b1.HasKey("Id");
+
+                            b1.HasIndex("MovieEventId");
+
+                            b1.ToTable("bookings", (string)null);
+
+                            b1.WithOwner()
+                                .HasForeignKey("MovieEventId");
+                        });
+
+                    b.Navigation("Bookings");
                 });
 
             modelBuilder.Entity("Howestprime.Movies.Domain.Movies.Movie", b =>
