@@ -37,6 +37,7 @@ public sealed class MovieEventConfiguration : IEntityTypeConfiguration<MovieEven
                           
             bookingBuilder.Property(b => b.BookingStatus).HasConversion<string>();
             bookingBuilder.Property(b => b.PaymentStatus).HasConversion<string>();
+            bookingBuilder.Property(b => b.SeatNumbers);
         });
     }
 }
