@@ -15,6 +15,7 @@ public class MovieEvent : AggregateRoot<MovieEventId>
     public Showtime Showtime { get; private set; } = default!;
     public MovieEventCapacity Capacity { get; private set; } = default!;
     public int Visitors { get; private set; } = 0;
+    
     private readonly List<Booking> _bookings = new();
     public IReadOnlyList<Booking> Bookings => _bookings.AsReadOnly();
 
@@ -57,6 +58,12 @@ public class MovieEvent : AggregateRoot<MovieEventId>
         List<string> seatNumbers,
         string roomName) 
     {
+        var timeUntilEvent = Showtime.Value - DateTime.UtcNow;
+        if (timeUntilEvent.TotalDays < 0 || timeUntilEvent.TotalDays > 14)
+        {
+            throw new ArgumentException("A movie event can only be booked if it takes place within the next 14 days.");
+        }
+
         var totalNewVisitors = standardVisitors.Value + discountVisitors.Value;
 
         Asserts.EnsureGreaterThan(totalNewVisitors, 0, "Total visitors for a booking must be greater than 0.");
