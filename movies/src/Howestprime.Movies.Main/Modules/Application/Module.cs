@@ -14,8 +14,8 @@ public static class ApplicationModule
     {
         // Register command use cases
         services.AddScoped<IUseCase<RegisterMovieInput, string>, RegisterMovie>();
-        
         services.AddScoped<IUseCase<ScheduleMovieEventInput, Guid>, ScheduleMovieEvent>();
+        services.AddScoped<IUseCase<BookMovieEventInput, Guid>, BookMovieEvent>();
 
         // Register query use cases
         services.AddScoped<IUseCase<SearchMovieCatalogInput, IReadOnlyList<MovieData>>, SearchMovieCatalog>();
