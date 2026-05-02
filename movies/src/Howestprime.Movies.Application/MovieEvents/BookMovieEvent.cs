@@ -5,12 +5,11 @@ using Howestprime.Movies.Domain.MovieEvents.ValueObjects;
 
 namespace Howestprime.Movies.Application.MovieEvents;
 
-// input DTO 
+// input DTO - AANGEPAST: SeatNumbers verwijderd
 public sealed record BookMovieEventInput(
     Guid MovieEventId, 
     int StandardVisitors, 
-    int DiscountVisitors, 
-    List<string> SeatNumbers
+    int DiscountVisitors
 );
 
 // command Use Case
@@ -39,10 +38,10 @@ public class BookMovieEvent : IUseCase<BookMovieEventInput, Guid>
         var standardVisitors = new StandardVisitorCount(input.StandardVisitors);
         var discountVisitors = new DiscountVisitorCount(input.DiscountVisitors);
 
+        // AANGEPAST: We roepen de Book methode aan ZONDER SeatNumbers
         var bookingId = movieEvent.Book(
             standardVisitors,
             discountVisitors,
-            input.SeatNumbers,
             room.Name.Value 
         );
 
