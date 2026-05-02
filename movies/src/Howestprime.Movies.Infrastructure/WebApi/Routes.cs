@@ -36,6 +36,10 @@ public static class Routes
               .WithTags("Movie Events")
               .WithDescription("Retrieve details of all movie events for a specific month.");
               
+        webApi.MapPost("/movie-events/{movieEventId:guid}/bookings", BookMovieEventController.Invoke)
+              .WithTags("Movie Events")
+              .WithDescription("Book tickets for a specific movie event.");
+              
         return app;
     }
 }
