@@ -55,7 +55,6 @@ public class MovieEvent : AggregateRoot<MovieEventId>
     public BookingId Book(
         StandardVisitorCount standardVisitors,
         DiscountVisitorCount discountVisitors,
-        List<string> seatNumbers,
         string roomName) 
     {
         var timeUntilEvent = Showtime.Value - DateTime.UtcNow;
@@ -71,6 +70,12 @@ public class MovieEvent : AggregateRoot<MovieEventId>
         if (Visitors + totalNewVisitors > Capacity.Value)
         {
             throw new ArgumentException("The total number of visitors exceeds the room capacity.");
+        }
+
+        var seatNumbers = new List<string>();
+        for (int i = 1; i <= totalNewVisitors; i++)
+        {
+            seatNumbers.Add((Visitors + i).ToString());
         }
 
         var bookingId = EntityId.New<BookingId>();
