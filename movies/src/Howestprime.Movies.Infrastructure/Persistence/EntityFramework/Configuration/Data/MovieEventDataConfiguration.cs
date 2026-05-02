@@ -14,6 +14,7 @@ public sealed class MovieEventDataConfiguration : IEntityTypeConfiguration<Movie
         builder.Property(movieEvent => movieEvent.Id).ValueGeneratedNever();
         builder.Property(movieEvent => movieEvent.Showtime).IsRequired();
         builder.Property(movieEvent => movieEvent.Capacity).IsRequired();
+        builder.Property(movieEvent => movieEvent.Visitors).IsRequired();
 
         builder.Property<Guid>("MovieId");
         builder.Property<Guid>("RoomId");
