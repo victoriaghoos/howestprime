@@ -68,4 +68,85 @@ public sealed class AssertsTests
         // Assert
         Assert.Null(Record.Exception(act));
     }
+
+    [Fact]
+    public void EnsureGreaterThan_WithValueLessThanThreshold_ShouldThrow()
+    {
+        // Arrange
+        int value = 5;
+        int threshold = 10;
+
+        // Act
+        Action act = () => Asserts.EnsureGreaterThan(value, threshold);
+
+        // Assert
+        Assert.Throws<ArgumentException>(act);
+    }
+
+    [Fact]
+    public void EnsureGreaterThan_WithValueEqualToThreshold_ShouldThrow()
+    {
+        // Arrange
+        int value = 10;
+        int threshold = 10;
+
+        // Act
+        Action act = () => Asserts.EnsureGreaterThan(value, threshold);
+
+        // Assert
+        Assert.Throws<ArgumentException>(act);
+    }
+    
+    [Fact]
+    public void EnsureGreaterThan_WithValueGreaterThanThreshold_ShouldNotThrow()
+    {
+        // Arrange
+        int value = 15;
+        int threshold = 10;
+
+        // Act
+        Action act = () => Asserts.EnsureGreaterThan(value, threshold);
+
+        // Assert
+        Assert.Null(Record.Exception(act));
+    }
+
+    [Fact]
+    public void EnsureNotNegative_WithNegativeValue_ShouldThrow()
+    {
+        // Arrange
+        int value = -1;
+
+        // Act
+        Action act = () => Asserts.EnsureNotNegative(value);
+
+        // Assert
+        Assert.Throws<ArgumentException>(act);
+    }
+    
+    [Fact]
+    public void EnsureNotNegative_WithZero_ShouldNotThrow()
+    {
+        // Arrange
+        int value = 0;
+
+        // Act
+        Action act = () => Asserts.EnsureNotNegative(value);
+
+        // Assert
+        Assert.Null(Record.Exception(act));
+    }
+
+    [Fact]
+    public void EnsureNotNegative_WithPositiveValue_ShouldNotThrow()
+    {
+        // Arrange
+        int value = 10;
+
+        // Act
+        Action act = () => Asserts.EnsureNotNegative(value);
+
+        // Assert
+        Assert.Null(Record.Exception(act));
+    }
 }
