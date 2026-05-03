@@ -72,4 +72,84 @@ public class BookingTests
         
         Assert.Null(exception);
     }
+
+    [Fact]
+    public void PrivateConstructor_ForEFCore_CanBeInvoked_AndInitializesDefault()
+    {
+        // Arrange & Act
+        var booking = (global::Howestprime.Movies.Domain.MovieEvents.Booking)Activator.CreateInstance(typeof(global::Howestprime.Movies.Domain.MovieEvents.Booking), nonPublic: true)!;
+
+        // Assert
+        Assert.NotNull(booking);
+        Assert.Equal(default(BookingId), booking.Id);
+        Assert.Empty(booking.SeatNumbers);
+    }
+
+    [Fact]
+    public void Booking_VisitorGetters_AreRetrievedCorrectly()
+    {
+        // Arrange
+        var movieEvent = CreateValidMovieEvent();
+        var standardVisitors = new StandardVisitorCount(2);
+        var discountVisitors = new DiscountVisitorCount(1);
+
+        // Act 
+        movieEvent.Book(standardVisitors, discountVisitors, "Room A");
+        var booking = movieEvent.Bookings.Single();
+
+        // Assert
+        Assert.Equal(standardVisitors, booking.StandardVisitors);
+        Assert.Equal(discountVisitors, booking.DiscountVisitors);
+        Assert.NotEqual(default(BookingId), booking.Id); 
+    }
+
+    [Fact]
+    public void BookingId_ValueProperty_IsRetrievedCorrectly()
+    {
+        // Arrange
+        var guid = Guid.NewGuid();
+        var id = new BookingId(guid);
+
+        // Act
+        var value = id.Value; 
+
+        // Assert
+        Assert.Equal(guid, value);
+    }
+
+    [Fact]
+    public void BookingId_Equality_WorksCorrectly()
+    {
+        // Arrange
+        var guid = Guid.NewGuid();
+        var id1 = new BookingId(guid);
+        var id2 = new BookingId(guid);
+        var id3 = new BookingId(Guid.NewGuid());
+
+        // Act & Assert
+        Assert.Equal(id1, id2);
+        Assert.True(id1 == id2);
+        Assert.False(id1 != id2);
+        
+        Assert.NotEqual(id1, id3);
+        Assert.False(id1 == id3);
+        Assert.True(id1 != id3);
+        
+        Assert.Equal(id1.GetHashCode(), id2.GetHashCode());
+    }
+
+    [Fact]
+    public void BookingId_ToString_TriggersHiddenPrintMembers()
+    {
+        // Arrange
+        var guid = Guid.NewGuid();
+        var id = new BookingId(guid);
+
+        // Act
+        var result = id.ToString(); 
+
+        // Assert
+        Assert.Contains("BookingId", result);
+        Assert.Contains(guid.ToString(), result);
+    }
 }
