@@ -69,4 +69,31 @@ public class PosterUrlTests
         // Assert
         Assert.Contains("https://example.com/poster.jpg", url.ToString());
     }
+
+    [Fact]
+    public void Equals_DifferentUrls_ReturnsFalse()
+    {
+        // Arrange
+        var url1 = PosterUrl.Create("https://example.com/poster1.jpg");
+        var url2 = PosterUrl.Create("https://example.com/poster2.jpg");
+
+        // Act & Assert
+        Assert.NotEqual(url1, url2); 
+        Assert.False(url1 == url2);  
+        Assert.True(url1 != url2);   
+    }
+
+    [Fact]
+    public void Clone_WithExpression_TriggersHiddenCopyConstructor()
+    {
+        // Arrange
+        var url = PosterUrl.Create("https://example.com/poster.jpg");
+
+        // Act
+        var clone = url with { };
+
+        // Assert
+        Assert.Equal(url, clone);
+        Assert.NotSame(url, clone); 
+    }
 }
