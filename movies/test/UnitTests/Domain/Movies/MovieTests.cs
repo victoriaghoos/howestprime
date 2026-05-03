@@ -64,4 +64,68 @@ public class MovieTests
             Movie.Create(title, invalidDescription, duration, releaseYear, ageRating, posterUrl, genres, actors)
         );
     }
+
+    [Fact]
+    public void PrivateConstructor_ForEFCore_CanBeInvoked_AndInitializesDefault()
+    {
+        // Arrange & Act
+        var movie = (Movie)Activator.CreateInstance(typeof(Movie), nonPublic: true)!;
+
+        // Assert
+        Assert.NotNull(movie);
+        Assert.Equal(default(MovieId), movie.Id);
+        
+        Assert.Null(movie.Title);
+        Assert.Null(movie.Description);
+    }
+
+    [Fact]
+    public void MovieId_ValueProperty_IsRetrievedCorrectly()
+    {
+        // Arrange
+        var guid = Guid.NewGuid();
+        var id = new MovieId(guid);
+
+        // Act
+        var value = id.Value; 
+
+        // Assert
+        Assert.Equal(guid, value);
+    }
+
+    [Fact]
+    public void MovieId_Equality_WorksCorrectly()
+    {
+        // Arrange
+        var guid = Guid.NewGuid();
+        var id1 = new MovieId(guid);
+        var id2 = new MovieId(guid);
+        var id3 = new MovieId(Guid.NewGuid());
+
+        // Act & Assert
+        Assert.Equal(id1, id2);
+        Assert.True(id1 == id2);
+        Assert.False(id1 != id2);
+        
+        Assert.NotEqual(id1, id3);
+        Assert.False(id1 == id3);
+        Assert.True(id1 != id3);
+        
+        Assert.Equal(id1.GetHashCode(), id2.GetHashCode());
+    }
+
+    [Fact]
+    public void MovieId_ToString_TriggersHiddenPrintMembers()
+    {
+        // Arrange
+        var guid = Guid.NewGuid();
+        var id = new MovieId(guid);
+
+        // Act
+        var result = id.ToString(); 
+
+        // Assert
+        Assert.Contains("MovieId", result);
+        Assert.Contains(guid.ToString(), result);
+    }
 }
