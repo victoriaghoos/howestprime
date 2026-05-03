@@ -58,4 +58,31 @@ public class ReleaseYearTests
         // Assert
         Assert.Contains("1999", year.ToString());
     }
+
+    [Fact]
+    public void Equals_DifferentYears_ReturnsFalse()
+    {
+        // Arrange
+        var year1 = ReleaseYear.Create(2020);
+        var year2 = ReleaseYear.Create(2021);
+
+        // Act & Assert
+        Assert.NotEqual(year1, year2);
+        Assert.False(year1 == year2);  
+        Assert.True(year1 != year2);   
+    }
+
+    [Fact]
+    public void Clone_WithExpression_TriggersHiddenCopyConstructor()
+    {
+        // Arrange
+        var year = ReleaseYear.Create(2020);
+
+        // Act
+        var clone = year with { }; // Triggert de verborgen copy-constructor
+
+        // Assert
+        Assert.Equal(year, clone);
+        Assert.NotSame(year, clone); 
+    }
 }
