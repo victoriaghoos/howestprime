@@ -10,6 +10,16 @@ namespace UnitTests.Domain.MovieEvents;
 
 public class MovieEventTests
 {
+    private static Showtime CreateShowtimeWithoutFactoryValidation(DateTime value)
+    {
+        var showtime = (Showtime)FormatterServices.GetUninitializedObject(typeof(Showtime));
+        typeof(Showtime)
+            .GetField("<Value>k__BackingField", BindingFlags.Instance | BindingFlags.NonPublic)!
+            .SetValue(showtime, value);
+
+        return showtime;
+    }
+
     [Fact]
     public void Create_InitializesWithCorrectState()
     {
@@ -198,13 +208,32 @@ public class MovieEventTests
         Assert.Equal(5, movieEvent.Visitors);
     }
 
-    private static Showtime CreateShowtimeWithoutFactoryValidation(DateTime value)
+    [Fact]
+    public void MovieEventId_ValueProperty_IsRetrievedCorrectly()
     {
-        var showtime = (Showtime)FormatterServices.GetUninitializedObject(typeof(Showtime));
-        typeof(Showtime)
-            .GetField("<Value>k__BackingField", BindingFlags.Instance | BindingFlags.NonPublic)!
-            .SetValue(showtime, value);
+        // Arrange
+        var guid = Guid.NewGuid();
+        var id = new MovieEventId(guid);
 
-        return showtime;
+        // Act
+        var value = id.Value; 
+
+        // Assert
+        Assert.Equal(guid, value);
+    }
+
+    [Fact]
+    public void MovieEventId_ToString_TriggersHiddenPrintMembers()
+    {
+        // Arrange
+        var guid = Guid.NewGuid();
+        var id = new MovieEventId(guid);
+
+        // Act
+        var result = id.ToString(); 
+
+        // Assert
+        Assert.Contains("MovieEventId", result);
+        Assert.Contains(guid.ToString(), result);
     }
 }
