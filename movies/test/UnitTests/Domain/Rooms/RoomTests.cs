@@ -60,4 +60,33 @@ public class RoomTests
         Assert.Null(room.Name);
         Assert.Null(room.Capacity);
     }
+
+    [Fact]
+    public void RoomId_ValueProperty_IsRetrievedCorrectly()
+    {
+        // Arrange
+        var guid = Guid.NewGuid();
+        var roomId = new RoomId(guid);
+
+        // Act
+        var value = roomId.Value; // Triggert de verborgen 'get' methode van de property
+
+        // Assert
+        Assert.Equal(guid, value);
+    }
+
+    [Fact]
+    public void RoomId_ToString_TriggersHiddenPrintMembers()
+    {
+        // Arrange
+        var guid = Guid.NewGuid();
+        var roomId = new RoomId(guid);
+
+        // Act
+        var result = roomId.ToString(); // Triggert de verborgen auto-generated ToString()
+
+        // Assert
+        Assert.Contains("RoomId", result);
+        Assert.Contains(guid.ToString(), result);
+    }
 }
