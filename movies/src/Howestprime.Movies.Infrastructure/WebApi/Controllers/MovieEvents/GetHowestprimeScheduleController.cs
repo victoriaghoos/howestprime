@@ -4,11 +4,11 @@ using Microsoft.AspNetCore.Mvc;
 using Howestprime.Movies.Application.Contracts.Data;
 using Howestprime.Movies.Application.Contracts.Ports;
 using Howestprime.Movies.Application.MovieEvents;
+using Howestprime.Movies.Infrastructure.WebApi.Controllers.Responses;
 
 namespace Howestprime.Movies.Infrastructure.WebApi.Controllers.MovieEvents;
 
-public record HowestprimeSchedule(IReadOnlyList<Guid> MovieIds, IReadOnlyList<MovieEventResponse> MovieEvents);
-public record MovieEventResponse(Guid Id, MovieData Movie, RoomData Room, DateTime Showtime, int Capacity);
+// Use response DTOs from Responses namespace
 
 public static class GetHowestprimeScheduleController
 {
@@ -22,18 +22,7 @@ public static class GetHowestprimeScheduleController
         var input = new SearchMovieEventsInTimerangeInput(fromDate, toDate);
         var movieEvents = await useCase.Execute(input);
 
-        var movieIds = movieEvents.Select(e => e.Movie.Id).Distinct().ToList();
-
-        var response = new HowestprimeSchedule(
-            MovieIds: movieIds,
-            MovieEvents: movieEvents.Select(e => new MovieEventResponse(
-                Id: e.Id,
-                Movie: e.Movie,
-                Room: e.Room,
-                Showtime: e.Showtime,
-                Capacity: e.Capacity
-            )).ToList()
-        );
+        var response = HowestprimeSchedule.From(movieEvents);
 
         return TypedResults.Ok(response);
     }
