@@ -1,0 +1,49 @@
+networks:
+  howestprime-test:
+    ipam:
+      config:
+        - subnet: 10.14.0.0/16 
+
+services:
+  movies-db.howestprime.test:
+    image: postgres:16
+    ports:
+      - "40221:5000" 
+    env_file:
+      - .movies-db.howestprime.test.env
+    networks:
+      - howestprime-test
+    healthcheck:
+      test: pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB || exit 1 
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 40s
+
+  messagebroker.howestprime.test:
+    image: cloudamqp/lavinmq
+    ports:
+      - "40200:5672"  
+      - "40201:15672" 
+    networks:
+      - howestprime-test
+    healthcheck:
+      test: ["CMD-SHELL", "lavinmqctl status | grep -q 'Uptime: ' || exit 1"] 
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 40s
+
+  movies.howestprime.test:
+    image: howestprime-movies:latest 
+    ports:
+      - "40220:8000" 
+    env_file:
+      - .movies.howestprime.test.env
+    networks:
+      - howestprime-test
+    depends_on:
+      movies-db.howestprime.test:
+        condition: service_healthy
+      messagebroker.howestprime.test:
+        condition: service_healthy
