@@ -24,6 +24,20 @@ servers:
                 virtualHost: /
 
 channels:
+    Howestprime.Movies.Movie.MovieRegistered:
+        address: howestprime.movies.movie.movieregistered
+        title: Receive Movie Registered
+        messages:
+            MovieRegistered:
+                $ref: '#/components/messages/MovieRegistered'
+        bindings:
+            amqp:
+                is: routingKey
+                exchange:
+                    name: howestprime
+                    type: topic
+                    routingKey: howestprime.movies.movie.movieregistered
+
     thirdparty.service.suggestions.sendcreatesuggestion:
         address: thirdparty.service.suggestions.sendcreatesuggestion
         title: Send create suggestion
@@ -53,6 +67,16 @@ channels:
                     routingKey: howestprime.ticketing.suggestions.created
 
 operations:
+    WhenMovieRegisteredSaveMovie:
+        action: receive
+        channel:
+            $ref: '#/channels/Howestprime.Movies.Movie.MovieRegistered'
+        description: |
+            Triggered when the Movies microservice registers a new movie. 
+            Consumes the message and saves the movie snapshot in the Ticketing database.
+        messages:
+            - $ref: '#/channels/Howestprime.Movies.Movie.MovieRegistered/messages/MovieRegistered'
+
     WhenSuggestionSendCreateSuggestion:
         action: receive
         channel:
@@ -75,6 +99,43 @@ operations:
 
 components:
     messages:
+        MovieRegistered:
+            name: MovieRegistered
+            title: Movie Registered Event
+            summary: Event published when a new movie is registered.
+            payload:
+                type: object
+                additionalProperties: false
+                required:
+                - movieId
+                - title
+                - duration
+                - genres
+                - ageRating
+                - posterUrl
+                properties:
+                    movieId:
+                        type: string
+                        format: uuid
+                    title:
+                        type: string
+                    releaseYear:
+                        type: integer
+                    duration:
+                        type: integer
+                    genres:
+                        type: array
+                        items:
+                            type: string
+                    actors:
+                        type: array
+                        items:
+                            type: string
+                    ageRating:
+                        type: integer
+                    posterUrl:
+                        type: string
+
         SuggestionSendCreateSuggestion:
             name: SuggestionSendCreateSuggestion
             title: Suggestion create request
