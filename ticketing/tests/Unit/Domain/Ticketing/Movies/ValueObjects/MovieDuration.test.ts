@@ -1,46 +1,52 @@
 import { assertEquals, assertExists, assertThrows } from '@std/assert';
 import {
-    Genre,
-    InvalidGenreException,
+    InvalidMovieDurationException,
+    MovieDuration,
 } from '@/Domain/Ticketing/Movies/mod.ts';
 
 // ============================================
 // Creation Tests
 // ============================================
 
-Deno.test('Genre - create with valid genre - returns instance', () => {
+Deno.test('MovieDuration - create with valid duration of 100 or less - returns exact value', () => {
     // Arrange & Act
-    const genre = Genre.create('Action');
+    const duration = MovieDuration.create(100);
 
     // Assert
-    assertExists(genre);
-    assertEquals(genre.value, 'Action');
+    assertExists(duration);
+    assertEquals(duration.value, 100);
 });
 
-Deno.test('Genre - create with surrounding whitespace - trims whitespace and returns instance', () => {
+Deno.test('MovieDuration - create with valid duration over 100 - adds 10 to value and returns instance', () => {
     // Arrange & Act
-    const genre = Genre.create('  Comedy  ');
+    const duration = MovieDuration.create(120);
 
     // Assert
-    assertExists(genre);
-    assertEquals(genre.value, 'Comedy');
+    assertExists(duration);
+    assertEquals(duration.value, 130);
 });
 
-Deno.test('Genre - create with empty string - throws exception', () => {
+Deno.test('MovieDuration - create with zero - throws exception', () => {
     // Act & Assert
     assertThrows(
-        () => Genre.create(''),
-        InvalidGenreException,
+        () => MovieDuration.create(0),
+        InvalidMovieDurationException,
     );
 });
 
-Deno.test('Genre - create with whitespace only - throws exception', () => {
+Deno.test('MovieDuration - create with negative - throws exception', () => {
     // Act & Assert
-    // Omdat de constructor trim() gebruikt, wordt '   ' gereduceerd tot ''
-    // wat vervolgens de validatie triggert.
     assertThrows(
-        () => Genre.create('   '),
-        InvalidGenreException,
+        () => MovieDuration.create(-15),
+        InvalidMovieDurationException,
+    );
+});
+
+Deno.test('MovieDuration - create with non-integer - throws exception', () => {
+    // Act & Assert
+    assertThrows(
+        () => MovieDuration.create(110.5),
+        InvalidMovieDurationException,
     );
 });
 
@@ -48,37 +54,37 @@ Deno.test('Genre - create with whitespace only - throws exception', () => {
 // Behavior Tests
 // ============================================
 
-Deno.test('Genre - equals - returns true for same genre', () => {
+Deno.test('MovieDuration - equals - returns true for same duration', () => {
     // Arrange
-    const genre1 = Genre.create('Drama');
-    const genre2 = Genre.create('Drama');
+    const duration1 = MovieDuration.create(90);
+    const duration2 = MovieDuration.create(90);
 
     // Act
-    const result = genre1.equals(genre2);
+    const result = duration1.equals(duration2);
 
     // Assert
     assertEquals(result, true);
 });
 
-Deno.test('Genre - equals - returns false for different genre', () => {
+Deno.test('MovieDuration - equals - returns false for different duration', () => {
     // Arrange
-    const genre1 = Genre.create('Drama');
-    const genre2 = Genre.create('Horror');
+    const duration1 = MovieDuration.create(90);
+    const duration2 = MovieDuration.create(120);
 
     // Act
-    const result = genre1.equals(genre2);
+    const result = duration1.equals(duration2);
 
     // Assert
     assertEquals(result, false);
 });
 
-Deno.test('Genre - toString - returns string value', () => {
+Deno.test('MovieDuration - toString - returns calculated numeric string', () => {
     // Arrange
-    const genre = Genre.create('Thriller');
+    const duration = MovieDuration.create(120);
 
     // Act
-    const result = genre.toString();
+    const result = duration.toString();
 
     // Assert
-    assertEquals(result, 'Thriller');
+    assertEquals(result, '130');
 });
