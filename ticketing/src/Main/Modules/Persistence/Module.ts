@@ -16,6 +16,8 @@ import {
 import {
     MongoDbSuggestionRepository,
     SuggestionDocumentMapper,
+    MongoDbMovieRepository,
+    MovieDocumentMapper,
 } from '@/Infrastructure/Persistence/MongoDb/Repositories/mod.ts';
 import {
     MongoDbGetSuggestionByIdQuery,
@@ -33,6 +35,7 @@ export class Persistence implements Module {
 
         MongoDbServices.add(config, serviceCollection, [
             MongoDbSuggestionRepository.name,
+            MongoDbMovieRepository.name,
         ]);
 
         // Register InMemoryContext as singleton
@@ -98,9 +101,15 @@ export class Persistence implements Module {
                 >(
                     MongoDbSuggestionRepository.name,
                 )).getOrThrow();
+                const movieRepository = (await serviceProvider.getService<
+                    MongoDbMovieRepository
+                >(
+                    MongoDbMovieRepository.name,
+                )).getOrThrow();
 
                 const unitOfWork = new MongoDbUnitOfWork(mongoClient.session);
                 unitOfWork.registerRepository(suggestionRepository);
+                unitOfWork.registerRepository(movieRepository);
 
                 const interceptors = [
                     new PublishDomainEventsMongoDbUnitOfWorkInterceptor(
@@ -125,6 +134,19 @@ export class Persistence implements Module {
                 const mapper = new SuggestionDocumentMapper();
 
                 return new MongoDbSuggestionRepository(mongoClient, mapper);
+            },
+        );
+
+        serviceCollection.addScoped(
+            MongoDbMovieRepository.name,
+            async (serviceProvider: ServiceProvider) => {
+                const mongoClient =
+                    (await serviceProvider.getService<MongoDbClient>('MongoDbClient')).getOrThrow();
+                const mapper = new MovieDocumentMapper();
+
+                await mongoClient.createCollection(MongoDbMovieRepository.collectionName);
+
+                return new MongoDbMovieRepository(mongoClient, mapper);
             },
         );
 
