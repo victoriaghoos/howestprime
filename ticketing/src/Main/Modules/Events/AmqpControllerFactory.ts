@@ -4,10 +4,15 @@ import {
     CreateSuggestionUseCase,
     type CreateSuggestionUseCaseInput,
 } from '@/Application/Ticketing/Suggestions/mod.ts';
+import {
+    SaveMovie,
+    type SaveMovieInput,
+} from '@/Application/Ticketing/Movies/mod.ts';
 import type { UseCase } from '@/Application/Ports/mod.ts';
 import {
     CreateSuggestionController,
     type CreateSuggestionRequest,
+    SaveMovieController,
 } from '@/Infrastructure/Messaging/LavinMQ/Controllers/mod.ts';
 
 import {
@@ -31,12 +36,17 @@ export class AmqpControllerFactory implements ControllerFactory {
         const normalizedOperationId = operationId.toLowerCase();
 
         switch (normalizedOperationId) {
+            case 'whenmovieregisteredsavemovie':
+                return this.createSaveMovieController();
             case 'whensuggestionsendcreatesuggestion':
                 return this.createCreateSuggestionController();
         }
 
         const normalizedEventName = eventName.toLowerCase();
         switch (normalizedEventName) {
+            case 'howestprime.movies.movie.movieregistered':
+                return this.createSaveMovieController();
+
             case 'thirdparty.service.demo.suggestion.sendcreatesuggestion':
                 return this.createCreateSuggestionController();
 
@@ -45,6 +55,14 @@ export class AmqpControllerFactory implements ControllerFactory {
                     `No controller is defined for operation '${operationId}' and event '${eventName}'`,
                 );
         }
+    }
+
+    private async createSaveMovieController(): Promise<AmqpController<unknown>> {
+        const useCase = (await this._serviceProvider.getService<
+            UseCase<SaveMovieInput, void>
+        >(SaveMovie.name)).getOrThrow();
+
+        return new SaveMovieController(useCase) as unknown as AmqpController<unknown>;
     }
 
     private async createCreateSuggestionController(): Promise<AmqpController<unknown>> {
