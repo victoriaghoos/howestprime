@@ -22,7 +22,7 @@ export class PosterUrl extends ValueObject {
 
         try {
             new URL(this._value);
-        } catch (error) {
+        } catch { 
             throw new InvalidPosterUrlException(this._value);
         }
     }
