@@ -8,6 +8,10 @@ import {
     ListSuggestionsQueryUseCase,
     WhenSuggestionCreatedConsoleLogSuggestion,
 } from '@/Application/Ticketing/Suggestions/mod.ts';
+import {
+    SaveMovie,
+    type SaveMovieInput,
+} from '@/Application/Ticketing/Movies/mod.ts';
 import { domainEventPolicies } from '@/Application/mod.ts';
 import type { Logger, UseCase } from '@/Application/Ports/mod.ts';
 import type {
@@ -50,6 +54,26 @@ export class Application implements Module {
 
                 const useCase: UseCase<CreateSuggestionUseCaseInput, string> =
                     new CreateSuggestionUseCase(
+                        unitOfWork,
+                        logger,
+                    );
+
+                return useCase;
+            },
+        );
+
+        serviceCollection.addScoped(
+            SaveMovie.name,
+            async (serviceProvider: ServiceProvider) => {
+                const unitOfWork = (await serviceProvider.getService<MongoDbUnitOfWork>(
+                    MongoDbUnitOfWork.name,
+                )).getOrThrow();
+
+                const logger = (await serviceProvider.getService<Logger>(ConsoleLogger.name))
+                    .getOrThrow();
+
+                const useCase: UseCase<SaveMovieInput, void> =
+                    new SaveMovie(
                         unitOfWork,
                         logger,
                     );
