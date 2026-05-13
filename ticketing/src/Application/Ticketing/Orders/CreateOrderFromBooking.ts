@@ -1,6 +1,6 @@
 import type { Logger, UnitOfWork, UseCase } from '@/Application/Ports/mod.ts';
 import { DomainException } from '@/Domain/Shared/mod.ts';
-import { MovieId, type MovieRepository } from '@/Domain/Ticketing/Movies/mod.ts';
+import { Movie, MovieId, type MovieRepository } from '@/Domain/Ticketing/Movies/mod.ts';
 import {
     BookingId,
     InvalidSeatCountException,
@@ -31,7 +31,7 @@ export class CreateOrderFromBooking implements UseCase<CreateOrderFromBookingInp
         this._logger.info('Creating order from booking', { bookingId: input.bookingId });
 
         return await this._unitOfWork.do<string>(async () => {
-            const movieRepo = this._unitOfWork.getRepository<MovieRepository>('Movie');
+            const movieRepo = this._unitOfWork.getRepository<MovieRepository>(Movie.name);
             const movieId = MovieId.create(input.movieId);
             const movieOpt = await movieRepo.byId(movieId);
 
