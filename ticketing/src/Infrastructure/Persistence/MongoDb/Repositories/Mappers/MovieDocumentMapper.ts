@@ -52,7 +52,7 @@ export class MovieDocumentMapper implements DocumentMapper<Movie> {
         // Koppel platte MongoDB data aan Value Objects
         movie._id = MovieId.create((snapshot._id ?? snapshot.id) as string);
         movie._title = MovieTitle.create(snapshot.title);
-        movie._duration = MovieDuration.create(snapshot.duration);
+        movie._duration = this.reconstituteStoredDuration(snapshot.duration);
         movie._genres = snapshot.genres.map(g => Genre.create(g));
         movie._ageRating = AgeRating.create(snapshot.ageRating);
         movie._posterUrl = PosterUrl.create(snapshot.posterUrl);
@@ -60,5 +60,15 @@ export class MovieDocumentMapper implements DocumentMapper<Movie> {
         movie._domainEvents = [];
 
         return movie as unknown as Movie;
+    }
+
+    private reconstituteStoredDuration(duration: number): MovieDuration {
+        const movieDuration = Object.create(MovieDuration.prototype) as {
+            _value: number;
+        };
+
+        movieDuration._value = duration;
+
+        return movieDuration as unknown as MovieDuration;
     }
 }
