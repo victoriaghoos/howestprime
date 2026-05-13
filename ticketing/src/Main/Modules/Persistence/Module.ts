@@ -6,6 +6,10 @@ import {
     InMemoryContext,
     InMemoryUnitOfWork,
 } from '@/Infrastructure/Persistence/InMemory/Shared/mod.ts';
+import {
+    InMemoryMovieRepository,
+    InMemoryOrderRepository,
+} from '@/Infrastructure/Persistence/InMemory/Repositories/mod.ts';
 
 import { PublishDomainEventsInMemoryUnitOfWorkInterceptor } from '@/Infrastructure/Persistence/InMemory/Interceptors/InMemoryUnitOfWorkInterceptors.ts';
 import { AggregateRoot, EntityId, Repository } from '@/Domain/Shared/mod.ts';
@@ -57,21 +61,17 @@ export class Persistence implements Module {
                     (await serviceProvider.getService<InMemoryDomainEventPublisher>(
                         'InMemoryDomainEventPublisher',
                     )).getOrThrow();
-
-                /*
-                const repository = (await serviceProvider.getService<InMemoryTournamentRepository>(
-                    InMemoryTournamentRepository.name,
+                const movieRepository = (await serviceProvider.getService<InMemoryMovieRepository>(
+                    InMemoryMovieRepository.name,
                 )).getOrThrow();
-                const tournamentRunRepository =
-                    (await serviceProvider.getService<InMemoryTournamentRunRepository>(
-                        InMemoryTournamentRunRepository.name,
-                    )).getOrThrow();
+                const orderRepository = (await serviceProvider.getService<InMemoryOrderRepository>(
+                    InMemoryOrderRepository.name,
+                )).getOrThrow();
 
-                    */
                 const repositories = new Map<string, Repository<AggregateRoot<EntityId>, EntityId>>(
                     [
-                        //[Tournament.name, repository],
-                        //[TournamentRun.name, tournamentRunRepository],
+                        ['Movie', movieRepository as unknown as Repository<AggregateRoot<EntityId>, EntityId>],
+                        ['Order', orderRepository as unknown as Repository<AggregateRoot<EntityId>, EntityId>],
                     ],
                 );
 
@@ -136,6 +136,28 @@ export class Persistence implements Module {
 
     private registerRepositories(serviceCollection: ServiceCollection): void {
         serviceCollection.addScoped(
+            InMemoryMovieRepository.name,
+            async (serviceProvider: ServiceProvider) => {
+                const context = (await serviceProvider.getService<InMemoryContext>(
+                    'InMemoryContext',
+                )).getOrThrow();
+
+                return new InMemoryMovieRepository(context);
+            },
+        );
+
+        serviceCollection.addScoped(
+            InMemoryOrderRepository.name,
+            async (serviceProvider: ServiceProvider) => {
+                const context = (await serviceProvider.getService<InMemoryContext>(
+                    'InMemoryContext',
+                )).getOrThrow();
+
+                return new InMemoryOrderRepository(context);
+            },
+        );
+
+        serviceCollection.addScoped(
             MongoDbSuggestionRepository.name,
             async (serviceProvider: ServiceProvider) => {
                 const mongoClient =
@@ -171,19 +193,6 @@ export class Persistence implements Module {
                 return new MongoDbOrderRepository(mongoClient, mapper);
             },
         );
-
-        /*
-        serviceCollection.addScoped(
-            InMemoryTournamentRepository.name,
-            async (serviceProvider: ServiceProvider) => {
-                const context = (await serviceProvider.getService<InMemoryContext>(
-                    InMemoryContext.name,
-                )).getOrThrow();
-
-                return new InMemoryTournamentRepository(context);
-            },
-        );
-        */
     }
 
     private registerQueries(serviceCollection: ServiceCollection): void {
