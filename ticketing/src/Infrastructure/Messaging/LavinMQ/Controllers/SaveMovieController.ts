@@ -9,7 +9,6 @@ export class SaveMovieController implements AmqpController<MovieRegistered> {
     ) {}
 
     async handle(message: MovieRegistered): Promise<void> {
-        // ACL: map externe DTO naar Use Case Input
         const input: SaveMovieInput = this.mapMessageToInput(message);
 
         await this._saveMovieUseCase.execute(input);
@@ -19,8 +18,11 @@ export class SaveMovieController implements AmqpController<MovieRegistered> {
         return {
             movieId: message.movieId,
             title: message.title,
-            duration: message.duration,
-            genres: message.genres,
+            duration: message.duration,         
+            // als message.genres een string is, vangt de controller dit op:
+            genres: typeof message.genres === 'string' 
+                ? (message.genres as string).split(',').map(g => g.trim()) 
+                : message.genres,               
             ageRating: message.ageRating,
             posterUrl: message.posterUrl,
         };
