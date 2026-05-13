@@ -1,0 +1,114 @@
+import { assertEquals, assertExists, assertThrows } from '@std/assert';
+import {
+    Order,
+    Ticket,
+    MovieInfo,
+    Seat,
+    VisitorType,
+    BookingId,
+    Customer,
+    CustomerSalutation,
+    CustomerFirstName,
+    CustomerLastName,
+    CustomerEmail,
+} from '@/Domain/Ticketing/Orders/mod.ts';
+import {
+    MovieId,
+    MovieTitle,
+    MovieDuration,
+    Genre,
+    PosterUrl,
+    AgeRating,
+} from '@/Domain/Ticketing/Movies/mod.ts';
+import { Money } from '@/Domain/Shared/ValueObjects/Money.ts';
+import { DomainException } from '@/Domain/Shared/mod.ts';
+
+Deno.test('Order - create with single standard ticket - sets price and open status', () => {
+    const movieId = MovieId.create();
+    const title = MovieTitle.create('Test Movie');
+    const duration = MovieDuration.create(100);
+    const genres = [Genre.create('Drama')];
+    const poster = PosterUrl.create('https://example.com/poster.jpg');
+    const ageRating = AgeRating.create(12);
+    const price = Money.create(10);
+
+    const movieInfo = MovieInfo.create(movieId, title, duration, genres, poster, ageRating, price);
+
+    const seat = Seat.create(1, VisitorType.Standard);
+    const ticket = Ticket.create(movieInfo, seat, 'Room 1', new Date());
+
+    const order = Order.create(BookingId.create(), [ticket]);
+
+    assertExists(order);
+    assertEquals(order.tickets.length, 1);
+    assertEquals(order.price.value, ticket.price.value);
+    assertEquals(order.status.isOpen(), true);
+});
+
+Deno.test('Order - create with standard and discounted tickets - price sums correctly', () => {
+    const movieId = MovieId.create();
+    const title = MovieTitle.create('Test Movie 2');
+    const duration = MovieDuration.create(90);
+    const genres = [Genre.create('Comedy')];
+    const poster = PosterUrl.create('https://example.com/poster2.jpg');
+    const ageRating = AgeRating.create(6);
+    const price = Money.create(20);
+
+    const movieInfo = MovieInfo.create(movieId, title, duration, genres, poster, ageRating, price);
+
+    const seat1 = Seat.create(1, VisitorType.Standard);
+    const seat2 = Seat.create(2, VisitorType.Discounted);
+    const ticket1 = Ticket.create(movieInfo, seat1, 'Room A', new Date());
+    const ticket2 = Ticket.create(movieInfo, seat2, 'Room A', new Date());
+
+    const order = Order.create(BookingId.create(), [ticket1, ticket2]);
+
+    const expected = ticket1.price.value + ticket2.price.value;
+    assertEquals(order.price.value, expected);
+});
+
+Deno.test('Order - create with no tickets throws DomainException', () => {
+    assertThrows(() => Order.create(BookingId.create(), []), DomainException);
+});
+
+Deno.test('Order - addCustomer, markAsPaid and releaseTickets lifecycle', () => {
+    const movieId = MovieId.create();
+    const title = MovieTitle.create('Lifecycle Movie');
+    const duration = MovieDuration.create(100);
+    const genres = [Genre.create('Thriller')];
+    const poster = PosterUrl.create('https://example.com/poster3.jpg');
+    const ageRating = AgeRating.create(16);
+    const price = Money.create(15);
+
+    const movieInfo = MovieInfo.create(movieId, title, duration, genres, poster, ageRating, price);
+    const seat = Seat.create(1, VisitorType.Standard);
+    const ticket = Ticket.create(movieInfo, seat, 'Room X', new Date());
+
+    const order = Order.create(BookingId.create(), [ticket]);
+
+    // markAsPaid without customer should throw
+    assertThrows(() => order.markAsPaid(), DomainException);
+
+    const customer = Customer.create(
+        CustomerSalutation.create('Mr.'),
+        CustomerFirstName.create('John'),
+        CustomerLastName.create('Doe'),
+        CustomerEmail.create('john.doe@example.com'),
+    );
+
+    // must agree to terms when adding customer
+    order.addCustomer(customer, true);
+    assertExists(order.customer);
+    assertEquals(order.agreeToTerms, true);
+
+    // now marking as paid should work
+    order.markAsPaid();
+    assertEquals(order.status.isPaid(), true);
+
+    // releasing tickets requires paid status
+    order.releaseTickets();
+    assertEquals(order.status.isTicketReleased(), true);
+
+    // cancelling a non-open order should throw
+    assertThrows(() => order.cancel(), DomainException);
+});
