@@ -8,8 +8,13 @@ import {
     SaveMovie,
     type SaveMovieInput,
 } from '@/Application/Ticketing/Movies/mod.ts';
+import {
+    CreateOrderFromBooking,
+    type CreateOrderFromBookingInput,
+} from '@/Application/Ticketing/Orders/mod.ts';
 import type { UseCase } from '@/Application/Ports/mod.ts';
 import {
+    CreateOrderFromBookingController,
     CreateSuggestionController,
     type CreateSuggestionRequest,
     SaveMovieController,
@@ -38,6 +43,8 @@ export class AmqpControllerFactory implements ControllerFactory {
         switch (normalizedOperationId) {
             case 'whenmovieregisteredsavemovie':
                 return this.createSaveMovieController();
+            case 'whenbookingopenedcreateorderfrombooking':
+                return this.createCreateOrderFromBookingController();
             case 'whensuggestionsendcreatesuggestion':
                 return this.createCreateSuggestionController();
         }
@@ -46,6 +53,9 @@ export class AmqpControllerFactory implements ControllerFactory {
         switch (normalizedEventName) {
             case 'howestprime.movies.movie.movieregistered':
                 return this.createSaveMovieController();
+
+            case 'howestprime.movies.movieevent.bookingopened':
+                return this.createCreateOrderFromBookingController();
 
             case 'thirdparty.service.demo.suggestion.sendcreatesuggestion':
                 return this.createCreateSuggestionController();
@@ -63,6 +73,14 @@ export class AmqpControllerFactory implements ControllerFactory {
         >(SaveMovie.name)).getOrThrow();
 
         return new SaveMovieController(useCase) as unknown as AmqpController<unknown>;
+    }
+
+    private async createCreateOrderFromBookingController(): Promise<AmqpController<unknown>> {
+        const useCase = (await this._serviceProvider.getService<
+            UseCase<CreateOrderFromBookingInput, string>
+        >(CreateOrderFromBooking.name)).getOrThrow();
+
+        return new CreateOrderFromBookingController(useCase) as unknown as AmqpController<unknown>;
     }
 
     private async createCreateSuggestionController(): Promise<AmqpController<unknown>> {
