@@ -28,10 +28,12 @@ Deno.test('AgeRating - create with zero - returns instance', () => {
 
 Deno.test('AgeRating - create with negative - throws exception', () => {
     // Act & Assert
-    assertThrows(
+    const error = assertThrows(
         () => AgeRating.create(-1),
         InvalidAgeRatingException,
     );
+
+    assertEquals(error.name, "InvalidAgeRatingException");
 });
 
 Deno.test('AgeRating - create with non-integer - throws exception', () => {
@@ -65,6 +67,18 @@ Deno.test('AgeRating - equals - returns false for different rating', () => {
 
     // Act
     const result = rating1.equals(rating2);
+
+    // Assert
+    assertEquals(result, false);
+});
+
+Deno.test('AgeRating - equals - returns false when compared to a different object type', () => {
+    // Arrange
+    const rating = AgeRating.create(16);
+    const fakeRating = { _value: 16 } as any;
+
+    // Act
+    const result = rating.equals(fakeRating);
 
     // Assert
     assertEquals(result, false);
