@@ -70,6 +70,18 @@ Deno.test('MovieTitle - equals - returns false for different title', () => {
     assertEquals(result, false);
 });
 
+Deno.test('MovieTitle - equals - returns false when compared to a different object type', () => {
+    // Arrange
+    const title = MovieTitle.create('Avatar');
+    const fakeTitle = { _value: 'Avatar' } as any; 
+
+    // Act
+    const result = title.equals(fakeTitle);
+
+    // Assert
+    assertEquals(result, false);
+});
+
 Deno.test('MovieTitle - toString - returns string value', () => {
     // Arrange
     const title = MovieTitle.create('Gladiator');
