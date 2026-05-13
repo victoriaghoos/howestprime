@@ -18,6 +18,8 @@ import {
     SuggestionDocumentMapper,
     MongoDbMovieRepository,
     MovieDocumentMapper,
+    MongoDbOrderRepository,
+    OrderDocumentMapper,
 } from '@/Infrastructure/Persistence/MongoDb/Repositories/mod.ts';
 import {
     MongoDbGetSuggestionByIdQuery,
@@ -36,6 +38,7 @@ export class Persistence implements Module {
         MongoDbServices.add(config, serviceCollection, [
             MongoDbSuggestionRepository.name,
             MongoDbMovieRepository.name,
+            MongoDbOrderRepository.name,
         ]);
 
         // Register InMemoryContext as singleton
@@ -106,10 +109,16 @@ export class Persistence implements Module {
                 >(
                     MongoDbMovieRepository.name,
                 )).getOrThrow();
+                const orderRepository = (await serviceProvider.getService<
+                    MongoDbOrderRepository
+                >(
+                    MongoDbOrderRepository.name,
+                )).getOrThrow();
 
                 const unitOfWork = new MongoDbUnitOfWork(mongoClient.session);
                 unitOfWork.registerRepository(suggestionRepository);
                 unitOfWork.registerRepository(movieRepository);
+                unitOfWork.registerRepository(orderRepository);
 
                 const interceptors = [
                     new PublishDomainEventsMongoDbUnitOfWorkInterceptor(
@@ -147,6 +156,19 @@ export class Persistence implements Module {
                 await mongoClient.createCollection(MongoDbMovieRepository.collectionName);
 
                 return new MongoDbMovieRepository(mongoClient, mapper);
+            },
+        );
+
+        serviceCollection.addScoped(
+            MongoDbOrderRepository.name,
+            async (serviceProvider: ServiceProvider) => {
+                const mongoClient =
+                    (await serviceProvider.getService<MongoDbClient>('MongoDbClient')).getOrThrow();
+                const mapper = new OrderDocumentMapper();
+
+                await mongoClient.createCollection(MongoDbOrderRepository.collectionName);
+
+                return new MongoDbOrderRepository(mongoClient, mapper);
             },
         );
 
