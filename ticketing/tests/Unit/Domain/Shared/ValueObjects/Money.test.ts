@@ -26,12 +26,14 @@ Deno.test('Money - create with zero - returns instance', () => {
     assertEquals(money.value, 0);
 });
 
-Deno.test('Money - create with negative amount - throws exception', () => {
+Deno.test('Money - create with negative amount - throws exception and sets correct properties', () => {
     // Act & Assert
-    assertThrows(
+    const error = assertThrows(
         () => Money.create(-5),
         InvalidMoneyException,
     );
+    assertEquals(error.message, "Money amount must be greater than or equal to 0. Received: -5.");
+    assertEquals(error.name, "InvalidMoneyException");
 });
 
 Deno.test('Money - create with Infinity - throws exception', () => {
@@ -73,6 +75,18 @@ Deno.test('Money - equals - returns false for different amount', () => {
 
     // Act
     const result = money1.equals(money2);
+
+    // Assert
+    assertEquals(result, false);
+});
+
+Deno.test('Money - equals - returns false when compared to a different object type', () => {
+    // Arrange
+    const money = Money.create(25.99);
+    const fakeMoney = { _amount: 25.99 } as any; 
+
+    // Act
+    const result = money.equals(fakeMoney);
 
     // Assert
     assertEquals(result, false);
