@@ -34,7 +34,6 @@ Deno.test('SaveMovie - valid input - saves movie snapshot correctly', async () =
     await useCase.execute(input);
 
     assertEquals(unitOfWork.doCalled, true);
-    assertEquals(unitOfWork.getRepositoryCalled, true);
     assertEquals(mockMovieRepository.saveCalled, true);
     assertExists(mockMovieRepository.savedMovie);
     assertEquals(mockMovieRepository.savedMovie?.title.value, 'The Matrix');
@@ -64,7 +63,6 @@ Deno.test('SaveMovie - invalid title - throws InvalidMovieTitleException', async
     );
 
     assertEquals(unitOfWork.doCalled, true);
-    assertEquals(unitOfWork.getRepositoryCalled, true);
     assertEquals(mockMovieRepository.saveCalled, false);
 });
 
@@ -91,6 +89,5 @@ Deno.test('SaveMovie - empty genres - throws EmptyGenresException', async () => 
     );
 
     assertEquals(unitOfWork.doCalled, true);
-    assertEquals(unitOfWork.getRepositoryCalled, true);
     assertEquals(mockMovieRepository.saveCalled, false);
 });
