@@ -36,8 +36,6 @@ Deno.test('Genre - create with empty string - throws exception', () => {
 
 Deno.test('Genre - create with whitespace only - throws exception', () => {
     // Act & Assert
-    // Omdat de constructor trim() gebruikt, wordt '   ' gereduceerd tot ''
-    // wat vervolgens de validatie triggert.
     assertThrows(
         () => Genre.create('   '),
         InvalidGenreException,
@@ -67,6 +65,18 @@ Deno.test('Genre - equals - returns false for different genre', () => {
 
     // Act
     const result = genre1.equals(genre2);
+
+    // Assert
+    assertEquals(result, false);
+});
+
+Deno.test('Genre - equals - returns false when compared to a different object type', () => {
+    // Arrange
+    const genre = Genre.create('Action');
+    const fakeGenre = { _value: 'Action' } as any;
+
+    // Act
+    const result = genre.equals(fakeGenre);
 
     // Assert
     assertEquals(result, false);
