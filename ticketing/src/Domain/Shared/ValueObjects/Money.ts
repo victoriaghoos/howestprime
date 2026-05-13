@@ -27,6 +27,10 @@ export class Money extends ValueObject {
         }
     }
 
+    multiply(factor: number): Money {
+        return Money.create(this._amount * factor);
+    }
+
     get value(): number {
         return this._amount;
     }
