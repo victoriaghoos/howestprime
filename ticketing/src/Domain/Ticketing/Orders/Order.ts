@@ -1,0 +1,130 @@
+import { AggregateRoot, UUIDEntityId, DomainException } from "../../Shared/mod.ts";
+import type { BookingId } from "./ValueObjects/BookingId.ts";
+import type { Customer } from "./ValueObjects/Customer.ts";
+import { OrderStatus, OrderStatusState } from "./ValueObjects/OrderStatus.ts";
+import type { Ticket } from "./Ticket.ts";
+import { Money } from "../../Shared/ValueObjects/Money.ts";
+
+export class OrderId extends UUIDEntityId {
+    private constructor(id?: string) {
+        super(id);
+    }
+
+    static create(value?: string): OrderId {
+        return new OrderId(value);
+    }
+}
+
+export class Order extends AggregateRoot<OrderId> {
+    private readonly _bookingId: BookingId;
+    private _status: OrderStatus;
+    private _customer?: Customer;
+    private _agreeToTerms: boolean;
+    private readonly _tickets: Ticket[];
+    private readonly _price: Money;
+
+    private constructor(
+        id: OrderId,
+        bookingId: BookingId,
+        status: OrderStatus,
+        agreeToTerms: boolean,
+        tickets: Ticket[],
+        price: Money,
+        customer?: Customer
+    ) {
+        super(id);
+        this._bookingId = bookingId;
+        this._status = status;
+        this._agreeToTerms = agreeToTerms;
+        this._tickets = tickets;
+        this._price = price;
+        this._customer = customer;
+    }
+
+    /**
+     * nieuwe open Order aan te maken vanuit de BookingOpened event
+     */
+    static create(bookingId: BookingId, tickets: Ticket[]): Order {
+        // A newly created order must have at least one ticket
+        if (!tickets || tickets.length === 0) {
+            throw new DomainException("An order must have at least one ticket.");
+        }
+
+        // The order price is derived from the sum of the ticket prices
+        const totalPriceValue = tickets.reduce((sum, ticket) => sum + ticket.price.value, 0);
+        const totalPrice = Money.create(totalPriceValue);
+
+        const order = new Order(
+            OrderId.create(),
+            bookingId,
+            OrderStatus.create(OrderStatusState.Open), 
+            false, 
+            tickets,
+            totalPrice
+        );
+
+        return order;
+    }
+
+    get orderId(): OrderId { return this._id as OrderId; }
+    get bookingId(): BookingId { return this._bookingId; }
+    get status(): OrderStatus { return this._status; }
+    get customer(): Customer | undefined { return this._customer; }
+    get agreeToTerms(): boolean { return this._agreeToTerms; }
+    get tickets(): Ticket[] { return [...this._tickets]; } 
+    get price(): Money { return this._price; }
+
+    /**
+     * FR03: Voeg klantgegevens toe en accepteer voorwaarden.
+     */
+    addCustomer(customer: Customer, agreeToTerms: boolean): void {
+        if (!this._status.isOpen()) {
+            throw new DomainException("Customer information can only be added when the order is open.");
+        }
+        if (!agreeToTerms) {
+            throw new DomainException("Customer must agree to the terms and conditions.");
+        }
+        this._customer = customer;
+        this._agreeToTerms = true;
+    }
+
+    /**
+     * FR06: Markeer order als betaald.
+     */
+    markAsPaid(): void {
+        if (!this._status.isOpen()) {
+            throw new DomainException("Only open orders can be marked as paid.");
+        }
+        if (!this._agreeToTerms || !this._customer) {
+            throw new DomainException("Cannot pay an order without accepted terms and customer info.");
+        }
+
+        this._status = this._status.transitionTo(OrderStatus.create(OrderStatusState.Paid));
+        
+        // later 'this.raise(OrderPaid.create(...))' voor domein event
+    }
+
+    /**
+     * FR07: Geef de tickets vrij na betaling.
+     */
+    releaseTickets(): void {
+        if (!this._status.isPaid()) {
+            throw new DomainException("Tickets can only be released when the order is paid.");
+        }
+
+        this._status = this._status.transitionTo(OrderStatus.create(OrderStatusState.TicketReleased));
+        
+        // later 'this.raise(TicketsReleased.create(...))' 
+    }
+
+    /**
+     * FR08: Annuleer een bestelling bij een mislukte betaling.
+     */
+    cancel(): void {
+        if (!this._status.isOpen()) {
+            throw new DomainException("Only open orders can be cancelled.");
+        }
+        
+        this._status = this._status.transitionTo(OrderStatus.create(OrderStatusState.Cancelled));
+    }
+}
