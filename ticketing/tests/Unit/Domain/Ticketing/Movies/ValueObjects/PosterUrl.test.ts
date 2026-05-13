@@ -78,6 +78,18 @@ Deno.test('PosterUrl - equals - returns false for different url', () => {
     assertEquals(result, false);
 });
 
+Deno.test('PosterUrl - equals - returns false when compared to a different object type', () => {
+    // Arrange
+    const url = PosterUrl.create('https://example.com/poster.jpg');
+    const fakeUrl = { _value: 'https://example.com/poster.jpg' } as any;
+
+    // Act
+    const result = url.equals(fakeUrl);
+
+    // Assert
+    assertEquals(result, false);
+});
+
 Deno.test('PosterUrl - toString - returns string value', () => {
     // Arrange
     const url = PosterUrl.create('https://example.com/poster.jpg');
