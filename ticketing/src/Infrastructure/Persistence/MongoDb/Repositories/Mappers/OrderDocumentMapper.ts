@@ -138,7 +138,7 @@ export class OrderDocumentMapper implements DocumentMapper<Order> {
 			_email: CustomerEmail;
 		};
 
-		customer._salutation = CustomerSalutation.create(snapshot.salutation as any);
+		customer._salutation = CustomerSalutation.create(snapshot.salutation);
 		customer._firstname = CustomerFirstName.create(snapshot.firstname);
 		customer._lastname = CustomerLastName.create(snapshot.lastname);
 		customer._email = CustomerEmail.create(snapshot.email);
