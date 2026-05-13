@@ -78,6 +78,18 @@ Deno.test('MovieDuration - equals - returns false for different duration', () =>
     assertEquals(result, false);
 });
 
+Deno.test('MovieDuration - equals - returns false when compared to a different object type', () => {
+    // Arrange
+    const duration = MovieDuration.create(120);
+    const fakeDuration = { _value: 130 } as any; 
+
+    // Act
+    const result = duration.equals(fakeDuration);
+
+    // Assert
+    assertEquals(result, false);
+});
+
 Deno.test('MovieDuration - toString - returns calculated numeric string', () => {
     // Arrange
     const duration = MovieDuration.create(120);
