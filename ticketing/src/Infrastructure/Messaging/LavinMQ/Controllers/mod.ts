@@ -6,3 +6,7 @@ export {
 export {
     SaveMovieController,
 } from './SaveMovieController.ts';
+
+export {
+    CreateOrderFromBookingController,
+} from './CreateOrderFromBookingController.ts';
