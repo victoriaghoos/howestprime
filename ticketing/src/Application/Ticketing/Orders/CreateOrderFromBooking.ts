@@ -6,7 +6,6 @@ import {
     InvalidSeatCountException,
     MovieInfo,
     Order,
-    type OrderRepository,
     Seat,
     Ticket,
     VisitorType,
@@ -78,8 +77,7 @@ export class CreateOrderFromBooking implements UseCase<CreateOrderFromBookingInp
             const bookingId = BookingId.create(input.bookingId);
             const order = Order.create(bookingId, tickets);
 
-            const orderRepo = this._unitOfWork.getRepository<OrderRepository>('Order');
-            await orderRepo.save(order);
+            await this._unitOfWork.save(order);
 
             this._logger.info('Order created successfully', { orderId: order.orderId.value });
 
