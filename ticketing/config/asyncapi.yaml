@@ -38,6 +38,20 @@ channels:
                     type: topic
                     routingKey: howestprime.movies.movie.movieregistered
 
+    Howestprime.Movies.MovieEvent.BookingOpened:
+        address: howestprime.movies.movieevent.bookingopened
+        title: Receive Booking Opened
+        messages:
+            BookingOpened:
+                $ref: '#/components/messages/BookingOpened'
+        bindings:
+            amqp:
+                is: routingKey
+                exchange:
+                    name: howestprime
+                    type: topic
+                    routingKey: howestprime.movies.movieevent.bookingopened
+
     thirdparty.service.suggestions.sendcreatesuggestion:
         address: thirdparty.service.suggestions.sendcreatesuggestion
         title: Send create suggestion
@@ -77,6 +91,15 @@ operations:
         messages:
             - $ref: '#/channels/Howestprime.Movies.Movie.MovieRegistered/messages/MovieRegistered'
 
+    WhenBookingOpenedCreateOrderFromBooking:
+        action: receive
+        channel:
+            $ref: '#/channels/Howestprime.Movies.MovieEvent.BookingOpened'
+        description: |
+            Triggered when a booking is opened to create a new order.
+        messages:
+            - $ref: '#/channels/Howestprime.Movies.MovieEvent.BookingOpened/messages/BookingOpened'
+
     WhenSuggestionSendCreateSuggestion:
         action: receive
         channel:
@@ -107,12 +130,14 @@ components:
                 type: object
                 additionalProperties: false
                 required:
-                - movieId
-                - title
-                - duration
-                - genres
-                - ageRating
-                - posterUrl
+                    - movieId
+                    - title
+                    - releaseYear      
+                    - duration
+                    - genres
+                    - actors           
+                    - ageRating
+                    - posterUrl
                 properties:
                     movieId:
                         type: string
@@ -124,17 +149,49 @@ components:
                     duration:
                         type: integer
                     genres:
-                        type: array
-                        items:
-                            type: string
+                        type: string  
                     actors:
-                        type: array
-                        items:
-                            type: string
+                        type: string  
                     ageRating:
                         type: integer
                     posterUrl:
                         type: string
+
+        BookingOpened:
+            name: BookingOpened
+            title: Booking Opened
+            summary: A booking was opened in the movies microservice.
+            payload:
+                type: object
+                additionalProperties: false
+                required:
+                    - bookingId
+                    - movieId
+                    - room
+                    - showtime
+                    - standardVisitors
+                    - discountedVisitors
+                    - seatNumbers
+                properties:
+                    bookingId:
+                        type: string
+                        format: uuid
+                    movieId:
+                        type: string
+                        format: uuid
+                    room:
+                        type: string
+                    showtime:
+                        type: string
+                        format: date-time
+                    standardVisitors:
+                        type: integer
+                    discountedVisitors:
+                        type: integer
+                    seatNumbers:
+                        type: array
+                        items:
+                            type: integer
 
         SuggestionSendCreateSuggestion:
             name: SuggestionSendCreateSuggestion
