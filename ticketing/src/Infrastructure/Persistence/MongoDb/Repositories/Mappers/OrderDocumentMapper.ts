@@ -170,7 +170,7 @@ export class OrderDocumentMapper implements DocumentMapper<Order> {
 
 		movieInfo._movieId = MovieId.create(snapshot.movieInfo.movieId);
 		movieInfo._title = MovieTitle.create(snapshot.movieInfo.title);
-		movieInfo._duration = MovieDuration.create(snapshot.movieInfo.duration);
+		movieInfo._duration = this.reconstituteStoredDuration(snapshot.movieInfo.duration);
 		movieInfo._genres = snapshot.movieInfo.genres.map((g) => Genre.create(g));
 		movieInfo._posterUrl = PosterUrl.create(snapshot.movieInfo.posterUrl);
 		movieInfo._ageRating = AgeRating.create(snapshot.movieInfo.ageRating);
@@ -184,5 +184,15 @@ export class OrderDocumentMapper implements DocumentMapper<Order> {
 		ticket._price = Money.create(snapshot.price);
 
 		return ticket as unknown as Ticket;
+	}
+
+	private reconstituteStoredDuration(duration: number): MovieDuration {
+		const movieDuration = Object.create(MovieDuration.prototype) as {
+			_value: number;
+		};
+
+		movieDuration._value = duration;
+
+		return movieDuration as unknown as MovieDuration;
 	}
 }
