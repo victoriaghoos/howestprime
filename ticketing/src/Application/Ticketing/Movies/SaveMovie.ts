@@ -7,7 +7,6 @@ import {
     Genre,
     AgeRating,
     PosterUrl,
-    type MovieRepository
 } from "@/Domain/Ticketing/Movies/mod.ts"; 
 
 export interface SaveMovieInput {
@@ -32,9 +31,6 @@ export class SaveMovie implements UseCase<SaveMovieInput, void> {
         this._logger.info("Executing SaveMovie use case", { movieId: input.movieId });
 
         await this._unitOfWork.do(async () => {
-            // Haal repo op via de port
-            const repo = this._unitOfWork.getRepository<MovieRepository>("Movie");
-
             // Map primitieve input naar Value Objects
             const movieId = MovieId.create(input.movieId);
             const title = MovieTitle.create(input.title);
@@ -53,8 +49,8 @@ export class SaveMovie implements UseCase<SaveMovieInput, void> {
                 posterUrl
             );
 
-            // Persisteer de film
-            await repo.save(movie);
+            await this._unitOfWork.save(movie);
+            
             this._logger.info("Movie snapshot successfully saved", { movieId: input.movieId });
         });
     }
