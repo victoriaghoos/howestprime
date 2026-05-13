@@ -12,6 +12,10 @@ import {
     SaveMovie,
     type SaveMovieInput,
 } from '@/Application/Ticketing/Movies/mod.ts';
+import {
+    CreateOrderFromBooking,
+    type CreateOrderFromBookingInput,
+} from '@/Application/Ticketing/Orders/mod.ts';
 import { domainEventPolicies } from '@/Application/mod.ts';
 import type { Logger, UseCase } from '@/Application/Ports/mod.ts';
 import type {
@@ -74,6 +78,26 @@ export class Application implements Module {
 
                 const useCase: UseCase<SaveMovieInput, void> =
                     new SaveMovie(
+                        unitOfWork,
+                        logger,
+                    );
+
+                return useCase;
+            },
+        );
+
+        serviceCollection.addScoped(
+            CreateOrderFromBooking.name,
+            async (serviceProvider: ServiceProvider) => {
+                const unitOfWork = (await serviceProvider.getService<MongoDbUnitOfWork>(
+                    MongoDbUnitOfWork.name,
+                )).getOrThrow();
+
+                const logger = (await serviceProvider.getService<Logger>(ConsoleLogger.name))
+                    .getOrThrow();
+
+                const useCase: UseCase<CreateOrderFromBookingInput, string> =
+                    new CreateOrderFromBooking(
                         unitOfWork,
                         logger,
                     );
