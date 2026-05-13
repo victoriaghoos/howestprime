@@ -2,14 +2,14 @@ import type { Logger, UnitOfWork, UseCase } from '@/Application/Ports/mod.ts';
 import { DomainException } from '@/Domain/Shared/mod.ts';
 import { MovieId, type MovieRepository } from '@/Domain/Ticketing/Movies/mod.ts';
 import {
-BookingId,
-InvalidSeatCountException,
-MovieInfo,
-Order,
-type OrderRepository,
-Seat,
-Ticket,
-VisitorType,
+    BookingId,
+    InvalidSeatCountException,
+    MovieInfo,
+    Order,
+    type OrderRepository,
+    Seat,
+    Ticket,
+    VisitorType,
 } from '@/Domain/Ticketing/Orders/mod.ts';
 
 export interface CreateOrderFromBookingInput {
@@ -25,7 +25,7 @@ export interface CreateOrderFromBookingInput {
 export class CreateOrderFromBooking implements UseCase<CreateOrderFromBookingInput, string> {
     constructor(
         private readonly _unitOfWork: UnitOfWork,
-        private readonly _logger: Logger
+        private readonly _logger: Logger,
     ) {}
 
     async execute(input: CreateOrderFromBookingInput): Promise<string> {
@@ -37,9 +37,13 @@ export class CreateOrderFromBooking implements UseCase<CreateOrderFromBookingInp
             const movieOpt = await movieRepo.byId(movieId);
 
             if (!movieOpt.isPresent) {
-                throw new DomainException(`Movie with ID ${input.movieId} not found in Ticketing database.`);
+                throw new DomainException(
+                    `Movie with ID ${input.movieId} not found in Ticketing database.`,
+                );
             }
-            const movie = movieOpt.value;
+            const movie = movieOpt.getOrThrow(
+                `Movie with id '${input.movieId}' should be present.`,
+            );
 
             const movieInfo = MovieInfo.create(
                 movie.id,
@@ -48,7 +52,7 @@ export class CreateOrderFromBooking implements UseCase<CreateOrderFromBookingInp
                 movie.genres,
                 movie.posterUrl,
                 movie.ageRating,
-                movie.price
+                movie.price,
             );
 
             const totalVisitors = input.standardVisitors + input.discountedVisitors;
@@ -78,7 +82,7 @@ export class CreateOrderFromBooking implements UseCase<CreateOrderFromBookingInp
             await orderRepo.save(order);
 
             this._logger.info('Order created successfully', { orderId: order.orderId.value });
-            
+
             return order.orderId.value;
         });
     }
