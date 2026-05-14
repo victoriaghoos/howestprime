@@ -1,10 +1,19 @@
-import { AggregateRoot, UUIDEntityId, DomainException } from "../../Shared/mod.ts";
+import { AggregateRoot, UUIDEntityId } from "../../Shared/mod.ts";
 import type { BookingId } from "./ValueObjects/BookingId.ts";
 import type { Customer } from "./ValueObjects/Customer.ts";
 import { OrderStatus, OrderStatusState } from "./ValueObjects/OrderStatus.ts";
 import type { Ticket } from "./Ticket.ts";
 import { Money } from "../../Shared/ValueObjects/Money.ts";
 import { CustomerInfoAdded } from "./Events/CustomerInfoAdded.ts";
+import {
+    OrderMustHaveAtLeastOneTicketException,
+    CannotAddCustomerWhenNotOpenException,
+    CustomerMustAgreeToTermsException,
+    OrderNotOpenException,
+    CannotPayWithoutCustomerException,
+    TicketsNotPaidException,
+    CannotCancelUnlessOpenException,
+} from "./OrderExceptions.ts";
 
 export class OrderId extends UUIDEntityId {
     private constructor(id?: string) {
@@ -48,7 +57,7 @@ export class Order extends AggregateRoot<OrderId> {
     static create(bookingId: BookingId, tickets: Ticket[]): Order {
         // A newly created order must have at least one ticket
         if (!tickets || tickets.length === 0) {
-            throw new DomainException("An order must have at least one ticket.");
+            throw new OrderMustHaveAtLeastOneTicketException();
         }
 
         // The order price is derived from the sum of the ticket prices
@@ -80,10 +89,10 @@ export class Order extends AggregateRoot<OrderId> {
      */
     addCustomer(customer: Customer, agreeToTerms: boolean): void {
         if (!this._status.isOpen()) {
-            throw new DomainException("Customer information can only be added when the order is open.");
+            throw new CannotAddCustomerWhenNotOpenException();
         }
         if (!agreeToTerms) {
-            throw new DomainException("Customer must agree to the terms and conditions.");
+            throw new CustomerMustAgreeToTermsException();
         }
         
         this._customer = customer;
@@ -97,10 +106,10 @@ export class Order extends AggregateRoot<OrderId> {
      */
     markAsPaid(): void {
         if (!this._status.isOpen()) {
-            throw new DomainException("Only open orders can be marked as paid.");
+            throw new OrderNotOpenException();
         }
         if (!this._agreeToTerms || !this._customer) {
-            throw new DomainException("Cannot pay an order without accepted terms and customer info.");
+            throw new CannotPayWithoutCustomerException();
         }
 
         this._status = this._status.transitionTo(OrderStatus.create(OrderStatusState.Paid));
@@ -113,7 +122,7 @@ export class Order extends AggregateRoot<OrderId> {
      */
     releaseTickets(): void {
         if (!this._status.isPaid()) {
-            throw new DomainException("Tickets can only be released when the order is paid.");
+            throw new TicketsNotPaidException();
         }
 
         this._status = this._status.transitionTo(OrderStatus.create(OrderStatusState.TicketReleased));
@@ -126,7 +135,7 @@ export class Order extends AggregateRoot<OrderId> {
      */
     cancel(): void {
         if (!this._status.isOpen()) {
-            throw new DomainException("Only open orders can be cancelled.");
+            throw new CannotCancelUnlessOpenException();
         }
         
         this._status = this._status.transitionTo(OrderStatus.create(OrderStatusState.Cancelled));
