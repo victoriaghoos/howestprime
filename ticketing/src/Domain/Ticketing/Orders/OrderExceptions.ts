@@ -34,3 +34,52 @@ export class InvalidCustomerException extends DomainException {
         this.name = "InvalidCustomerException";
     }
 }
+
+export class OrderMustHaveAtLeastOneTicketException extends DomainException {
+    constructor() {
+        super("An order must have at least one ticket.");
+        this.name = "OrderMustHaveAtLeastOneTicketException";
+    }
+}
+
+export class CannotAddCustomerWhenNotOpenException extends DomainException {
+    constructor() {
+        super("Customer information can only be added when the order is open.");
+        this.name = "CannotAddCustomerWhenNotOpenException";
+    }
+}
+
+export class CustomerMustAgreeToTermsException extends DomainException {
+    constructor() {
+        super("Customer must agree to the terms and conditions.");
+        this.name = "CustomerMustAgreeToTermsException";
+    }
+}
+
+export class OrderNotOpenException extends DomainException {
+    constructor() {
+        super("Only open orders can be marked as paid.");
+        this.name = "OrderNotOpenException";
+    }
+}
+
+export class CannotPayWithoutCustomerException extends DomainException {
+    constructor() {
+        super("Cannot pay an order without accepted terms and customer info.");
+        this.name = "CannotPayWithoutCustomerException";
+    }
+}
+
+export class TicketsNotPaidException extends DomainException {
+    constructor() {
+        super("Tickets can only be released when the order is paid.");
+        this.name = "TicketsNotPaidException";
+    }
+}
+
+export class CannotCancelUnlessOpenException extends DomainException {
+    constructor() {
+        super("Only open orders can be cancelled.");
+        this.name = "CannotCancelUnlessOpenException";
+    }
+}
