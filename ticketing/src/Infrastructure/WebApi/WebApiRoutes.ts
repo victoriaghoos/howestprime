@@ -1,4 +1,5 @@
 import {
+    AddCustomerToOrderController,
     CreateSuggestionController,
     GetSuggestionByIdController,
     ListSuggestionsController,
@@ -11,6 +12,7 @@ export class WebApiRoutes implements Routes {
             .mapGet(ListSuggestionsController.name, '/api/suggestions')
             .mapPost(CreateSuggestionController.name, '/api/suggestions')
             .mapGet(GetSuggestionByIdController.name, '/api/suggestions/:suggestionId')
+            .mapPost(AddCustomerToOrderController.name, '/api/orders/:orderId/customer')
             .build();
     }
 }
