@@ -7,12 +7,17 @@ import {
     type GetSuggestionByIdQueryUseCaseInput,
     ListSuggestionsQueryUseCase,
 } from '@/Application/Ticketing/Suggestions/mod.ts';
+import {
+    AddCustomerToOrder,
+    type AddCustomerToOrderInput,
+} from '@/Application/Ticketing/Orders/mod.ts';
 import type { UseCase } from '@/Application/Ports/mod.ts';
 import type {
     SuggestionByIdReadModel,
     SuggestionListItemReadModel,
 } from '@/Application/Ports/Queries/mod.ts';
 import {
+    AddCustomerToOrderController,
     CreateSuggestionController,
     GetSuggestionByIdController,
     ListSuggestionsController,
@@ -43,6 +48,8 @@ export class WebApiControllerFactory implements ControllerFactory {
                 return await this.createListSuggestionsController();
             case GetSuggestionByIdController.name:
                 return await this.createGetSuggestionByIdController();
+            case AddCustomerToOrderController.name:
+                return await this.createAddCustomerToOrderController();
 
             default:
                 throw new IllegalStateException(
@@ -73,5 +80,13 @@ export class WebApiControllerFactory implements ControllerFactory {
         >(GetSuggestionByIdQueryUseCase.name)).getOrThrow();
 
         return new GetSuggestionByIdController(useCase);
+    }
+
+    private async createAddCustomerToOrderController(): Promise<AddCustomerToOrderController> {
+        const useCase = (await this._serviceProvider.getService<
+            UseCase<AddCustomerToOrderInput, void>
+        >(AddCustomerToOrder.name)).getOrThrow();
+
+        return new AddCustomerToOrderController(useCase);
     }
 }
