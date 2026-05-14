@@ -5,6 +5,7 @@ import {
     CorsRulesMiddleware,
     GlobalExceptionHandlerMiddleware,
     HealthCheckMiddleware,
+    SwaggerUiMiddleware,
     WebApiRoutes,
 } from '@/Infrastructure/WebApi/mod.ts';
 import { OakServices, OakWebServer } from '@/Infrastructure/WebApi/Shared/mod.ts';
@@ -18,7 +19,8 @@ export class WebApi implements Module {
             .addMiddleware(serviceCollection, [
                 CorsRulesMiddleware.Add(),
                 GlobalExceptionHandlerMiddleware.Add(),
-                HealthCheckMiddleware.Add(),
+                    HealthCheckMiddleware.Add(),
+                    SwaggerUiMiddleware.Add(),
             ]);
 
         serviceCollection.addScoped(
