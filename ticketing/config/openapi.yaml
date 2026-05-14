@@ -99,6 +99,40 @@ paths:
                     $ref: '#/components/responses/NotFoundProblem'
                 '500':
                     $ref: '#/components/responses/InternalServerErrorProblem'
+    /api/orders/{orderId}/customer:
+        post:
+            tags:
+                - Orders
+            summary: Associate a customer with an order
+            operationId: createOrderCustomer
+            parameters:
+                - $ref: '#/components/parameters/OrderId'
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CreateOrderCustomerRequest'
+                        examples:
+                            createCustomer:
+                                value:
+                                    salutation: Mr.
+                                    firstName: John
+                                    lastName: Doe
+                                    email: john.doe@example.com
+                                    agreeToTerms: true
+            responses:
+                '201':
+                    description: Customer associated with order
+                    headers:
+                        Location:
+                            $ref: '#/components/headers/Location'
+                '400':
+                    $ref: '#/components/responses/BadRequestProblem'
+                '404':
+                    $ref: '#/components/responses/NotFoundProblem'
+                '500':
+                    $ref: '#/components/responses/InternalServerErrorProblem'
 
 components:
     parameters:
@@ -107,6 +141,13 @@ components:
             in: path
             required: true
             description: Suggestion identifier
+            schema:
+                $ref: '#/components/schemas/UUID'
+        OrderId:
+            name: orderId
+            in: path
+            required: true
+            description: Order identifier
             schema:
                 $ref: '#/components/schemas/UUID'
 
@@ -221,3 +262,38 @@ components:
         UUID:
             type: string
             format: uuid
+            
+        CreateOrderCustomerRequest:
+            type: object
+            required:
+                - salutation
+                - firstName
+                - lastName
+                - email
+                - agreeToTerms
+            properties:
+                salutation:
+                    type: string
+                    enum: 
+                        - Mr.
+                        - Ms.
+                        - Mx.
+                    example: Mr.
+                firstName:
+                    type: string
+                    minLength: 1
+                    maxLength: 100
+                    example: John
+                lastName:
+                    type: string
+                    minLength: 1
+                    maxLength: 100
+                    example: Doe
+                email:
+                    type: string
+                    format: email
+                    maxLength: 254
+                    example: john.doe@example.com
+                agreeToTerms:
+                    type: boolean
+                    example: true
