@@ -15,6 +15,8 @@ import {
 import {
     CreateOrderFromBooking,
     type CreateOrderFromBookingInput,
+    AddCustomerToOrder,
+    type AddCustomerToOrderInput,
 } from '@/Application/Ticketing/Orders/mod.ts';
 import { domainEventPolicies } from '@/Application/mod.ts';
 import type { Logger, UseCase } from '@/Application/Ports/mod.ts';
@@ -98,6 +100,26 @@ export class Application implements Module {
 
                 const useCase: UseCase<CreateOrderFromBookingInput, string> =
                     new CreateOrderFromBooking(
+                        unitOfWork,
+                        logger,
+                    );
+
+                return useCase;
+            },
+        );
+
+        serviceCollection.addScoped(
+            AddCustomerToOrder.name,
+            async (serviceProvider: ServiceProvider) => {
+                const unitOfWork = (await serviceProvider.getService<MongoDbUnitOfWork>(
+                    MongoDbUnitOfWork.name,
+                )).getOrThrow();
+
+                const logger = (await serviceProvider.getService<Logger>(ConsoleLogger.name))
+                    .getOrThrow();
+
+                const useCase: UseCase<AddCustomerToOrderInput, void> =
+                    new AddCustomerToOrder(
                         unitOfWork,
                         logger,
                     );
