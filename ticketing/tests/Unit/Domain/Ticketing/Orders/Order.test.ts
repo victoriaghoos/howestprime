@@ -159,6 +159,14 @@ Deno.test('Order - cancel while open changes status to cancelled', () => {
     assertEquals(order.status.isCancelled(), true);
 });
 
+Deno.test('Order - markAsPaid on non-open order throws DomainException', () => {
+    const order = createTestOrder();
+
+    order.cancel();
+
+    assertThrows(() => order.markAsPaid(), DomainException);
+});
+
 Deno.test('Order - addCustomer, markAsPaid and releaseTickets lifecycle', () => {
     const movieId = MovieId.create();
     const title = MovieTitle.create('Lifecycle Movie');
