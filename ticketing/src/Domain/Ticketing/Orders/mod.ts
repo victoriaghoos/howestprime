@@ -8,6 +8,9 @@ export * from "./OrderRepository.ts";
 // Exceptions
 export * from "./OrderExceptions.ts";
 
+// Events
+export * from './Events/CustomerInfoAdded.ts';
+
 // Value Objects
 export * from "./ValueObjects/BookingId.ts";
 export * from "./ValueObjects/Customer.ts";
