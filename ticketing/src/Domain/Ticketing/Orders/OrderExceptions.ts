@@ -83,3 +83,10 @@ export class CannotCancelUnlessOpenException extends DomainException {
         this.name = "CannotCancelUnlessOpenException";
     }
 }
+
+export class OrderNotFoundException extends DomainException {
+    constructor(bookingIdOrOrderId: string) {
+        super(`Order with ID "${bookingIdOrOrderId}" not found.`);
+        this.name = "OrderNotFoundException";
+    }
+}
