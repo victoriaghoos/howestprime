@@ -5,6 +5,14 @@ import {
     InvalidSeatCountException,
     InvalidRoomException,
     InvalidCustomerException,
+    OrderMustHaveAtLeastOneTicketException,
+    CannotAddCustomerWhenNotOpenException,
+    CustomerMustAgreeToTermsException,
+    OrderNotOpenException,
+    CannotPayWithoutCustomerException,
+    TicketsNotPaidException,
+    CannotCancelUnlessOpenException,
+    OrderNotFoundException,
 } from '@/Domain/Ticketing/Orders/OrderExceptions.ts';
 
 Deno.test('InvalidOrderStatusTransitionException - message', () => {
@@ -165,4 +173,138 @@ Deno.test('InvalidCustomerException - name', () => {
 
     // Act & Assert
     assertEquals(exception.name, 'InvalidCustomerException');
+});
+
+Deno.test('OrderMustHaveAtLeastOneTicketException - message', () => {
+    // Act
+    const exception = new OrderMustHaveAtLeastOneTicketException();
+
+    // Assert
+    assertEquals(exception.message, 'An order must have at least one ticket.');
+});
+
+Deno.test('OrderMustHaveAtLeastOneTicketException - name', () => {
+    // Act
+    const exception = new OrderMustHaveAtLeastOneTicketException();
+
+    // Assert
+    assertEquals(exception.name, 'OrderMustHaveAtLeastOneTicketException');
+});
+
+Deno.test('CannotAddCustomerWhenNotOpenException - message', () => {
+    // Act
+    const exception = new CannotAddCustomerWhenNotOpenException();
+
+    // Assert
+    assertEquals(
+        exception.message,
+        'Customer information can only be added when the order is open.',
+    );
+});
+
+Deno.test('CannotAddCustomerWhenNotOpenException - name', () => {
+    // Act
+    const exception = new CannotAddCustomerWhenNotOpenException();
+
+    // Assert
+    assertEquals(exception.name, 'CannotAddCustomerWhenNotOpenException');
+});
+
+Deno.test('CustomerMustAgreeToTermsException - message', () => {
+    // Act
+    const exception = new CustomerMustAgreeToTermsException();
+
+    // Assert
+    assertEquals(exception.message, 'Customer must agree to the terms and conditions.');
+});
+
+Deno.test('CustomerMustAgreeToTermsException - name', () => {
+    // Act
+    const exception = new CustomerMustAgreeToTermsException();
+
+    // Assert
+    assertEquals(exception.name, 'CustomerMustAgreeToTermsException');
+});
+
+Deno.test('OrderNotOpenException - message', () => {
+    // Act
+    const exception = new OrderNotOpenException();
+
+    // Assert
+    assertEquals(exception.message, 'Only open orders can be marked as paid.');
+});
+
+Deno.test('OrderNotOpenException - name', () => {
+    // Act
+    const exception = new OrderNotOpenException();
+
+    // Assert
+    assertEquals(exception.name, 'OrderNotOpenException');
+});
+
+Deno.test('CannotPayWithoutCustomerException - message', () => {
+    // Act
+    const exception = new CannotPayWithoutCustomerException();
+
+    // Assert
+    assertEquals(exception.message, 'Cannot pay an order without accepted terms and customer info.');
+});
+
+Deno.test('CannotPayWithoutCustomerException - name', () => {
+    // Act
+    const exception = new CannotPayWithoutCustomerException();
+
+    // Assert
+    assertEquals(exception.name, 'CannotPayWithoutCustomerException');
+});
+
+Deno.test('TicketsNotPaidException - message', () => {
+    // Act
+    const exception = new TicketsNotPaidException();
+
+    // Assert
+    assertEquals(exception.message, 'Tickets can only be released when the order is paid.');
+});
+
+Deno.test('TicketsNotPaidException - name', () => {
+    // Act
+    const exception = new TicketsNotPaidException();
+
+    // Assert
+    assertEquals(exception.name, 'TicketsNotPaidException');
+});
+
+Deno.test('CannotCancelUnlessOpenException - message', () => {
+    // Act
+    const exception = new CannotCancelUnlessOpenException();
+
+    // Assert
+    assertEquals(exception.message, 'Only open orders can be cancelled.');
+});
+
+Deno.test('CannotCancelUnlessOpenException - name', () => {
+    // Act
+    const exception = new CannotCancelUnlessOpenException();
+
+    // Assert
+    assertEquals(exception.name, 'CannotCancelUnlessOpenException');
+});
+
+Deno.test('OrderNotFoundException - message with booking id', () => {
+    // Arrange
+    const bookingId = 'booking-123';
+
+    // Act
+    const exception = new OrderNotFoundException(bookingId);
+
+    // Assert
+    assertEquals(exception.message, 'Order with ID "booking-123" not found.');
+});
+
+Deno.test('OrderNotFoundException - name', () => {
+    // Act
+    const exception = new OrderNotFoundException('order-456');
+
+    // Assert
+    assertEquals(exception.name, 'OrderNotFoundException');
 });
