@@ -1,0 +1,43 @@
+import { type DomainEvent, EventFQDN } from '@/Domain/Shared/mod.ts';
+
+export class PaymentSucceeded implements DomainEvent {
+    static readonly FQDN = EventFQDN.create(
+        'howestprime.ticketing.payment.paymentsuccess'
+    );
+
+    private readonly _paymentId: string;
+    private readonly _orderId: string;
+    private readonly _bookingId: string;
+    private readonly _occurredOn: Date;
+
+    private constructor(paymentId: string, orderId: string, bookingId: string) {
+        this._paymentId = paymentId;
+        this._orderId = orderId;
+        this._bookingId = bookingId;
+        this._occurredOn = new Date();
+    }
+
+    static create(paymentId: string, orderId: string, bookingId: string): PaymentSucceeded {
+        return new PaymentSucceeded(paymentId, orderId, bookingId);
+    }
+
+    get FQDN(): EventFQDN {
+        return PaymentSucceeded.FQDN;
+    }
+
+    get occurredOn(): Date {
+        return this._occurredOn;
+    }
+    
+    get paymentId(): string {
+        return this._paymentId;
+    }
+
+    get orderId(): string {
+        return this._orderId;
+    }
+
+    get bookingId(): string {
+        return this._bookingId;
+    }
+}
