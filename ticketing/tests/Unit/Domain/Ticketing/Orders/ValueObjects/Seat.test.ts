@@ -53,6 +53,32 @@ Deno.test('Seat - create with decimal number - throws InvalidSeatNumberException
 });
 
 // ============================================
+// Property Tests
+// ============================================
+
+Deno.test('Seat - visitorType getter - returns Standard visitor type', () => {
+    // Arrange
+    const seat = Seat.create(1, VisitorType.Standard);
+
+    // Act
+    const visitorType = seat.visitorType;
+
+    // Assert
+    assertEquals(visitorType, 'standard');
+});
+
+Deno.test('Seat - visitorType getter - returns Discounted visitor type', () => {
+    // Arrange
+    const seat = Seat.create(2, VisitorType.Discounted);
+
+    // Act
+    const visitorType = seat.visitorType;
+
+    // Assert
+    assertEquals(visitorType, 'discounted');
+});
+
+// ============================================
 // Behavior Tests
 // ============================================
 
@@ -99,6 +125,63 @@ Deno.test('Seat - equals - returns false when compared to a different object typ
 
     // Act
     const result = seat.equals(fakeSeat);
+
+    // Assert
+    assertEquals(result, false);
+});
+
+// ============================================
+// Edge Case Tests
+// ============================================
+
+Deno.test('Seat - create with large seat number - returns instance', () => {
+    // Act
+    const seat = Seat.create(9999, VisitorType.Standard);
+
+    // Assert
+    assertExists(seat);
+    assertEquals(seat.seatNumber, 9999);
+});
+
+Deno.test('Seat - isStandard - returns true for Standard visitor', () => {
+    // Arrange
+    const seat = Seat.create(7, VisitorType.Standard);
+
+    // Act
+    const result = seat.isStandard();
+
+    // Assert
+    assertEquals(result, true);
+});
+
+Deno.test('Seat - isStandard - returns false for Discounted visitor', () => {
+    // Arrange
+    const seat = Seat.create(8, VisitorType.Discounted);
+
+    // Act
+    const result = seat.isStandard();
+
+    // Assert
+    assertEquals(result, false);
+});
+
+Deno.test('Seat - isDiscounted - returns true for Discounted visitor', () => {
+    // Arrange
+    const seat = Seat.create(9, VisitorType.Discounted);
+
+    // Act
+    const result = seat.isDiscounted();
+
+    // Assert
+    assertEquals(result, true);
+});
+
+Deno.test('Seat - isDiscounted - returns false for Standard visitor', () => {
+    // Arrange
+    const seat = Seat.create(10, VisitorType.Standard);
+
+    // Act
+    const result = seat.isDiscounted();
 
     // Assert
     assertEquals(result, false);
