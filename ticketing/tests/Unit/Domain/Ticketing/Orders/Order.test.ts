@@ -23,6 +23,22 @@ import {
 import { Money } from '@/Domain/Shared/ValueObjects/Money.ts';
 import { DomainException } from '@/Domain/Shared/mod.ts';
 
+function createTestOrder() {
+    const movieId = MovieId.create();
+    const title = MovieTitle.create('Helper Movie');
+    const duration = MovieDuration.create(100);
+    const genres = [Genre.create('Drama')];
+    const poster = PosterUrl.create('https://example.com/poster-helper.jpg');
+    const ageRating = AgeRating.create(12);
+    const price = Money.create(10);
+
+    const movieInfo = MovieInfo.create(movieId, title, duration, genres, poster, ageRating, price);
+    const seat = Seat.create(1, VisitorType.Standard);
+    const ticket = Ticket.create(movieInfo, seat, 'Room Helper', new Date('2024-06-15T19:00:00Z'));
+
+    return Order.create(BookingId.create(), [ticket]);
+}
+
 Deno.test('Order - create with single standard ticket - sets price and open status', () => {
     const movieId = MovieId.create();
     const title = MovieTitle.create('Test Movie');
@@ -69,6 +85,78 @@ Deno.test('Order - create with standard and discounted tickets - price sums corr
 
 Deno.test('Order - create with no tickets throws DomainException', () => {
     assertThrows(() => Order.create(BookingId.create(), []), DomainException);
+});
+
+Deno.test('Order - getters return booking, customer state and copied tickets', () => {
+    const order = createTestOrder();
+
+    assertExists(order.orderId);
+    assertExists(order.bookingId);
+    assertEquals(order.customer, undefined);
+    assertEquals(order.agreeToTerms, false);
+
+    const tickets = order.tickets;
+    assertEquals(tickets.length, 1);
+    assertExists(tickets[0]);
+    assertEquals(tickets[0].room, 'Room Helper');
+
+    tickets.pop();
+    assertEquals(order.tickets.length, 1);
+});
+
+Deno.test('Order - addCustomer without agreeing to terms throws DomainException', () => {
+    const order = createTestOrder();
+
+    const customer = Customer.create(
+        CustomerSalutation.create('Mr.'),
+        CustomerFirstName.create('John'),
+        CustomerLastName.create('Doe'),
+        CustomerEmail.create('john.doe@example.com'),
+    );
+
+    assertThrows(
+        () => order.addCustomer(customer, false),
+        DomainException,
+    );
+});
+
+Deno.test('Order - addCustomer on non-open order throws DomainException', () => {
+    const order = createTestOrder();
+
+    const customer = Customer.create(
+        CustomerSalutation.create('Mr.'),
+        CustomerFirstName.create('John'),
+        CustomerLastName.create('Doe'),
+        CustomerEmail.create('john.doe@example.com'),
+    );
+
+    order.addCustomer(customer, true);
+    order.markAsPaid();
+
+    assertThrows(
+        () => order.addCustomer(customer, true),
+        DomainException,
+    );
+});
+
+Deno.test('Order - markAsPaid without customer throws DomainException', () => {
+    const order = createTestOrder();
+
+    assertThrows(() => order.markAsPaid(), DomainException);
+});
+
+Deno.test('Order - releaseTickets before payment throws DomainException', () => {
+    const order = createTestOrder();
+
+    assertThrows(() => order.releaseTickets(), DomainException);
+});
+
+Deno.test('Order - cancel while open changes status to cancelled', () => {
+    const order = createTestOrder();
+
+    order.cancel();
+
+    assertEquals(order.status.isCancelled(), true);
 });
 
 Deno.test('Order - addCustomer, markAsPaid and releaseTickets lifecycle', () => {
