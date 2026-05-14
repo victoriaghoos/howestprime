@@ -10,17 +10,21 @@ import {
 import {
     AddCustomerToOrder,
     type AddCustomerToOrderInput,
+    GetOrderByBookingId,
+    type GetOrderByBookingIdInput,
 } from '@/Application/Ticketing/Orders/mod.ts';
 import type { UseCase } from '@/Application/Ports/mod.ts';
 import type {
     SuggestionByIdReadModel,
     SuggestionListItemReadModel,
 } from '@/Application/Ports/Queries/mod.ts';
+import type { OrderData } from '@/Application/Ticketing/Orders/OrderData.ts';
 import {
     AddCustomerToOrderController,
     CreateSuggestionController,
     GetSuggestionByIdController,
     ListSuggestionsController,
+    GetOrderByBookingIdController,
 } from '@/Infrastructure/WebApi/Controllers/mod.ts';
 import {
     type ControllerFactory,
@@ -50,6 +54,8 @@ export class WebApiControllerFactory implements ControllerFactory {
                 return await this.createGetSuggestionByIdController();
             case AddCustomerToOrderController.name:
                 return await this.createAddCustomerToOrderController();
+            case GetOrderByBookingIdController.name:
+                return await this.createGetOrderByBookingIdController();
 
             default:
                 throw new IllegalStateException(
@@ -88,5 +94,13 @@ export class WebApiControllerFactory implements ControllerFactory {
         >(AddCustomerToOrder.name)).getOrThrow();
 
         return new AddCustomerToOrderController(useCase);
+    }
+
+    private async createGetOrderByBookingIdController(): Promise<GetOrderByBookingIdController> {
+        const useCase = (await this._serviceProvider.getService<
+            UseCase<GetOrderByBookingIdInput, OrderData>
+        >(GetOrderByBookingId.name)).getOrThrow();
+
+        return new GetOrderByBookingIdController(useCase);
     }
 }
