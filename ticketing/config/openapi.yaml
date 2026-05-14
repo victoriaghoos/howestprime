@@ -99,6 +99,50 @@ paths:
                     $ref: '#/components/responses/NotFoundProblem'
                 '500':
                     $ref: '#/components/responses/InternalServerErrorProblem'
+
+    /api/orders/{bookingId}:
+        get:
+            tags:
+                - Orders
+            summary: Get order by booking id
+            operationId: getOrderByBookingId
+            parameters:
+                - $ref: '#/components/parameters/BookingId'
+            responses:
+                '200':
+                    description: Order found
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/OrderDataResponse'
+                            examples:
+                                order:
+                                    value:
+                                        orderId: d1b8229d-4605-40f7-bae5-b80b0055b3a1
+                                        bookingId: c679fd8f-67c3-46f6-9755-ee77557f13df
+                                        status: Open
+                                        price: 29.97
+                                        agreeToTerms: true
+                                        customer:
+                                            salutation: Mr.
+                                            firstname: John
+                                            lastname: Doe
+                                            email: john.doe@example.com
+                                        tickets:
+                                            - ticketId: t-001
+                                              seatNumber: 7
+                                              visitorType: Adult
+                                              price: 14.99
+                                              movieId: 77e3f782-56c5-4f21-9c06-0f1f445f5618
+                                              room: Room 1
+                                              showtime: '2026-05-14T19:30:00Z'
+                '400':
+                    $ref: '#/components/responses/BadRequestProblem'
+                '404':
+                    $ref: '#/components/responses/NotFoundProblem'
+                '500':
+                    $ref: '#/components/responses/InternalServerErrorProblem'
+
     /api/orders/{orderId}/customer:
         post:
             tags:
@@ -148,6 +192,13 @@ components:
             in: path
             required: true
             description: Order identifier
+            schema:
+                $ref: '#/components/schemas/UUID'
+        BookingId:
+            name: bookingId
+            in: path
+            required: true
+            description: Booking identifier
             schema:
                 $ref: '#/components/schemas/UUID'
 
@@ -297,3 +348,103 @@ components:
                 agreeToTerms:
                     type: boolean
                     example: true
+
+        OrderCustomerResponse:
+            type: object
+            required:
+                - salutation
+                - firstname
+                - lastname
+                - email
+            properties:
+                salutation:
+                    type: string
+                    enum:
+                        - Mr.
+                        - Ms.
+                        - Mx.
+                    example: Mr.
+                firstname:
+                    type: string
+                    minLength: 1
+                    maxLength: 100
+                    example: John
+                lastname:
+                    type: string
+                    minLength: 1
+                    maxLength: 100
+                    example: Doe
+                email:
+                    type: string
+                    format: email
+                    maxLength: 254
+                    example: john.doe@example.com
+
+        OrderTicketResponse:
+            type: object
+            required:
+                - ticketId
+                - seatNumber
+                - visitorType
+                - price
+                - movieId
+                - room
+                - showtime
+            properties:
+                ticketId:
+                    type: string
+                    example: t-001
+                seatNumber:
+                    type: integer
+                    format: int32
+                    minimum: 1
+                    example: 7
+                visitorType:
+                    type: string
+                    example: standard 
+                price:
+                    type: number
+                    format: double
+                    example: 14.99
+                movieId:
+                    $ref: '#/components/schemas/UUID'
+                room:
+                    type: string
+                    example: Room 1
+                showtime:
+                    type: string
+                    format: date-time
+                    example: '2026-05-14T19:30:00Z'
+
+        OrderDataResponse:
+            type: object
+            required:
+                - id 
+                - bookingId
+                - status
+                - price
+                - agreeToTerms
+                - tickets
+            properties:
+                id: 
+                    $ref: '#/components/schemas/UUID'
+                bookingId:
+                    $ref: '#/components/schemas/UUID'
+                status:
+                    type: string
+                    example: open 
+                price:
+                    type: number
+                    format: double
+                    example: 29.97
+                agreeToTerms:
+                    type: boolean
+                    example: true
+                customer:
+                    nullable: true
+                    allOf:
+                        - $ref: '#/components/schemas/OrderCustomerResponse'
+                tickets:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/OrderTicketResponse'
