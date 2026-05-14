@@ -4,6 +4,7 @@ import type { Customer } from "./ValueObjects/Customer.ts";
 import { OrderStatus, OrderStatusState } from "./ValueObjects/OrderStatus.ts";
 import type { Ticket } from "./Ticket.ts";
 import { Money } from "../../Shared/ValueObjects/Money.ts";
+import { CustomerInfoAdded } from "./Events/CustomerInfoAdded.ts";
 
 export class OrderId extends UUIDEntityId {
     private constructor(id?: string) {
@@ -84,8 +85,11 @@ export class Order extends AggregateRoot<OrderId> {
         if (!agreeToTerms) {
             throw new DomainException("Customer must agree to the terms and conditions.");
         }
+        
         this._customer = customer;
-        this._agreeToTerms = true;
+        this._agreeToTerms = agreeToTerms; 
+
+        this.raise(CustomerInfoAdded.create(this.id.value)); 
     }
 
     /**
