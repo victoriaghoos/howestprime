@@ -5,14 +5,14 @@ import { OrderStatus, OrderStatusState } from "./ValueObjects/OrderStatus.ts";
 import type { Ticket } from "./Ticket.ts";
 import { Money } from "../../Shared/ValueObjects/Money.ts";
 import { CustomerInfoAdded } from "./Events/CustomerInfoAdded.ts";
+import { OrderPaid } from "./Events/OrderPaid.ts";
 import {
     OrderMustHaveAtLeastOneTicketException,
     CannotAddCustomerWhenNotOpenException,
     CustomerMustAgreeToTermsException,
     OrderNotOpenException,
     CannotPayWithoutCustomerException,
-    TicketsNotPaidException,
-    CannotCancelUnlessOpenException,
+    TicketsNotPaidException
 } from "./OrderExceptions.ts";
 
 export class OrderId extends UUIDEntityId {
@@ -114,7 +114,7 @@ export class Order extends AggregateRoot<OrderId> {
 
         this._status = this._status.transitionTo(OrderStatus.create(OrderStatusState.Paid));
         
-        // later 'this.raise(OrderPaid.create(...))' voor domein event
+        this.raise(OrderPaid.create(this.id.value, this._bookingId.value));
     }
 
     /**
@@ -128,16 +128,5 @@ export class Order extends AggregateRoot<OrderId> {
         this._status = this._status.transitionTo(OrderStatus.create(OrderStatusState.TicketReleased));
         
         // later 'this.raise(TicketsReleased.create(...))' 
-    }
-
-    /**
-     * FR08: Annuleer een bestelling bij een mislukte betaling.
-     */
-    cancel(): void {
-        if (!this._status.isOpen()) {
-            throw new CannotCancelUnlessOpenException();
-        }
-        
-        this._status = this._status.transitionTo(OrderStatus.create(OrderStatusState.Cancelled));
     }
 }
