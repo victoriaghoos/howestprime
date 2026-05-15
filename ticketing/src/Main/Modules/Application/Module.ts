@@ -20,8 +20,13 @@ import {
     GetOrderByBookingId,
     type GetOrderByBookingIdInput,
 } from '@/Application/Ticketing/Orders/mod.ts';
+import {
+    PayOrder,
+    type PayOrderInput,
+} from '@/Application/Ticketing/Payments/mod.ts';
 import { domainEventPolicies } from '@/Application/mod.ts';
 import type { Logger, UseCase } from '@/Application/Ports/mod.ts';
+import type { PaymentService } from '@/Application/Ports/Gateways/PaymentService.ts';
 import type {
     SuggestionByIdReadModel,
     SuggestionListItemReadModel,
@@ -37,7 +42,6 @@ import {
 import { MongoDbUnitOfWork } from '@/Infrastructure/Persistence/MongoDb/Shared/mod.ts';
 import { Config, ConsoleLogger } from '@/Infrastructure/Shared/mod.ts';
 import { Module } from '@/Main/Modules/Shared/mod.ts';
-import { OnlinePaymentService } from '@/Infrastructure/Payment/mod.ts';
 
 export class Application implements Module {
     add(serviceCollection: ServiceCollection, _config: Config): void {
@@ -183,6 +187,32 @@ export class Application implements Module {
 
                 const useCase: UseCase<GetOrderByBookingIdInput, OrderData> =
                     new GetOrderByBookingId(query);
+
+                return useCase;
+            },
+        );
+
+        serviceCollection.addScoped(
+            PayOrder.name,
+            async (serviceProvider: ServiceProvider) => {
+                const unitOfWork = (await serviceProvider.getService<UnitOfWork>(
+                    'UnitOfWork', 
+                )).getOrThrow();
+
+                const paymentService = (await serviceProvider.getService<PaymentService>(
+                    'PaymentService',
+                )).getOrThrow();
+
+                const logger = (await serviceProvider.getService<Logger>(
+                    'Logger',
+                )).getOrThrow();
+
+                const useCase: UseCase<PayOrderInput, string> =
+                    new PayOrder(
+                        unitOfWork,
+                        paymentService,
+                        logger,
+                    );
 
                 return useCase;
             },
