@@ -32,6 +32,7 @@ Deno.test('Payment - create - initializes payment in pending status with expecte
 	const payment = createPayment();
 
 	assertExists(payment.id);
+	assertEquals(payment.paymentId.value, payment.id.value);
 	assertEquals(payment.orderId.value, 'd1b8229d-4605-40f7-bae5-b80b0055b3a1');
 	assertEquals(payment.bookingId.value, 'c679fd8f-67c3-46f6-9755-ee77557f13df');
 	assertEquals(payment.externalId.value, 'ext-987654321');
