@@ -29,6 +29,19 @@ interface PaymentDocumentShape {
 	status: PaymentStatusState;
 }
 
+type PaymentConstructor = new (
+	id: PaymentId,
+	orderId: OrderId,
+	bookingId: BookingId,
+	externalId: ExternalId,
+	method: PaymentMethod,
+	cardNumber: CardNumber,
+	expiryDate: ExpiryDate,
+	cvv: CVV,
+	amount: PaymentAmount,
+	status: PaymentStatus,
+) => Payment;
+
 export class PaymentDocumentMapper implements DocumentMapper<Payment> {
 	toDocument(payment: Payment): Document {
 		return {
@@ -58,8 +71,9 @@ export class PaymentDocumentMapper implements DocumentMapper<Payment> {
         const cvv = CVV.create(snapshot.cvv);
         const amount = PaymentAmount.create(snapshot.amount);
         const status = PaymentStatus.create(snapshot.status);
+		const PaymentModel = Payment as unknown as PaymentConstructor;
 
-        return new (Payment as any)(
+		return new PaymentModel(
             id, orderId, bookingId, externalId, method, 
             cardNumber, expiryDate, cvv, amount, status
         );

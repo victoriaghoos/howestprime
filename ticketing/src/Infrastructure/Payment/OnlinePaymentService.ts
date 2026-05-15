@@ -2,7 +2,7 @@ import type { PaymentRequest, PaymentResponse } from '@/Application/Ports/Gatewa
 import type { PaymentService } from '@/Application/Ports/Gateways/PaymentService.ts';
 
 export class OnlinePaymentService implements PaymentService {
-    async pay(request: PaymentRequest): Promise<PaymentResponse> {
+    pay(request: PaymentRequest): Promise<PaymentResponse> {
         // Simulate payment gateway call
 
         try {
@@ -12,30 +12,30 @@ export class OnlinePaymentService implements PaymentService {
                 !request.cvv ||
                 request.amount <= 0
             ) {
-                return {
+                return Promise.resolve({
                     success: false,
                     failureReason: 'Invalid payment details provided',
-                };
+                });
             }
 
             // Simulate a 90% success rate for testing
             const isSuccess = Math.random() < 0.9;
 
             if (isSuccess) {
-                return {
+                return Promise.resolve({
                     success: true,
-                };
+                });
             } else {
-                return {
+                return Promise.resolve({
                     success: false,
                     failureReason: 'Payment gateway declined the transaction. Please verify card details and try again.',
-                };
+                });
             }
         } catch (error) {
-            return {
+            return Promise.resolve({
                 success: false,
                 failureReason: `Payment service error: ${error instanceof Error ? error.message : 'Unknown error'}`,
-            };
+            });
         }
     }
 }
