@@ -3,7 +3,7 @@ import { OrderDomainEvent } from './OrderDomainEvent.ts';
 
 export class OrderPaid extends OrderDomainEvent {
     static readonly FQDN = EventFQDN.create(
-        `${OrderDomainEvent.FQDN_PREFIX}.orderpaid`
+        `${OrderDomainEvent.FQDN_PREFIX}.OrderPaid`
     );
 
     private readonly _orderId: string;
@@ -21,11 +21,11 @@ export class OrderPaid extends OrderDomainEvent {
         return new OrderPaid(orderId, bookingId);
     }
 
-    get FQDN(): EventFQDN {
+    override get FQDN(): EventFQDN {
         return OrderPaid.FQDN;
     }
 
-    get occurredOn(): Date {
+    override get occurredOn(): Date {
         return this._occurredOn;
     }
 
