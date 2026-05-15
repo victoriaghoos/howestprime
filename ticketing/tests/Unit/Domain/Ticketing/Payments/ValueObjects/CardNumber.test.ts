@@ -1,6 +1,7 @@
 import { assertEquals, assertExists, assertThrows } from '@std/assert';
 import {
 	CardNumber,
+	CVV,
 	InvalidCardNumberException,
 } from '@/Domain/Ticketing/Payments/mod.ts';
 
@@ -37,4 +38,5 @@ Deno.test('CardNumber - equals - different value - returns false', () => {
 	const right = CardNumber.create('5555555555554444');
 
 	assertEquals(left.equals(right), false);
+	assertEquals(left.equals(CVV.create('123')), false);
 });

@@ -1,5 +1,6 @@
 import { assertEquals, assertExists, assertThrows } from '@std/assert';
 import {
+	CVV,
 	ExpiryDate,
 	InvalidExpiryDateException,
 } from '@/Domain/Ticketing/Payments/mod.ts';
@@ -39,4 +40,5 @@ Deno.test('ExpiryDate - equals - same and different values', () => {
 
 	assertEquals(left.equals(same), true);
 	assertEquals(left.equals(different), false);
+	assertEquals(left.equals(CVV.create('123')), false);
 });

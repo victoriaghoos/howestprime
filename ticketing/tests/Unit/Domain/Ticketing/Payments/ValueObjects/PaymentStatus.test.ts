@@ -1,5 +1,6 @@
 import { assertEquals, assertExists, assertThrows } from '@std/assert';
 import {
+	CVV,
 	InvalidPaymentStatusException,
 	InvalidPaymentStatusTransitionException,
 	PaymentStatus,
@@ -55,4 +56,5 @@ Deno.test('PaymentStatus - equals - same and different values', () => {
 
 	assertEquals(left.equals(same), true);
 	assertEquals(left.equals(different), false);
+	assertEquals(left.equals(CVV.create('123')), false);
 });

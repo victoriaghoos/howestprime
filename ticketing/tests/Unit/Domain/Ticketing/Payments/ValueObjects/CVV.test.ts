@@ -1,6 +1,7 @@
 import { assertEquals, assertExists, assertThrows } from '@std/assert';
 import {
 	CVV,
+	ExternalId,
 	InvalidCVVException,
 } from '@/Domain/Ticketing/Payments/mod.ts';
 
@@ -39,4 +40,5 @@ Deno.test('CVV - equals - same and different values', () => {
 
 	assertEquals(left.equals(same), true);
 	assertEquals(left.equals(different), false);
+	assertEquals(left.equals(ExternalId.create('ext-1')), false);
 });
