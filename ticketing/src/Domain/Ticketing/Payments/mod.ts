@@ -10,6 +10,7 @@ export * from './PaymentExceptions.ts';
 // Events
 export * from './Events/PaymentSucceeded.ts';
 export * from './Events/PaymentFailed.ts';
+export * from './Events/PaymentDomainEvent.ts';
 
 // Value Objects
 export * from './ValueObjects/ExternalId.ts';
