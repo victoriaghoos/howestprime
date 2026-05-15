@@ -9,10 +9,6 @@ servers:
     - url: http://localhost:8000
       description: Local development server
 
-tags:
-    - name: Suggestions
-      description: Create and read suggestions
-
 paths:
     /api/suggestions:
         get:
@@ -121,13 +117,7 @@ paths:
                                         orderId: d1b8229d-4605-40f7-bae5-b80b0055b3a1
                                         bookingId: c679fd8f-67c3-46f6-9755-ee77557f13df
                                         status: Open
-                                        price: 29.97
-                                        agreeToTerms: true
-                                        customer:
-                                            salutation: Mr.
-                                            firstname: John
-                                            lastname: Doe
-                                            email: john.doe@example.com
+                                        email: john.doe@example.com
                                         tickets:
                                             - ticketId: t-001
                                               seatNumber: 7
@@ -175,6 +165,48 @@ paths:
                     $ref: '#/components/responses/BadRequestProblem'
                 '404':
                     $ref: '#/components/responses/NotFoundProblem'
+                '500':
+                    $ref: '#/components/responses/InternalServerErrorProblem'
+
+    /api/orders/{orderId}/payments:
+        post:
+            tags:
+                - Payments
+            summary: Pay an order
+            operationId: payOrder
+            parameters:
+                - $ref: '#/components/parameters/OrderId'
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/PayOrderRequest'
+                        examples:
+                            payOrder:
+                                value:
+                                    bookingId: c679fd8f-67c3-46f6-9755-ee77557f13df
+                                    method: Credit Card
+                                    cardNumber: '4111111111111111'
+                                    expiryDate: 12/28
+                                    cvv: '123'
+                                    amount: 29.97
+            responses:
+                '201':
+                    description: Payment created and processed
+                    headers:
+                        Location:
+                            $ref: '#/components/headers/Location'
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/PayOrderResponse'
+                            examples:
+                                paymentCreated:
+                                    value:
+                                        paymentId: 9d5f3b9a-4f5d-4a74-ae2c-8f0f6b6cf4f7
+                '400':
+                    $ref: '#/components/responses/BadRequestProblem'
                 '500':
                     $ref: '#/components/responses/InternalServerErrorProblem'
 
@@ -313,6 +345,56 @@ components:
         UUID:
             type: string
             format: uuid
+
+        PayOrderRequest:
+            type: object
+            required:
+                - bookingId
+                - externalId
+                - method
+                - cardNumber
+                - expiryDate
+                - cvv
+                - amount
+            properties:
+                bookingId:
+                    $ref: '#/components/schemas/UUID'
+                externalId: 
+                    type: string
+                    description: The external identifier from the payment provider.
+                    example: 'ext-987654321'
+                method:
+                    type: string
+                    enum:
+                        - Credit Card
+                        - Bank Transfer
+                    example: Credit Card
+                cardNumber:
+                    type: string
+                    minLength: 12
+                    maxLength: 19
+                    example: '4111111111111111'
+                expiryDate:
+                    type: string
+                    example: 12/28
+                cvv:
+                    type: string
+                    minLength: 3
+                    maxLength: 4
+                    example: '123'
+                amount:
+                    type: number
+                    format: double
+                    minimum: 0.01
+                    example: 29.97
+
+        PayOrderResponse:
+            type: object
+            required:
+                - paymentId
+            properties:
+                paymentId:
+                    $ref: '#/components/schemas/UUID'
             
         CreateOrderCustomerRequest:
             type: object
