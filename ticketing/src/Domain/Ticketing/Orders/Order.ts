@@ -1,19 +1,20 @@
-import { AggregateRoot, UUIDEntityId } from "../../Shared/mod.ts";
-import type { BookingId } from "./ValueObjects/BookingId.ts";
-import type { Customer } from "./ValueObjects/Customer.ts";
-import { OrderStatus, OrderStatusState } from "./ValueObjects/OrderStatus.ts";
-import type { Ticket } from "./Ticket.ts";
-import { Money } from "../../Shared/ValueObjects/Money.ts";
-import { CustomerInfoAdded } from "./Events/CustomerInfoAdded.ts";
-import { OrderPaid } from "./Events/OrderPaid.ts";
+import { AggregateRoot, UUIDEntityId } from '../../Shared/mod.ts';
+import { Money } from '../../Shared/ValueObjects/Money.ts';
 import {
-    OrderMustHaveAtLeastOneTicketException,
+    type BookingId,
+    type Customer,
+    CustomerInfoAdded,
     CannotAddCustomerWhenNotOpenException,
+    CannotPayWithoutCustomerException,
     CustomerMustAgreeToTermsException,
     OrderNotOpenException,
-    CannotPayWithoutCustomerException,
-    TicketsNotPaidException
-} from "./OrderExceptions.ts";
+    OrderPaid,
+    OrderStatus,
+    OrderStatusState,
+    OrderMustHaveAtLeastOneTicketException,
+    TicketsNotPaidException,
+    type Ticket,
+} from './mod.ts';
 
 export class OrderId extends UUIDEntityId {
     private constructor(id?: string) {
