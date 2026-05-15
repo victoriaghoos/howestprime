@@ -4,7 +4,6 @@ import type { UseCase } from '@/Application/Ports/mod.ts';
 import {
     type RouterContext,
     type WebApiController,
-    WebApiResult,
 } from '@/Infrastructure/WebApi/Shared/mod.ts';
 import { IllegalArgumentException } from '@domaincrafters/std';
 
@@ -36,8 +35,9 @@ export class PayOrderController implements WebApiController {
             'Location',
             `/api/orders/${orderId}/payments/${paymentId}`,
         );
-
-        WebApiResult.created(ctx, { paymentId } as PayOrderResponse);
+        ctx.response.status = 201;
+        ctx.response.type = 'application/json';
+        ctx.response.body = { paymentId } as PayOrderResponse;
     }
 
     private extractOrderId(ctx: RouterContext<string>): string {
@@ -52,8 +52,7 @@ export class PayOrderController implements WebApiController {
     private async extractRequestBody(
         ctx: RouterContext<string>,
     ): Promise<PayOrderInput> {
-        const body = ctx.request.body({ type: 'json' });
-        const value = await body.value;
+        const value = await ctx.request.body.json();
 
         if (!value) {
             throw new IllegalArgumentException('Request body is required.');
