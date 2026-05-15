@@ -1,8 +1,9 @@
-import { type DomainEvent, EventFQDN } from '@/Domain/Shared/mod.ts';
+import { EventFQDN } from '@/Domain/Shared/mod.ts';
+import { PaymentDomainEvent } from './PaymentDomainEvent.ts';
 
-export class PaymentSucceeded implements DomainEvent {
+export class PaymentSucceeded extends PaymentDomainEvent {
     static readonly FQDN = EventFQDN.create(
-        'howestprime.ticketing.payment.paymentsuccess'
+        `${PaymentDomainEvent.FQDN_PREFIX}.paymentsuccess`
     );
 
     private readonly _paymentId: string;
@@ -11,6 +12,7 @@ export class PaymentSucceeded implements DomainEvent {
     private readonly _occurredOn: Date;
 
     private constructor(paymentId: string, orderId: string, bookingId: string) {
+        super();
         this._paymentId = paymentId;
         this._orderId = orderId;
         this._bookingId = bookingId;
