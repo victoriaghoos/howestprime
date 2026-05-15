@@ -25,7 +25,7 @@ import {
     type PayOrderInput,
 } from '@/Application/Ticketing/Payments/mod.ts';
 import { domainEventPolicies } from '@/Application/mod.ts';
-import type { Logger, UseCase } from '@/Application/Ports/mod.ts';
+import type { Logger, UnitOfWork, UseCase } from '@/Application/Ports/mod.ts';
 import type { PaymentService } from '@/Application/Ports/Gateways/PaymentService.ts';
 import type {
     SuggestionByIdReadModel,
@@ -40,6 +40,7 @@ import {
     MongoDbGetOrderByBookingIdQuery,
 } from '@/Infrastructure/Persistence/MongoDb/Queries/mod.ts';
 import { MongoDbUnitOfWork } from '@/Infrastructure/Persistence/MongoDb/Shared/mod.ts';
+import { OnlinePaymentService } from '@/Infrastructure/Payment/mod.ts';
 import { Config, ConsoleLogger } from '@/Infrastructure/Shared/mod.ts';
 import { Module } from '@/Main/Modules/Shared/mod.ts';
 
@@ -50,7 +51,7 @@ export class Application implements Module {
         this.addPolicies(serviceCollection);
 
         serviceCollection.addScoped(
-            OnlinePaymentService.name,
+            'PaymentService',
             () => Promise.resolve(new OnlinePaymentService()),
         );
     }
