@@ -1,5 +1,4 @@
 import type { PayOrderInput } from '@/Application/Ticketing/Payments/mod.ts';
-import type { PayOrder } from '@/Application/Ticketing/Payments/mod.ts';
 import type { UseCase } from '@/Application/Ports/mod.ts';
 import {
     type RouterContext,
@@ -18,7 +17,7 @@ export class PayOrderController implements WebApiController {
 
     async handle(ctx: RouterContext<string>): Promise<void> {
         const orderId = this.extractOrderId(ctx);
-        const body = await this.extractRequestBody(ctx);
+        const body = await this.extractRequestBody(orderId, ctx);
 
         const paymentId = await this._payOrderUseCase.execute({
             orderId,
@@ -50,6 +49,7 @@ export class PayOrderController implements WebApiController {
     }
 
     private async extractRequestBody(
+        orderId: string,
         ctx: RouterContext<string>,
     ): Promise<PayOrderInput> {
         const value = await ctx.request.body.json();
@@ -123,7 +123,7 @@ export class PayOrderController implements WebApiController {
         }
 
         return {
-            orderId: ctx.params.orderId,
+            orderId,
             bookingId,
             externalId,
             method,
