@@ -4,6 +4,7 @@ import {
     GetSuggestionByIdController,
     ListSuggestionsController,
     GetOrderByBookingIdController,
+    PayOrderController,
 } from '@/Infrastructure/WebApi/Controllers/mod.ts';
 import { type Router, RouterBuilder, type Routes } from '@/Infrastructure/WebApi/Shared/mod.ts';
 
@@ -15,6 +16,7 @@ export class WebApiRoutes implements Routes {
             .mapGet(GetSuggestionByIdController.name, '/api/suggestions/:suggestionId')
             .mapPost(AddCustomerToOrderController.name, '/api/orders/:orderId/customer')
             .mapGet(GetOrderByBookingIdController.name, '/api/orders/:bookingId')
+            .mapPost(PayOrderController.name, '/api/orders/:orderId/payments')
             .build();
     }
 }
