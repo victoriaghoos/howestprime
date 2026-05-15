@@ -1,6 +1,6 @@
-import type { UseCase, UnitOfWork, Logger } from '../Contracts/Ports/mod.ts';
-import type { PaymentService } from '../Ports/Gateways/PaymentService.ts';
-import type { PaymentRepository } from '../../Domain/Ticketing/Payments/mod.ts';
+import type { Logger, UnitOfWork, UseCase } from '@/Application/Ports/mod.ts';
+import type { PaymentService } from '@/Application/Ports/Gateways/PaymentService.ts';
+import type { PaymentRepository } from '@/Domain/Ticketing/Payments/mod.ts';
 
 import {
     Payment,
@@ -11,9 +11,9 @@ import {
     CVV,
     PaymentAmount,
     FailureReason,
-} from '../../Domain/Ticketing/Payments/mod.ts';
+} from '@/Domain/Ticketing/Payments/mod.ts';
 
-import { OrderId, BookingId } from '../../Domain/Ticketing/Orders/mod.ts';
+import { OrderId, BookingId } from '@/Domain/Ticketing/Orders/mod.ts';
 
 export interface PayOrderInput {
     orderId: string;
