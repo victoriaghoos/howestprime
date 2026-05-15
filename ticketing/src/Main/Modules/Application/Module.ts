@@ -197,7 +197,7 @@ export class Application implements Module {
             PayOrder.name,
             async (serviceProvider: ServiceProvider) => {
                 const unitOfWork = (await serviceProvider.getService<UnitOfWork>(
-                    'UnitOfWork', 
+                    MongoDbUnitOfWork.name,
                 )).getOrThrow();
 
                 const paymentService = (await serviceProvider.getService<PaymentService>(
@@ -205,7 +205,7 @@ export class Application implements Module {
                 )).getOrThrow();
 
                 const logger = (await serviceProvider.getService<Logger>(
-                    'Logger',
+                    ConsoleLogger.name,
                 )).getOrThrow();
 
                 const useCase: UseCase<PayOrderInput, string> =
