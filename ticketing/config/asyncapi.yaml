@@ -80,6 +80,34 @@ channels:
                     type: topic
                     routingKey: howestprime.ticketing.suggestions.created
 
+    howestprime.ticketing.payment.paymentsuccess:
+        address: howestprime.ticketing.payment.paymentsuccess
+        title: Payment success
+        messages:
+            PaymentSuccess:
+                $ref: '#/components/messages/PaymentSuccess'
+        bindings:
+            amqp:
+                is: routingKey
+                exchange:
+                    name: howestprime
+                    type: topic
+                    routingKey: howestprime.ticketing.payment.paymentsuccess
+
+    howestprime.ticketing.payment.paymentfailed:
+        address: howestprime.ticketing.payment.paymentfailed
+        title: Payment failed
+        messages:
+            PaymentFailed:
+                $ref: '#/components/messages/PaymentFailed'
+        bindings:
+            amqp:
+                is: routingKey
+                exchange:
+                    name: howestprime
+                    type: topic
+                    routingKey: howestprime.ticketing.payment.paymentfailed
+
 operations:
     WhenMovieRegisteredSaveMovie:
         action: receive
@@ -119,6 +147,26 @@ operations:
             Publishes the created suggestion payload for downstream consumers.
         messages:
             - $ref: '#/channels/howestprime.ticketing.suggestions.created/messages/SuggestionCreated'
+
+    sendPaymentSuccess:
+        action: send
+        channel:
+            $ref: '#/channels/howestprime.ticketing.payment.paymentsuccess'
+        description: |
+            Triggered after a payment succeeds.
+            Publishes the payment success payload for downstream consumers.
+        messages:
+            - $ref: '#/channels/howestprime.ticketing.payment.paymentsuccess/messages/PaymentSuccess'
+
+    sendPaymentFailed:
+        action: send
+        channel:
+            $ref: '#/channels/howestprime.ticketing.payment.paymentfailed'
+        description: |
+            Triggered after a payment fails.
+            Publishes the payment failure payload for downstream consumers.
+        messages:
+            - $ref: '#/channels/howestprime.ticketing.payment.paymentfailed/messages/PaymentFailed'
 
 components:
     messages:
@@ -207,6 +255,20 @@ components:
             payload:
                 $ref: '#/components/schemas/SuggestionCreatedPayload'
 
+        PaymentSuccess:
+            name: PaymentSuccess
+            title: Payment success
+            summary: Event message emitted after a payment succeeds.
+            payload:
+                $ref: '#/components/schemas/PaymentSuccessPayload'
+
+        PaymentFailed:
+            name: PaymentFailed
+            title: Payment failed
+            summary: Event message emitted after a payment fails.
+            payload:
+                $ref: '#/components/schemas/PaymentFailedPayload'
+
     schemas:
         SuggestionSendCreateSuggestionPayload:
             type: object
@@ -271,3 +333,56 @@ components:
                     format: date-time
                     description: UTC timestamp when the event occurred.
                     example: '2026-03-24T10:15:30.000Z'
+
+        PaymentSuccessPayload:
+            type: object
+            additionalProperties: false
+            required:
+                - paymentId
+                - orderId
+                - bookingId
+            properties:
+                paymentId:
+                    type: string
+                    format: uuid
+                    description: Identifier of the processed payment.
+                    example: 9d5f3b9a-4f5d-4a74-ae2c-8f0f6b6cf4f7
+                orderId:
+                    type: string
+                    format: uuid
+                    description: Identifier of the related order.
+                    example: d1b8229d-4605-40f7-bae5-b80b0055b3a1
+                bookingId:
+                    type: string
+                    format: uuid
+                    description: Identifier of the related booking.
+                    example: c679fd8f-67c3-46f6-9755-ee77557f13df
+
+        PaymentFailedPayload:
+            type: object
+            additionalProperties: false
+            required:
+                - paymentId
+                - orderId
+                - bookingId
+                - reason
+            properties:
+                paymentId:
+                    type: string
+                    format: uuid
+                    description: Identifier of the processed payment.
+                    example: 9d5f3b9a-4f5d-4a74-ae2c-8f0f6b6cf4f7
+                orderId:
+                    type: string
+                    format: uuid
+                    description: Identifier of the related order.
+                    example: d1b8229d-4605-40f7-bae5-b80b0055b3a1
+                bookingId:
+                    type: string
+                    format: uuid
+                    description: Identifier of the related booking.
+                    example: c679fd8f-67c3-46f6-9755-ee77557f13df
+                reason:
+                    type: string
+                    description: Why the payment failed.
+                    example: Payment gateway declined the transaction.
