@@ -24,6 +24,8 @@ import {
     MovieDocumentMapper,
     MongoDbOrderRepository,
     OrderDocumentMapper,
+    MongoDbPaymentRepository,
+    PaymentDocumentMapper,
 } from '@/Infrastructure/Persistence/MongoDb/Repositories/mod.ts';
 import {
     MongoDbGetSuggestionByIdQuery,
@@ -44,6 +46,7 @@ export class Persistence implements Module {
             MongoDbSuggestionRepository.name,
             MongoDbMovieRepository.name,
             MongoDbOrderRepository.name,
+            MongoDbPaymentRepository.name,
         ]);
 
         // Register InMemoryContext as singleton
@@ -115,11 +118,17 @@ export class Persistence implements Module {
                 >(
                     MongoDbOrderRepository.name,
                 )).getOrThrow();
+                const paymentRepository = (await serviceProvider.getService<
+                    MongoDbPaymentRepository
+                >(
+                    MongoDbPaymentRepository.name,
+                )).getOrThrow();
 
                 const unitOfWork = new MongoDbUnitOfWork(mongoClient.session);
                 unitOfWork.registerRepository(suggestionRepository);
                 unitOfWork.registerRepository(movieRepository);
                 unitOfWork.registerRepository(orderRepository);
+                unitOfWork.registerRepository(paymentRepository);
 
                 const interceptors = [
                     new PublishDomainEventsMongoDbUnitOfWorkInterceptor(
@@ -192,6 +201,19 @@ export class Persistence implements Module {
                 await mongoClient.createCollection(MongoDbOrderRepository.collectionName);
 
                 return new MongoDbOrderRepository(mongoClient, mapper);
+            },
+        );
+
+        serviceCollection.addScoped(
+            MongoDbPaymentRepository.name,
+            async (serviceProvider: ServiceProvider) => {
+                const mongoClient =
+                    (await serviceProvider.getService<MongoDbClient>('MongoDbClient')).getOrThrow();
+                const mapper = new PaymentDocumentMapper();
+
+                await mongoClient.createCollection(MongoDbPaymentRepository.collectionName);
+
+                return new MongoDbPaymentRepository(mongoClient, mapper);
             },
         );
     }
