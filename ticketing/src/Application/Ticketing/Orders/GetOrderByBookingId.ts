@@ -1,7 +1,7 @@
 import type { UseCase } from '@/Application/Ports/mod.ts';
 import type { OrderData } from './OrderData.ts';
 import type { GetOrderByBookingIdQueryPort } from '@/Application/Ports/Queries/GetOrderByBookingIdQueryPort.ts';
-import { OrderNotFoundException } from '@/Domain/Ticketing/Orders/OrderExceptions.ts';
+import { OrderNotFoundException } from '@/Domain/Ticketing/Orders/mod.ts';
 
 export interface GetOrderByBookingIdInput {
     bookingId: string;
@@ -21,7 +21,7 @@ export class GetOrderByBookingId implements UseCase<GetOrderByBookingIdInput, Or
             throw new OrderNotFoundException(input.bookingId); 
         }
 
-        // 3. Retourneer platte OrderData DTO
+        // retourneer platte OrderData DTO
         return resultOptional.value;
     }
 }
