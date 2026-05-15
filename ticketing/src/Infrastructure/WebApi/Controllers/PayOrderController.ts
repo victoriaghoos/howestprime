@@ -1,0 +1,137 @@
+import type { PayOrderInput } from '@/Application/Ticketing/Payments/mod.ts';
+import type { PayOrder } from '@/Application/Ticketing/Payments/mod.ts';
+import type { UseCase } from '@/Application/Ports/mod.ts';
+import {
+    type RouterContext,
+    type WebApiController,
+    WebApiResult,
+} from '@/Infrastructure/WebApi/Shared/mod.ts';
+import { IllegalArgumentException } from '@domaincrafters/std';
+
+export interface PayOrderResponse {
+    paymentId: string;
+}
+
+export class PayOrderController implements WebApiController {
+    constructor(
+        private readonly _payOrderUseCase: UseCase<PayOrderInput, string>,
+    ) {}
+
+    async handle(ctx: RouterContext<string>): Promise<void> {
+        const orderId = this.extractOrderId(ctx);
+        const body = await this.extractRequestBody(ctx);
+
+        const paymentId = await this._payOrderUseCase.execute({
+            orderId,
+            bookingId: body.bookingId,
+            externalId: body.externalId,
+            method: body.method,
+            cardNumber: body.cardNumber,
+            expiryDate: body.expiryDate,
+            cvv: body.cvv,
+            amount: body.amount,
+        });
+
+        ctx.response.headers.set(
+            'Location',
+            `/api/orders/${orderId}/payments/${paymentId}`,
+        );
+
+        WebApiResult.created(ctx, { paymentId } as PayOrderResponse);
+    }
+
+    private extractOrderId(ctx: RouterContext<string>): string {
+        const orderId = ctx.params.orderId;
+        if (typeof orderId !== 'string' || orderId.trim().length === 0) {
+            throw new IllegalArgumentException('Route parameter orderId is required.');
+        }
+
+        return orderId;
+    }
+
+    private async extractRequestBody(
+        ctx: RouterContext<string>,
+    ): Promise<PayOrderInput> {
+        const body = ctx.request.body({ type: 'json' });
+        const value = await body.value;
+
+        if (!value) {
+            throw new IllegalArgumentException('Request body is required.');
+        }
+
+        const {
+            bookingId,
+            externalId,
+            method,
+            cardNumber,
+            expiryDate,
+            cvv,
+            amount,
+        } = value as Record<string, unknown>;
+
+        if (
+            typeof bookingId !== 'string' ||
+            bookingId.trim().length === 0
+        ) {
+            throw new IllegalArgumentException(
+                'Body property bookingId is required and must be a non-empty string.',
+            );
+        }
+
+        if (
+            typeof externalId !== 'string' ||
+            externalId.trim().length === 0
+        ) {
+            throw new IllegalArgumentException(
+                'Body property externalId is required and must be a non-empty string.',
+            );
+        }
+
+        if (typeof method !== 'string' || method.trim().length === 0) {
+            throw new IllegalArgumentException(
+                'Body property method is required and must be a non-empty string.',
+            );
+        }
+
+        if (
+            typeof cardNumber !== 'string' ||
+            cardNumber.trim().length === 0
+        ) {
+            throw new IllegalArgumentException(
+                'Body property cardNumber is required and must be a non-empty string.',
+            );
+        }
+
+        if (
+            typeof expiryDate !== 'string' ||
+            expiryDate.trim().length === 0
+        ) {
+            throw new IllegalArgumentException(
+                'Body property expiryDate is required and must be a non-empty string.',
+            );
+        }
+
+        if (typeof cvv !== 'string' || cvv.trim().length === 0) {
+            throw new IllegalArgumentException(
+                'Body property cvv is required and must be a non-empty string.',
+            );
+        }
+
+        if (typeof amount !== 'number' || amount <= 0) {
+            throw new IllegalArgumentException(
+                'Body property amount is required and must be a positive number.',
+            );
+        }
+
+        return {
+            orderId: ctx.params.orderId,
+            bookingId,
+            externalId,
+            method,
+            cardNumber,
+            expiryDate,
+            cvv,
+            amount,
+        };
+    }
+}
