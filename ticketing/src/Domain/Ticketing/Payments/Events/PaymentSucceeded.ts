@@ -23,11 +23,11 @@ export class PaymentSucceeded extends PaymentDomainEvent {
         return new PaymentSucceeded(paymentId, orderId, bookingId);
     }
 
-    get FQDN(): EventFQDN {
+    override get FQDN(): EventFQDN {
         return PaymentSucceeded.FQDN;
     }
 
-    get occurredOn(): Date {
+    override get occurredOn(): Date {
         return this._occurredOn;
     }
     
