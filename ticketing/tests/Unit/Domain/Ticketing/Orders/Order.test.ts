@@ -1,6 +1,6 @@
 import { assertEquals, assertExists, assertThrows } from '@std/assert';
+import { Order } from '@/Domain/Ticketing/Orders/Order.ts';
 import {
-    Order,
     Ticket,
     MovieInfo,
     Seat,

@@ -1,20 +1,20 @@
 import { AggregateRoot, UUIDEntityId } from '../../Shared/mod.ts';
 import { Money } from '../../Shared/ValueObjects/Money.ts';
+import type { BookingId } from './ValueObjects/BookingId.ts';
+import type { Customer } from './ValueObjects/Customer.ts';
+import { OrderStatus, OrderStatusState } from './ValueObjects/OrderStatus.ts';
+import type { Ticket } from './Ticket.ts';
+import { CustomerInfoAdded } from './Events/CustomerInfoAdded.ts';
+import { OrderPaid } from './Events/OrderPaid.ts';
 import {
-    type BookingId,
-    type Customer,
-    CustomerInfoAdded,
+    OrderMustHaveAtLeastOneTicketException,
     CannotAddCustomerWhenNotOpenException,
-    CannotPayWithoutCustomerException,
     CustomerMustAgreeToTermsException,
     OrderNotOpenException,
-    OrderPaid,
-    OrderStatus,
-    OrderStatusState,
-    OrderMustHaveAtLeastOneTicketException,
+    CannotPayWithoutCustomerException,
     TicketsNotPaidException,
-    type Ticket,
-} from './mod.ts';
+    CannotCancelUnlessOpenException,
+} from './OrderExceptions.ts';
 
 export class OrderId extends UUIDEntityId {
     private constructor(id?: string) {
@@ -129,5 +129,16 @@ export class Order extends AggregateRoot<OrderId> {
         this._status = this._status.transitionTo(OrderStatus.create(OrderStatusState.TicketReleased));
         
         // later 'this.raise(TicketsReleased.create(...))' 
+    }
+
+    /**
+     * Cancel the order while it is still open.
+     */
+    cancel(): void {
+        if (!this._status.isOpen()) {
+            throw new CannotCancelUnlessOpenException();
+        }
+
+        this._status = this._status.transitionTo(OrderStatus.create(OrderStatusState.Cancelled));
     }
 }
