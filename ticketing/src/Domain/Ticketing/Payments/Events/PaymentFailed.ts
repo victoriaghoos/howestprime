@@ -3,7 +3,7 @@ import { PaymentDomainEvent } from './PaymentDomainEvent.ts';
 
 export class PaymentFailed extends PaymentDomainEvent {
     static readonly FQDN = EventFQDN.create(
-        `${PaymentDomainEvent.FQDN_PREFIX}.paymentfailed`
+        `${PaymentDomainEvent.FQDN_PREFIX}.PaymentFailed`
     );
 
     private readonly _paymentId: string;
@@ -35,11 +35,11 @@ export class PaymentFailed extends PaymentDomainEvent {
         return new PaymentFailed(paymentId, orderId, bookingId, reason);
     }
 
-    get FQDN(): EventFQDN {
+    override get FQDN(): EventFQDN {
         return PaymentFailed.FQDN;
     }
 
-    get occurredOn(): Date {
+    override get occurredOn(): Date {
         return this._occurredOn;
     }
 
