@@ -186,6 +186,7 @@ paths:
                             payOrder:
                                 value:
                                     bookingId: c679fd8f-67c3-46f6-9755-ee77557f13df
+                                    externalId: ext-987654321
                                     method: Credit Card
                                     cardNumber: '4111111111111111'
                                     expiryDate: 12/28
