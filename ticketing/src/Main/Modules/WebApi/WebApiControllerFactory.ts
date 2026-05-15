@@ -13,6 +13,10 @@ import {
     GetOrderByBookingId,
     type GetOrderByBookingIdInput,
 } from '@/Application/Ticketing/Orders/mod.ts';
+import {
+    PayOrder,
+    type PayOrderInput,
+} from '@/Application/Ticketing/Payments/mod.ts';
 import type { UseCase } from '@/Application/Ports/mod.ts';
 import type {
     SuggestionByIdReadModel,
@@ -25,6 +29,7 @@ import {
     GetSuggestionByIdController,
     ListSuggestionsController,
     GetOrderByBookingIdController,
+    PayOrderController,
 } from '@/Infrastructure/WebApi/Controllers/mod.ts';
 import {
     type ControllerFactory,
@@ -56,6 +61,8 @@ export class WebApiControllerFactory implements ControllerFactory {
                 return await this.createAddCustomerToOrderController();
             case GetOrderByBookingIdController.name:
                 return await this.createGetOrderByBookingIdController();
+            case PayOrderController.name:
+                return await this.createPayOrderController();
 
             default:
                 throw new IllegalStateException(
@@ -102,5 +109,13 @@ export class WebApiControllerFactory implements ControllerFactory {
         >(GetOrderByBookingId.name)).getOrThrow();
 
         return new GetOrderByBookingIdController(useCase);
+    }
+
+    private async createPayOrderController(): Promise<PayOrderController> {
+        const useCase = (await this._serviceProvider.getService<
+            UseCase<PayOrderInput, string>
+        >(PayOrder.name)).getOrThrow();
+
+        return new PayOrderController(useCase);
     }
 }
