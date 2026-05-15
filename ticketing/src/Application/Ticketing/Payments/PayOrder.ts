@@ -45,7 +45,7 @@ export class PayOrder implements UseCase<PayOrderInput, string> {
         this._logger.info('Starting payment processing for order', { orderId: input.orderId });
 
         return await this._unitOfWork.do<string>(async () => {
-            const repo = this._unitOfWork.getRepository<PaymentRepository>('Payment');
+            this._unitOfWork.getRepository<PaymentRepository>('Payment');
 
             const orderId = OrderId.create(input.orderId);
             const bookingId = BookingId.create(input.bookingId);
