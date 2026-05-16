@@ -14,6 +14,6 @@ Deno.test('CustomerInfoAdded - create - sets orderId and occurredOn and FQDN', (
 	assert(evt.occurredOn instanceof Date);
 	const occurred = evt.occurredOn.getTime();
 	assert(occurred >= before && occurred <= after + 1000);
-	assertEquals(evt.FQDN.value, 'Howestprime.Ticketing.Order.CustomerInfoAdded');
+	assertEquals(evt.FQDN.value, 'howestprime.ticketing.order.CustomerInfoAdded');
 });
 

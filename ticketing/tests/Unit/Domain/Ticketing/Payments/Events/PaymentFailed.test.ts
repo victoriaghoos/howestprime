@@ -19,5 +19,5 @@ Deno.test('PaymentFailed - create - sets identifiers, reason, occurredOn and FQD
 	assertEquals(event.reason, 'Card declined');
 	assert(event.occurredOn instanceof Date);
 	assert(event.occurredOn.getTime() >= before && event.occurredOn.getTime() <= after + 1000);
-	assertEquals(event.FQDN.value, 'howestprime.ticketing.payment.paymentfailed');
+	assertEquals(event.FQDN.value, 'howestprime.ticketing.payment.PaymentFailed');
 });

@@ -74,7 +74,7 @@ Deno.test('Payment - markAsFailed - transitions status and raises PaymentFailed 
 	assertEquals(event.orderId, payment.orderId.value);
 	assertEquals(event.bookingId, payment.bookingId.value);
 	assertEquals(event.reason, 'Card declined');
-	assertEquals(event.FQDN.value, 'howestprime.ticketing.payment.paymentfailed');
+	assertEquals(event.FQDN.value, 'howestprime.ticketing.payment.PaymentFailed');
 });
 
 Deno.test('Payment - markAsSucceeded twice - throws InvalidPaymentStatusTransitionException', () => {
