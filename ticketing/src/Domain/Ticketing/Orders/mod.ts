@@ -12,6 +12,7 @@ export * from "./OrderExceptions.ts";
 export * from './Events/CustomerInfoAdded.ts';
 export * from './Events/OrderDomainEvent.ts';
 export * from './Events/OrderPaid.ts';
+export * from './Events/TicketsReleased.ts';
 
 // Value Objects
 export * from "./ValueObjects/BookingId.ts";
