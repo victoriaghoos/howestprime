@@ -19,6 +19,9 @@ import {
     type AddCustomerToOrderInput,
     GetOrderByBookingId,
     type GetOrderByBookingIdInput,
+    MarkOrderAsPaid,
+    type MarkOrderAsPaidInput,
+    WhenPaymentSucceededThenMarkOrderAsPaid,
 } from '@/Application/Ticketing/Orders/mod.ts';
 import {
     PayOrder,
@@ -194,6 +197,27 @@ export class Application implements Module {
         );
 
         serviceCollection.addScoped(
+            MarkOrderAsPaid.name,
+            async (serviceProvider: ServiceProvider) => {
+                const unitOfWork = (await serviceProvider.getService<UnitOfWork>(
+                    MongoDbUnitOfWork.name,
+                )).getOrThrow();
+
+                const logger = (await serviceProvider.getService<Logger>(
+                    ConsoleLogger.name,
+                )).getOrThrow();
+
+                const useCase: UseCase<MarkOrderAsPaidInput, void> =
+                    new MarkOrderAsPaid(
+                        unitOfWork,
+                        logger,
+                    );
+
+                return useCase;
+            },
+        );
+
+        serviceCollection.addScoped(
             PayOrder.name,
             async (serviceProvider: ServiceProvider) => {
                 const unitOfWork = (await serviceProvider.getService<UnitOfWork>(
@@ -229,6 +253,17 @@ export class Application implements Module {
                 )).getOrThrow();
 
                 return new WhenSuggestionCreatedConsoleLogSuggestion(logger);
+            },
+        );
+
+        serviceCollection.addScoped(
+            WhenPaymentSucceededThenMarkOrderAsPaid.name,
+            async (serviceProvider: ServiceProvider) => {
+                const useCase = (await serviceProvider.getService<UseCase<MarkOrderAsPaidInput, void>>(
+                    MarkOrderAsPaid.name,
+                )).getOrThrow();
+
+                return new WhenPaymentSucceededThenMarkOrderAsPaid(useCase);
             },
         );
     }
