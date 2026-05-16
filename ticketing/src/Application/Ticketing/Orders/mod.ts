@@ -19,3 +19,9 @@ export { MarkOrderAsPaid,
 
 export { WhenPaymentSucceededThenMarkOrderAsPaid 
 } from './WhenPaymentSucceededThenMarkOrderAsPaid.ts';
+export { ReleaseTickets,
+     type ReleaseTicketsInput
+} from './ReleaseTickets.ts';
+
+export { WhenOrderPaidThenReleaseTickets
+} from './WhenOrderPaidThenReleaseTickets.ts';
