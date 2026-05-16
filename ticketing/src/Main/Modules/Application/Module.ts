@@ -22,6 +22,9 @@ import {
     MarkOrderAsPaid,
     type MarkOrderAsPaidInput,
     WhenPaymentSucceededThenMarkOrderAsPaid,
+    ReleaseTickets,
+    type ReleaseTicketsInput,
+    WhenOrderPaidThenReleaseTickets,
 } from '@/Application/Ticketing/Orders/mod.ts';
 import {
     PayOrder,
@@ -242,6 +245,27 @@ export class Application implements Module {
                 return useCase;
             },
         );
+
+        serviceCollection.addScoped(
+            ReleaseTickets.name,
+            async (serviceProvider: ServiceProvider) => {
+                const unitOfWork = (await serviceProvider.getService<UnitOfWork>(
+                    MongoDbUnitOfWork.name,
+                )).getOrThrow();
+
+                const logger = (await serviceProvider.getService<Logger>(
+                    ConsoleLogger.name,
+                )).getOrThrow();
+
+                const useCase: UseCase<ReleaseTicketsInput, void> =
+                    new ReleaseTickets(
+                        unitOfWork,
+                        logger,
+                    );
+
+                return useCase;
+            },
+        );
     }
 
     private addPolicies(serviceCollection: ServiceCollection): void {
@@ -264,6 +288,17 @@ export class Application implements Module {
                 )).getOrThrow();
 
                 return new WhenPaymentSucceededThenMarkOrderAsPaid(useCase);
+            },
+        );
+
+        serviceCollection.addScoped(
+            WhenOrderPaidThenReleaseTickets.name,
+            async (serviceProvider: ServiceProvider) => {
+                const useCase = (await serviceProvider.getService<UseCase<ReleaseTicketsInput, void>>(
+                    ReleaseTickets.name,
+                )).getOrThrow();
+
+                return new WhenOrderPaidThenReleaseTickets(useCase);
             },
         );
     }
