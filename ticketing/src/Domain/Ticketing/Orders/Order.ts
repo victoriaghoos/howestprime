@@ -6,6 +6,7 @@ import { OrderStatus, OrderStatusState } from './ValueObjects/OrderStatus.ts';
 import type { Ticket } from './Ticket.ts';
 import { CustomerInfoAdded } from './Events/CustomerInfoAdded.ts';
 import { OrderPaid } from './Events/OrderPaid.ts';
+import { TicketsReleased, type ReleasedTicketData, type CustomerData } from './Events/TicketsReleased.ts';
 import {
     OrderMustHaveAtLeastOneTicketException,
     CannotAddCustomerWhenNotOpenException,
@@ -128,7 +129,27 @@ export class Order extends AggregateRoot<OrderId> {
 
         this._status = this._status.transitionTo(OrderStatus.create(OrderStatusState.TicketReleased));
         
-        // later 'this.raise(TicketsReleased.create(...))' 
+        const releasedTickets: ReleasedTicketData[] = this._tickets.map(ticket => ({
+            ticketId: ticket.id.value,                
+            movieId: ticket.movieInfo.movieId.value,        
+            room: ticket.room,
+            seatNumber: ticket.seat.seatNumber,         
+            visitorType: ticket.seat.visitorType,
+            price: ticket.price.value,                 
+            showtime: ticket.showtime,
+        }));
+
+        let customerData: CustomerData | undefined;
+        if (this._customer) {
+            customerData = {
+                salutation: this._customer.salutation.value,
+                firstName: this._customer.firstname.value,
+                lastName: this._customer.lastname.value,
+                email: this._customer.email.value,
+            };
+        }
+
+        this.raise(TicketsReleased.create(this.id.value, releasedTickets, customerData));
     }
 
     /**
