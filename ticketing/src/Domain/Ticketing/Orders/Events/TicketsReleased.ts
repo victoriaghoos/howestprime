@@ -24,20 +24,17 @@ export class TicketsReleased extends OrderDomainEvent {
     );
 
     private readonly _orderId: string;
-    private readonly _bookingId: string;
     private readonly _customer: CustomerData | undefined;
     private readonly _tickets: ReleasedTicketData[];
     private readonly _occurredOn: Date;
 
     private constructor(
         orderId: string,
-        bookingId: string,
         tickets: ReleasedTicketData[],
         customer?: CustomerData
     ) {
         super();
         this._orderId = orderId;
-        this._bookingId = bookingId;
         this._tickets = tickets;
         this._customer = customer;
         this._occurredOn = new Date();
@@ -45,11 +42,10 @@ export class TicketsReleased extends OrderDomainEvent {
 
     static create(
         orderId: string,
-        bookingId: string,
         tickets: ReleasedTicketData[],
         customer?: CustomerData
     ): TicketsReleased {
-        return new TicketsReleased(orderId, bookingId, tickets, customer);
+        return new TicketsReleased(orderId, tickets, customer);
     }
 
     override get FQDN(): EventFQDN {
@@ -62,10 +58,6 @@ export class TicketsReleased extends OrderDomainEvent {
 
     get orderId(): string {
         return this._orderId;
-    }
-
-    get bookingId(): string {
-        return this._bookingId;
     }
 
     get tickets(): ReleasedTicketData[] {
