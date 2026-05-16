@@ -12,3 +12,10 @@ export {
     GetOrderByBookingId,
     type GetOrderByBookingIdInput,
 } from './GetOrderByBookingId.ts';
+
+export { MarkOrderAsPaid, 
+    type MarkOrderAsPaidInput 
+} from './MarkOrderAsPaid.ts';
+
+export { WhenPaymentSucceededThenMarkOrderAsPaid 
+} from './WhenPaymentSucceededThenMarkOrderAsPaid.ts';
