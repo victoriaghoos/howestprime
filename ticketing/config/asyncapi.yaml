@@ -108,6 +108,20 @@ channels:
                     type: topic
                     routingKey: howestprime.ticketing.payment.paymentfailed
 
+    howestprime.ticketing.order.ticketsreleased:
+        address: howestprime.ticketing.order.ticketsreleased
+        title: Tickets released
+        messages:
+            TicketsReleased:
+                $ref: '#/components/messages/TicketsReleased'
+        bindings:
+            amqp:
+                is: routingKey
+                exchange:
+                    name: howestprime
+                    type: topic
+                    routingKey: howestprime.ticketing.order.ticketsreleased
+
 operations:
     WhenMovieRegisteredSaveMovie:
         action: receive
@@ -167,6 +181,16 @@ operations:
             Publishes the payment failure payload for downstream consumers.
         messages:
             - $ref: '#/channels/howestprime.ticketing.payment.paymentfailed/messages/PaymentFailed'
+
+    sendTicketsReleased:
+        action: send
+        channel:
+            $ref: '#/channels/howestprime.ticketing.order.ticketsreleased'
+        description: |
+            Triggered after tickets are released for an order.
+            Publishes the tickets released payload for downstream consumers.
+        messages:
+            - $ref: '#/channels/howestprime.ticketing.order.ticketsreleased/messages/TicketsReleased'
 
 components:
     messages:
@@ -268,6 +292,13 @@ components:
             summary: Event message emitted after a payment fails.
             payload:
                 $ref: '#/components/schemas/PaymentFailedPayload'
+
+        TicketsReleased:
+            name: TicketsReleased
+            title: Tickets released
+            summary: Event message emitted after tickets are released for an order.
+            payload:
+                $ref: '#/components/schemas/TicketsReleasedPayload'
 
     schemas:
         SuggestionSendCreateSuggestionPayload:
@@ -386,3 +417,86 @@ components:
                     type: string
                     description: Why the payment failed.
                     example: Payment gateway declined the transaction.
+
+        TicketsReleasedPayload:
+            type: object
+            additionalProperties: false
+            required:
+                - orderId
+                - tickets
+            properties:
+                orderId:
+                    type: string
+                    format: uuid
+                    description: Identifier of the order for which tickets are released.
+                    example: d1b8229d-4605-40f7-bae5-b80b0055b3a1
+                customer:
+                    type: object
+                    additionalProperties: false
+                    nullable: true
+                    description: Optional customer information.
+                    properties:
+                        salutation:
+                            type: string
+                            description: Salutation of the customer (e.g., Mr., Mrs., Ms.).
+                            example: Mr.
+                        firstName:
+                            type: string
+                            description: First name of the customer.
+                            example: John
+                        lastName:
+                            type: string
+                            description: Last name of the customer.
+                            example: Doe
+                        email:
+                            type: string
+                            format: email
+                            description: Email address of the customer.
+                            example: john.doe@example.com
+                tickets:
+                    type: array
+                    minItems: 1
+                    description: Array of released tickets.
+                    items:
+                        type: object
+                        additionalProperties: false
+                        required:
+                            - ticketId
+                            - movieId
+                            - room
+                            - seatNumber
+                            - visitorType
+                            - price
+                            - showtime
+                        properties:
+                            ticketId:
+                                type: string
+                                format: uuid
+                                description: Unique identifier of the ticket.
+                                example: 8fdd8b8e-8de4-4b9a-8e16-868b72f4f469
+                            movieId:
+                                type: string
+                                format: uuid
+                                description: Identifier of the movie for which the ticket was issued.
+                                example: 7abc1234-5678-90ab-cdef-1234567890ab
+                            room:
+                                type: string
+                                description: Movie theater room number or name.
+                                example: Room A
+                            seatNumber:
+                                type: integer
+                                description: Seat number in the room.
+                                example: 15
+                            visitorType:
+                                type: string
+                                description: Type of visitor (e.g., standard, discounted).
+                                example: standard
+                            price:
+                                type: number
+                                description: Price of the ticket in decimal format.
+                                example: 12.50
+                            showtime:
+                                type: string
+                                format: date-time
+                                description: UTC timestamp of the movie showtime.
+                                example: '2026-04-15T19:30:00.000Z'
