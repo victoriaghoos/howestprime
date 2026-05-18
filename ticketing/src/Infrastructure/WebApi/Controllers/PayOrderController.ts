@@ -37,7 +37,7 @@ export class PayOrderController implements WebApiController {
             orderId,
             bookingId: body.bookingId,
             externalId: body.externalId,
-            method: body.method,
+            paymentMethod: body.paymentMethod,
             cardNumber: body.cardNumber,
             expiryDate: body.expiryDate,
             cvv: body.cvv,
@@ -72,6 +72,7 @@ export class PayOrderController implements WebApiController {
         ctx: RouterContext<string>,
     ): Promise<PayOrderInput> {
         const value = await ctx.request.body.json();
+        console.log('[DEBUG] Incoming payment payload:', value);
 
         if (!value) {
             throw new IllegalArgumentException('Request body is required.');
@@ -80,7 +81,7 @@ export class PayOrderController implements WebApiController {
         const {
             bookingId,
             externalId,
-            method,
+            paymentMethod,
             cardNumber,
             expiryDate,
             cvv,
@@ -105,9 +106,9 @@ export class PayOrderController implements WebApiController {
             );
         }
 
-        if (typeof method !== 'string' || method.trim().length === 0) {
+        if (typeof paymentMethod !== 'string' || paymentMethod.trim().length === 0) {
             throw new IllegalArgumentException(
-                'Body property method is required and must be a non-empty string.',
+                'Body property paymentMethod is required and must be a non-empty string.',
             );
         }
 
@@ -145,7 +146,7 @@ export class PayOrderController implements WebApiController {
             orderId,
             bookingId,
             externalId,
-            method,
+            paymentMethod,
             cardNumber,
             expiryDate,
             cvv,
