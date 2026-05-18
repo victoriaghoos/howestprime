@@ -14,14 +14,19 @@ import { WebApiControllerFactory } from './WebApiControllerFactory.ts';
 
 export class WebApi implements Module {
     add(serviceCollection: ServiceCollection, config: Config): void {
+        const middlewares = [
+            CorsRulesMiddleware.Add(),
+            GlobalExceptionHandlerMiddleware.Add(),
+            HealthCheckMiddleware.Add(),
+        ];
+
+        if (!config.isProduction()) {
+            middlewares.push(SwaggerUiMiddleware.Add());
+        }
+
         OakServices
             .add(serviceCollection, config, new WebApiRoutes())
-            .addMiddleware(serviceCollection, [
-                CorsRulesMiddleware.Add(),
-                GlobalExceptionHandlerMiddleware.Add(),
-                    HealthCheckMiddleware.Add(),
-                    SwaggerUiMiddleware.Add(),
-            ]);
+            .addMiddleware(serviceCollection, middlewares);
 
         serviceCollection.addScoped(
             'WebApiControllerFactory',
