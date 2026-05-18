@@ -14,7 +14,7 @@ export class CreateSuggestionUseCase implements UseCase<CreateSuggestionUseCaseI
     ) {}
 
     async execute(input: CreateSuggestionUseCaseInput): Promise<string> {
-        this._logger.debug('Creating suggestion', { input });
+        this._logger.info('Creating suggestion', { input });
 
         return await this._unitOfWork.do<string>(async () => {
             const suggestion = Suggestion.create(
