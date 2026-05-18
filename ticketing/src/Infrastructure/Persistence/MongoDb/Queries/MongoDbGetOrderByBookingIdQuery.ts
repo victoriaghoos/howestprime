@@ -69,7 +69,8 @@ export class MongoDbGetOrderByBookingIdQuery implements GetOrderByBookingIdQuery
                 seatNumber: this.asNumber(source.seatNumber),
                 visitorType: this.asString(source.visitorType),
                 price: this.asNumber(source.price),
-                movieId: this.asString(source.movieId),
+                // Movie info is stored nested under movieInfo in the order documents.
+                movieId: this.asString((source.movieInfo && (this.asRecord(source.movieInfo).movieId)) ?? source.movieId),
                 room: this.asString(source.room),
                 showtime: new Date(this.asString(source.showtime)),
             };
