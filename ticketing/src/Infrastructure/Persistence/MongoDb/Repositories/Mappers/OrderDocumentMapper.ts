@@ -2,7 +2,6 @@ import type { Document } from '@mongodb';
 
 import {
 	MovieDuration,
-	MovieId,
 	MovieTitle,
 	Genre,
 	PosterUrl,
@@ -86,7 +85,7 @@ export class OrderDocumentMapper implements DocumentMapper<Order> {
 			tickets: order.tickets.map((ticket) => ({
 				ticketId: ticket.ticketId.value,
 				movieInfo: {
-					movieId: ticket.movieInfo.movieId.value,
+					movieId: ticket.movieInfo.movieId,
 					title: ticket.movieInfo.title.value,
 					duration: ticket.movieInfo.duration.value,
 					genres: ticket.movieInfo.genres.map((genre) => genre.value),
@@ -159,7 +158,7 @@ export class OrderDocumentMapper implements DocumentMapper<Order> {
 		ticket._id = TicketId.create(snapshot.ticketId);
 
 		const movieInfo = Object.create(MovieInfo.prototype) as {
-			_movieId: MovieId;
+			_movieId: string;
 			_title: MovieTitle;
 			_duration: MovieDuration;
 			_genres: Genre[];
@@ -168,7 +167,7 @@ export class OrderDocumentMapper implements DocumentMapper<Order> {
 			_price: Money;
 		};
 
-		movieInfo._movieId = MovieId.create(snapshot.movieInfo.movieId);
+		movieInfo._movieId = snapshot.movieInfo.movieId;
 		movieInfo._title = MovieTitle.create(snapshot.movieInfo.title);
 		movieInfo._duration = this.reconstituteStoredDuration(snapshot.movieInfo.duration);
 		movieInfo._genres = snapshot.movieInfo.genres.map((g) => Genre.create(g));
