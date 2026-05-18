@@ -27,7 +27,7 @@ export class SaveMovie implements UseCase<SaveMovieInput, void> {
     }
 
     async execute(input: SaveMovieInput): Promise<void> {
-        this._logger.info("Executing SaveMovie use case", { movieId: input.movieId });
+        this._logger.info("Executing SaveMovie use case", { externalMovieId: input.movieId, title: input.title });
 
         await this._unitOfWork.do(async () => {
             // Map primitieve input naar Value Objects
@@ -37,7 +37,10 @@ export class SaveMovie implements UseCase<SaveMovieInput, void> {
             const ageRating = AgeRating.create(input.ageRating);
             const posterUrl = PosterUrl.create(input.posterUrl);
 
-            // Maak Movie aggregate aan
+            this._logger.info("Value objects created", { title: title.value, duration: duration.value });
+
+            // Maak Movie aggregate aan.
+            // Movie.create() genereert zelf een nieuwe interne MovieId en bewaart input.movieId als externalMovieId.
             const movie = Movie.create(
                     input.movieId,
                 title,
@@ -47,9 +50,11 @@ export class SaveMovie implements UseCase<SaveMovieInput, void> {
                 posterUrl
             );
 
+            this._logger.info("Movie aggregate created", { internalMovieId: movie.id.value, externalMovieId: movie.externalMovieId });
+
             await this._unitOfWork.save(movie);
             
-            this._logger.info("Movie snapshot successfully saved", { movieId: input.movieId });
+            this._logger.info("Movie snapshot successfully saved", { internalMovieId: movie.id.value, externalMovieId: movie.externalMovieId });
         });
     }
 }
