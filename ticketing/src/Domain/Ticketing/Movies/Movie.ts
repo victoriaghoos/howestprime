@@ -18,6 +18,7 @@ export class MovieId extends UUIDEntityId {
 }
 
 export class Movie extends AggregateRoot<MovieId> {
+    private readonly _externalMovieId: string;
     private readonly _title: MovieTitle;
     private readonly _duration: MovieDuration;
     private readonly _genres: Genre[];
@@ -27,6 +28,7 @@ export class Movie extends AggregateRoot<MovieId> {
 
     private constructor(
         id: MovieId,
+        externalMovieId: string,
         title: MovieTitle,
         duration: MovieDuration,
         genres: Genre[],
@@ -35,6 +37,7 @@ export class Movie extends AggregateRoot<MovieId> {
         price: Money
     ) {
         super(id);
+        this._externalMovieId = externalMovieId;
         this._title = title;
         this._duration = duration;
         this._genres = genres;
@@ -44,7 +47,7 @@ export class Movie extends AggregateRoot<MovieId> {
     }
 
     static create(
-        id: MovieId,
+        externalMovieId: string,
         title: MovieTitle,
         duration: MovieDuration,
         genres: Genre[],
@@ -55,6 +58,10 @@ export class Movie extends AggregateRoot<MovieId> {
             throw new EmptyGenresException();
         }
 
+        if (typeof externalMovieId !== 'string' || externalMovieId.trim().length === 0) {
+            throw new Error('External movie id is required.');
+        }
+
         // Bereken de prijs ($0.15 x durationInMinutes)
         // Aangezien MovieDuration de pauze (intermission) al intern heeft opgeteld, 
         // klopt 'duration.value' hier altijd
@@ -62,7 +69,8 @@ export class Movie extends AggregateRoot<MovieId> {
         const price = Money.create(calculatedPrice); 
 
         return new Movie(
-            id,
+            MovieId.create(),
+            externalMovieId.trim(),
             title,
             duration,
             genres,
@@ -74,6 +82,10 @@ export class Movie extends AggregateRoot<MovieId> {
 
     get title(): MovieTitle {
         return this._title;
+    }
+
+    get externalMovieId(): string {
+        return this._externalMovieId;
     }
 
     get duration(): MovieDuration {

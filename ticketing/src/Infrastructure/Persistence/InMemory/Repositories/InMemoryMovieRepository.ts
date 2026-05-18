@@ -16,6 +16,16 @@ export class InMemoryMovieRepository implements MovieRepository {
         );
     }
 
+    async byExternalMovieId(externalMovieId: string): Promise<Optional<Movie>> {
+        const movie = Array.from(this._movies.values()).find((candidate) => 
+            candidate.externalMovieId === externalMovieId
+        );
+
+        return await Promise.resolve(
+            movie ? Optional.of<Movie>(movie) : Optional.empty<Movie>(),
+        );
+    }
+
     async save(movie: Movie): Promise<void> {
         this._movies.set(movie.id.value, movie);
         await Promise.resolve();

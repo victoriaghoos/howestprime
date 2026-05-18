@@ -4,6 +4,7 @@ import { Optional } from 'jsr:@domaincrafters/std@1';
 
 interface MockMovieRepositoryOptions {
     byId?: (id: MovieId) => Promise<Optional<Movie>>;
+    byExternalMovieId?: (externalMovieId: string) => Promise<Optional<Movie>>;
     save?: (movie: Movie) => Promise<void>;
     remove?: (movie: Movie) => Promise<void>;
 }
@@ -20,6 +21,14 @@ export class MockMovieRepository implements MovieRepository {
         if (this.options.byId) {
             return this.options.byId(id);
         }
+        return Optional.empty<Movie>();
+    }
+
+    async byExternalMovieId(externalMovieId: string): Promise<Optional<Movie>> {
+        if (this.options.byExternalMovieId) {
+            return this.options.byExternalMovieId(externalMovieId);
+        }
+
         return Optional.empty<Movie>();
     }
 

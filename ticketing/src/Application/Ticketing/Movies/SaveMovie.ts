@@ -1,7 +1,6 @@
 import type { UseCase, UnitOfWork, Logger } from "../../Ports/mod.ts"; 
 import {
     Movie,
-    MovieId,
     MovieTitle,
     MovieDuration,
     Genre,
@@ -32,7 +31,6 @@ export class SaveMovie implements UseCase<SaveMovieInput, void> {
 
         await this._unitOfWork.do(async () => {
             // Map primitieve input naar Value Objects
-            const movieId = MovieId.create(input.movieId);
             const title = MovieTitle.create(input.title);
             const duration = MovieDuration.create(input.duration);
             const genres = input.genres.map(g => Genre.create(g));
@@ -41,7 +39,7 @@ export class SaveMovie implements UseCase<SaveMovieInput, void> {
 
             // Maak Movie aggregate aan
             const movie = Movie.create(
-                movieId,
+                    input.movieId,
                 title,
                 duration,
                 genres,

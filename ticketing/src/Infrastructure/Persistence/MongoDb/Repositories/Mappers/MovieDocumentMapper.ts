@@ -12,6 +12,7 @@ import { PosterUrl } from '@/Domain/Ticketing/Movies/ValueObjects/PosterUrl.ts';
 interface MovieDocumentShape {
     _id?: string;
     id?: string;
+    externalMovieId: string;
     title: string;
     duration: number;
     genres: string[];
@@ -24,6 +25,7 @@ export class MovieDocumentMapper implements DocumentMapper<Movie> {
     toDocument(aggregate: Movie): Document {
         return {
             _id: aggregate.id.value,
+            externalMovieId: aggregate.externalMovieId,
             title: aggregate.title.value,
             duration: aggregate.duration.value,
             // Omdat genres = lijst van Value Objects is, mappen naar string array
@@ -40,6 +42,7 @@ export class MovieDocumentMapper implements DocumentMapper<Movie> {
         // Omzeil de private constructor en de Movie.create() factory
         const movie = Object.create(Movie.prototype) as {
             _id: MovieId;
+            _externalMovieId: string;
             _title: MovieTitle;
             _duration: MovieDuration;
             _genres: Genre[];
@@ -51,6 +54,7 @@ export class MovieDocumentMapper implements DocumentMapper<Movie> {
 
         // Koppel platte MongoDB data aan Value Objects
         movie._id = MovieId.create((snapshot._id ?? snapshot.id) as string);
+        movie._externalMovieId = snapshot.externalMovieId ?? '';
         movie._title = MovieTitle.create(snapshot.title);
         movie._duration = this.reconstituteStoredDuration(snapshot.duration);
         movie._genres = snapshot.genres.map(g => Genre.create(g));

@@ -7,7 +7,6 @@ import {
 } from '@/Domain/Ticketing/Orders/OrderExceptions.ts';
 import {
     Movie,
-    MovieId,
     MovieTitle,
     MovieDuration,
     Genre,
@@ -38,7 +37,7 @@ const mockLogger: Logger = {
 };
 
 function createTestMovie(
-    id: MovieId,
+    externalMovieId: string,
     title: string = 'Test Movie',
 ): Movie {
     const movieTitle = MovieTitle.create(title);
@@ -48,7 +47,7 @@ function createTestMovie(
     const ageRating = AgeRating.create(12);
 
     return Movie.create(
-        id,
+        externalMovieId,
         movieTitle,
         duration,
         genres,
@@ -59,12 +58,12 @@ function createTestMovie(
 
 Deno.test('CreateOrderFromBooking - valid input with standard visitors - creates order and returns orderId', async () => {
     // Arrange
-    const movieId = MovieId.create('550e8400-e29b-41d4-a716-446655440000');
-    const testMovie = createTestMovie(movieId, 'Test Movie 1');
+    const externalMovieId = '550e8400-e29b-41d4-a716-446655440000';
+    const testMovie = createTestMovie(externalMovieId, 'Test Movie 1');
 
     const mockMovieRepository = createMockMovieRepository({
-        byId: async (id: MovieId) => {
-            if (id.value === movieId.value) {
+        byExternalMovieId: async (value: string) => {
+            if (value === externalMovieId) {
                 return Optional.of(testMovie) as Optional<Movie>;
             }
             return Optional.empty<Movie>();
@@ -85,7 +84,7 @@ Deno.test('CreateOrderFromBooking - valid input with standard visitors - creates
 
     const input: CreateOrderFromBookingInput = {
         bookingId: '550e8400-e29b-41d4-a716-446655440001',
-        movieId: movieId.value,
+        movieId: externalMovieId,
         room: 'Room A',
         showtime: new Date('2024-06-15T19:00:00Z'),
         standardVisitors: 3,
@@ -105,12 +104,12 @@ Deno.test('CreateOrderFromBooking - valid input with standard visitors - creates
 
 Deno.test('CreateOrderFromBooking - valid input with standard and discounted visitors - creates order', async () => {
     // Arrange
-    const movieId = MovieId.create('550e8400-e29b-41d4-a716-446655440002');
-    const testMovie = createTestMovie(movieId, 'Mixed Visitors Movie');
+    const externalMovieId = '550e8400-e29b-41d4-a716-446655440002';
+    const testMovie = createTestMovie(externalMovieId, 'Mixed Visitors Movie');
 
     const mockMovieRepository = createMockMovieRepository({
-        byId: async (id: MovieId) => {
-            if (id.value === movieId.value) {
+        byExternalMovieId: async (value: string) => {
+            if (value === externalMovieId) {
                 return Optional.of(testMovie) as Optional<Movie>;
             }
             return Optional.empty<Movie>();
@@ -131,7 +130,7 @@ Deno.test('CreateOrderFromBooking - valid input with standard and discounted vis
 
     const input: CreateOrderFromBookingInput = {
         bookingId: '550e8400-e29b-41d4-a716-446655440003',
-        movieId: movieId.value,
+        movieId: externalMovieId,
         room: 'Room B',
         showtime: new Date('2024-06-16T20:00:00Z'),
         standardVisitors: 2,
@@ -149,12 +148,12 @@ Deno.test('CreateOrderFromBooking - valid input with standard and discounted vis
 
 Deno.test('CreateOrderFromBooking - only discounted visitors - creates order', async () => {
     // Arrange
-    const movieId = MovieId.create('550e8400-e29b-41d4-a716-446655440004');
-    const testMovie = createTestMovie(movieId, 'Discount Movie');
+    const externalMovieId = '550e8400-e29b-41d4-a716-446655440004';
+    const testMovie = createTestMovie(externalMovieId, 'Discount Movie');
 
     const mockMovieRepository = createMockMovieRepository({
-        byId: async (id: MovieId) => {
-            if (id.value === movieId.value) {
+        byExternalMovieId: async (value: string) => {
+            if (value === externalMovieId) {
                 return Optional.of(testMovie) as Optional<Movie>;
             }
             return Optional.empty<Movie>();
@@ -175,7 +174,7 @@ Deno.test('CreateOrderFromBooking - only discounted visitors - creates order', a
 
     const input: CreateOrderFromBookingInput = {
         bookingId: '550e8400-e29b-41d4-a716-446655440005',
-        movieId: movieId.value,
+        movieId: externalMovieId,
         room: 'Room C',
         showtime: new Date('2024-06-17T18:30:00Z'),
         standardVisitors: 0,
@@ -193,11 +192,11 @@ Deno.test('CreateOrderFromBooking - only discounted visitors - creates order', a
 
 Deno.test('CreateOrderFromBooking - movie not found - throws DomainException', async () => {
     // Arrange
-    const movieId = '550e8400-e29b-41d4-a716-446655440099';
+    const externalMovieId = '550e8400-e29b-41d4-a716-446655440099';
 
     const mockMovieRepository = createMockMovieRepository({
-        byId: async (): Promise<Optional<Movie>> => Optional.empty<Movie>(),
-    });
+        byExternalMovieId: async (): Promise<Optional<Movie>> => Optional.empty<Movie>(),
+    } as any);
 
     const mockOrderRepository = new MockOrderRepository();
 
@@ -213,7 +212,7 @@ Deno.test('CreateOrderFromBooking - movie not found - throws DomainException', a
 
     const input: CreateOrderFromBookingInput = {
         bookingId: '550e8400-e29b-41d4-a716-446655440100',
-        movieId,
+        movieId: externalMovieId,
         room: 'Room D',
         showtime: new Date('2024-06-18T19:00:00Z'),
         standardVisitors: 1,
@@ -232,12 +231,12 @@ Deno.test('CreateOrderFromBooking - movie not found - throws DomainException', a
 
 Deno.test('CreateOrderFromBooking - seat count mismatch (fewer seats) - throws InvalidSeatCountException', async () => {
     // Arrange
-    const movieId = MovieId.create('550e8400-e29b-41d4-a716-446655440006');
-    const testMovie = createTestMovie(movieId, 'Seat Count Test 1');
+    const externalMovieId = '550e8400-e29b-41d4-a716-446655440006';
+    const testMovie = createTestMovie(externalMovieId, 'Seat Count Test 1');
 
     const mockMovieRepository = createMockMovieRepository({
-        byId: async (id: MovieId) => {
-            if (id.value === movieId.value) {
+        byExternalMovieId: async (value: string) => {
+            if (value === externalMovieId) {
                 return Optional.of(testMovie) as Optional<Movie>;
             }
             return Optional.empty<Movie>();
@@ -258,7 +257,7 @@ Deno.test('CreateOrderFromBooking - seat count mismatch (fewer seats) - throws I
 
     const input: CreateOrderFromBookingInput = {
         bookingId: '550e8400-e29b-41d4-a716-446655440007',
-        movieId: movieId.value,
+        movieId: externalMovieId,
         room: 'Room E',
         showtime: new Date('2024-06-19T19:00:00Z'),
         standardVisitors: 3,
@@ -277,12 +276,12 @@ Deno.test('CreateOrderFromBooking - seat count mismatch (fewer seats) - throws I
 
 Deno.test('CreateOrderFromBooking - seat count mismatch (excess seats) - throws InvalidSeatCountException', async () => {
     // Arrange
-    const movieId = MovieId.create('550e8400-e29b-41d4-a716-446655440008');
-    const testMovie = createTestMovie(movieId, 'Seat Count Test 2');
+    const externalMovieId = '550e8400-e29b-41d4-a716-446655440008';
+    const testMovie = createTestMovie(externalMovieId, 'Seat Count Test 2');
 
     const mockMovieRepository = createMockMovieRepository({
-        byId: async (id: MovieId) => {
-            if (id.value === movieId.value) {
+        byExternalMovieId: async (value: string) => {
+            if (value === externalMovieId) {
                 return Optional.of(testMovie) as Optional<Movie>;
             }
             return Optional.empty<Movie>();
@@ -303,7 +302,7 @@ Deno.test('CreateOrderFromBooking - seat count mismatch (excess seats) - throws 
 
     const input: CreateOrderFromBookingInput = {
         bookingId: '550e8400-e29b-41d4-a716-446655440009',
-        movieId: movieId.value,
+        movieId: externalMovieId,
         room: 'Room F',
         showtime: new Date('2024-06-20T19:00:00Z'),
         standardVisitors: 2,

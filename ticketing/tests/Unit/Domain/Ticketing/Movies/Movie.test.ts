@@ -40,7 +40,7 @@ Deno.test('MovieId - create with specific value - returns instance', () => {
 
 Deno.test('Movie - create with valid data - returns instance and calculates correct price', () => {
     // Arrange
-    const id = MovieId.create();
+    const externalMovieId = '550e8400-e29b-41d4-a716-446655440010';
     const title = MovieTitle.create('The Matrix');
     const duration = MovieDuration.create(100); 
     const genres = [Genre.create('Sci-Fi'), Genre.create('Action')];
@@ -48,11 +48,11 @@ Deno.test('Movie - create with valid data - returns instance and calculates corr
     const posterUrl = PosterUrl.create('https://example.com/matrix.jpg');
 
     // Act
-    const movie = Movie.create(id, title, duration, genres, ageRating, posterUrl);
+    const movie = Movie.create(externalMovieId, title, duration, genres, ageRating, posterUrl);
 
     // Assert
     assertExists(movie);
-    assertEquals(movie.id, id);
+    assertEquals(movie.externalMovieId, externalMovieId);
     assertEquals(movie.title, title);
     assertEquals(movie.duration, duration);
     assertEquals(movie.ageRating, ageRating);
@@ -63,7 +63,7 @@ Deno.test('Movie - create with valid data - returns instance and calculates corr
 
 Deno.test('Movie - create with duration over 100 - calculates price including intermission time', () => {
     // Arrange
-    const id = MovieId.create();
+    const externalMovieId = '550e8400-e29b-41d4-a716-446655440011';
     const title = MovieTitle.create('The Lord of the Rings');
     const duration = MovieDuration.create(120); 
     const genres = [Genre.create('Fantasy')];
@@ -71,7 +71,7 @@ Deno.test('Movie - create with duration over 100 - calculates price including in
     const posterUrl = PosterUrl.create('https://example.com/lotr.jpg');
 
     // Act
-    const movie = Movie.create(id, title, duration, genres, ageRating, posterUrl);
+    const movie = Movie.create(externalMovieId, title, duration, genres, ageRating, posterUrl);
 
     // Assert
     assertEquals(movie.price.value, 19.5);
@@ -79,7 +79,7 @@ Deno.test('Movie - create with duration over 100 - calculates price including in
 
 Deno.test('Movie - create with empty genres - throws exception', () => {
     // Arrange
-    const id = MovieId.create();
+    const externalMovieId = '550e8400-e29b-41d4-a716-446655440012';
     const title = MovieTitle.create('Dune');
     const duration = MovieDuration.create(150);
     const emptyGenres: Genre[] =[];
@@ -88,7 +88,7 @@ Deno.test('Movie - create with empty genres - throws exception', () => {
 
     // Act & Assert
     assertThrows(
-        () => Movie.create(id, title, duration, emptyGenres, ageRating, posterUrl),
+        () => Movie.create(externalMovieId, title, duration, emptyGenres, ageRating, posterUrl),
         EmptyGenresException,
     );
 });
@@ -99,14 +99,14 @@ Deno.test('Movie - create with empty genres - throws exception', () => {
 
 Deno.test('Movie - genres getter - returns a copy to protect internal state', () => {
     // Arrange
-    const id = MovieId.create();
+    const externalMovieId = '550e8400-e29b-41d4-a716-446655440013';
     const title = MovieTitle.create('Inception');
     const duration = MovieDuration.create(148);
     const genres = [Genre.create('Sci-Fi')];
     const ageRating = AgeRating.create(12);
     const posterUrl = PosterUrl.create('https://example.com/inception.jpg');
 
-    const movie = Movie.create(id, title, duration, genres, ageRating, posterUrl);
+    const movie = Movie.create(externalMovieId, title, duration, genres, ageRating, posterUrl);
 
     // Act
     const returnedGenres = movie.genres;
