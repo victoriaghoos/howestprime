@@ -44,7 +44,7 @@ export class CreateOrderFromBooking implements UseCase<CreateOrderFromBookingInp
             );
 
             const movieInfo = MovieInfo.create(
-                movie.id,
+                movie.externalMovieId,
                 movie.title,
                 movie.duration,
                 movie.genres,
@@ -81,6 +81,14 @@ export class CreateOrderFromBooking implements UseCase<CreateOrderFromBookingInp
                 bookingId: order.bookingId.value,
                 ticketCount: order.tickets.length,
             });
+
+            // Debug: log the movieIds used in tickets (should be externalMovieId strings)
+            try {
+                const movieIds = order.tickets.map(t => t.movieInfo.movieId);
+                this._logger.info('Order tickets movieIds', { movieIds });
+            } catch (_e) {
+                // ignore logging errors
+            }
 
             await this._unitOfWork.save(order);
 
