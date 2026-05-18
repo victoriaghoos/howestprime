@@ -41,7 +41,7 @@ function createTestOrder(): Order {
     const seat = Seat.create(1, VisitorType.Standard);
     const ticket = Ticket.create(movieInfo, seat, 'Room 1', new Date());
 
-    return Order.create(BookingId.create(), [ticket]);
+    return Order.create(BookingId.create('c679fd8f-67c3-46f6-9755-ee77557f13df'), [ticket]);
 }
 
 function createOrderWithCustomer(): Order {

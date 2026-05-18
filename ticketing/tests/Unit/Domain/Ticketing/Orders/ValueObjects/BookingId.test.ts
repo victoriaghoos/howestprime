@@ -1,19 +1,13 @@
-import { assertEquals, assertExists } from '@std/assert';
+import { assertEquals, assertExists, assertThrows } from '@std/assert';
 import { BookingId } from '@/Domain/Ticketing/Orders/mod.ts';
 
 // ============================================
 // Creation Tests
 // ============================================
 
-Deno.test('BookingId - create without value - generates new UUID', () => {
-    // Act
-    const id1 = BookingId.create();
-    const id2 = BookingId.create();
-
-    // Assert
-    assertExists(id1);
-    assertExists(id2);
-    assertEquals(id1.value !== id2.value, true);
+Deno.test('BookingId - create without value - throws', () => {
+    assertThrows(() => BookingId.create(''));
+    assertThrows(() => BookingId.create('   '));
 });
 
 Deno.test('BookingId - create with specific UUID - stores that UUID', () => {

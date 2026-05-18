@@ -36,7 +36,7 @@ function createTestOrder() {
     const seat = Seat.create(1, VisitorType.Standard);
     const ticket = Ticket.create(movieInfo, seat, 'Room Helper', new Date('2024-06-15T19:00:00Z'));
 
-    return Order.create(BookingId.create(), [ticket]);
+    return Order.create(BookingId.create('c679fd8f-67c3-46f6-9755-ee77557f13df'), [ticket]);
 }
 
 Deno.test('Order - create with single standard ticket - sets price and open status', () => {
@@ -53,7 +53,7 @@ Deno.test('Order - create with single standard ticket - sets price and open stat
     const seat = Seat.create(1, VisitorType.Standard);
     const ticket = Ticket.create(movieInfo, seat, 'Room 1', new Date());
 
-    const order = Order.create(BookingId.create(), [ticket]);
+    const order = Order.create(BookingId.create('c679fd8f-67c3-46f6-9755-ee77557f13df'), [ticket]);
 
     assertExists(order);
     assertEquals(order.tickets.length, 1);
@@ -77,14 +77,14 @@ Deno.test('Order - create with standard and discounted tickets - price sums corr
     const ticket1 = Ticket.create(movieInfo, seat1, 'Room A', new Date());
     const ticket2 = Ticket.create(movieInfo, seat2, 'Room A', new Date());
 
-    const order = Order.create(BookingId.create(), [ticket1, ticket2]);
+    const order = Order.create(BookingId.create('c679fd8f-67c3-46f6-9755-ee77557f13df'), [ticket1, ticket2]);
 
     const expected = ticket1.price.value + ticket2.price.value;
     assertEquals(order.price.value, expected);
 });
 
 Deno.test('Order - create with no tickets throws DomainException', () => {
-    assertThrows(() => Order.create(BookingId.create(), []), DomainException);
+    assertThrows(() => Order.create(BookingId.create('c679fd8f-67c3-46f6-9755-ee77557f13df'), []), DomainException);
 });
 
 Deno.test('Order - getters return booking, customer state and copied tickets', () => {
@@ -180,7 +180,7 @@ Deno.test('Order - addCustomer, markAsPaid and releaseTickets lifecycle', () => 
     const seat = Seat.create(1, VisitorType.Standard);
     const ticket = Ticket.create(movieInfo, seat, 'Room X', new Date());
 
-    const order = Order.create(BookingId.create(), [ticket]);
+    const order = Order.create(BookingId.create('c679fd8f-67c3-46f6-9755-ee77557f13df'), [ticket]);
 
     // markAsPaid without customer should throw
     assertThrows(() => order.markAsPaid(), DomainException);
