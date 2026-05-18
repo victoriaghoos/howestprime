@@ -17,12 +17,16 @@ export class MongoDbGetOrderByBookingIdQuery implements GetOrderByBookingIdQuery
             bookingId: bookingId,
         } as unknown as Filter<Document>;
 
-        const document = await this._collection.findOne(filter);
-        if (!document) {
+        const documents = await this._collection.find(filter).toArray();
+        if (documents.length === 0) {
             return Optional.empty<OrderData>();
         }
 
-        return Optional.of<OrderData>(this.mapOrderData(document));
+        const preferredDocument =
+            documents.find((document) => this.asString(this.asRecord(document)._id ?? this.asRecord(document).id) !== bookingId)
+            ?? documents[0]!;
+
+        return Optional.of<OrderData>(this.mapOrderData(preferredDocument));
     }
 
     private mapOrderData(document: Document): OrderData {
