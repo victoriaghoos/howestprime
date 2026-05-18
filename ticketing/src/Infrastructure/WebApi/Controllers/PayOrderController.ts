@@ -1,5 +1,5 @@
 import type { PayOrderInput } from '@/Application/Ticketing/Payments/mod.ts';
-import type { UseCase } from '@/Application/Ports/mod.ts';
+import type { UseCase, Logger } from '@/Application/Ports/mod.ts';
 import {
     type RouterContext,
     type WebApiController,
@@ -13,11 +13,25 @@ export interface PayOrderResponse {
 export class PayOrderController implements WebApiController {
     constructor(
         private readonly _payOrderUseCase: UseCase<PayOrderInput, string>,
+        private readonly _logger?: Logger,
     ) {}
 
     async handle(ctx: RouterContext<string>): Promise<void> {
         const orderId = this.extractOrderId(ctx);
+        this._logger?.info('PayOrderController.handle called', {
+            orderId,
+            bookingId: ctx.request.body && typeof ctx.request.body === 'object' && 'bookingId' in ctx.request.body 
+                ? (ctx.request.body as Record<string, unknown>).bookingId 
+                : 'unknown',
+        });
+
         const body = await this.extractRequestBody(orderId, ctx);
+
+        this._logger?.info('About to execute PayOrder use case', {
+            orderId,
+            bookingId: body.bookingId,
+            externalId: body.externalId,
+        });
 
         const paymentId = await this._payOrderUseCase.execute({
             orderId,
@@ -28,6 +42,11 @@ export class PayOrderController implements WebApiController {
             expiryDate: body.expiryDate,
             cvv: body.cvv,
             amount: body.amount,
+        });
+
+        this._logger?.info('Payment created successfully', {
+            orderId,
+            paymentId,
         });
 
         ctx.response.headers.set(
