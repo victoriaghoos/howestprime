@@ -42,10 +42,20 @@ export class PayOrder implements UseCase<PayOrderInput, string> {
     }
 
     async execute(input: PayOrderInput): Promise<string> {
-        this._logger.info('Starting payment processing for order', { orderId: input.orderId });
+        this._logger.info('Starting payment processing for order', {
+            orderId: input.orderId,
+            bookingId: input.bookingId,
+            externalId: input.externalId,
+            amount: input.amount,
+        });
 
         return await this._unitOfWork.do<string>(async () => {
             this._unitOfWork.getRepository<PaymentRepository>('Payment');
+
+            this._logger.info('Creating value objects from input', {
+                orderId: input.orderId,
+                bookingId: input.bookingId,
+            });
 
             const orderId = OrderId.create(input.orderId);
             const bookingId = BookingId.create(input.bookingId);
@@ -55,6 +65,11 @@ export class PayOrder implements UseCase<PayOrderInput, string> {
             const expiryDate = ExpiryDate.create(input.expiryDate);
             const cvv = CVV.create(input.cvv);
             const amount = PaymentAmount.create(input.amount);
+
+            this._logger.info('Value objects created successfully', {
+                orderId: orderId.value,
+                bookingId: bookingId.value,
+            });
 
             const payment = Payment.create(
                 orderId,
@@ -67,7 +82,19 @@ export class PayOrder implements UseCase<PayOrderInput, string> {
                 amount
             );
 
+            this._logger.info('Payment aggregate created', {
+                paymentId: payment.id.value,
+                orderId: orderId.value,
+                bookingId: bookingId.value,
+            });
+
             await this._unitOfWork.save(payment);
+
+            this._logger.info('Payment aggregate saved, about to call payment service', {
+                paymentId: payment.id.value,
+                orderId: orderId.value,
+                amount: input.amount,
+            });
 
             const response = await this._paymentService.pay({
                 amount: input.amount,
@@ -78,8 +105,15 @@ export class PayOrder implements UseCase<PayOrderInput, string> {
             });
 
             if (response.success) {
+                this._logger.info('Payment service returned success, marking payment as succeeded', {
+                    paymentId: payment.id.value,
+                    orderId: orderId.value,
+                });
                 payment.markAsSucceeded();
-                this._logger.info('Payment succeeded', { paymentId: payment.id.value });
+                this._logger.info('Payment succeeded', {
+                    paymentId: payment.id.value,
+                    orderId: orderId.value,
+                });
             } else {
                 const reasonStr = response.failureReason && response.failureReason.trim() !== '' 
                     ? response.failureReason 
@@ -87,10 +121,18 @@ export class PayOrder implements UseCase<PayOrderInput, string> {
                     
                 const reason = FailureReason.create(reasonStr);
                 payment.markAsFailed(reason);
-                this._logger.warn('Payment failed', { paymentId: payment.id.value, reason: reason.value });
+                this._logger.warn('Payment failed', {
+                    paymentId: payment.id.value,
+                    reason: reason.value,
+                });
             }
 
             await this._unitOfWork.save(payment);
+
+            this._logger.info('PayOrder.execute completed successfully', {
+                paymentId: payment.id.value,
+                orderId: orderId.value,
+            });
 
             return payment.id.value;
         });
