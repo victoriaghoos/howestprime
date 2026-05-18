@@ -1,6 +1,5 @@
 import { ValueObject } from "../../../Shared/mod.ts";
 import type { Money } from "../../../Shared/ValueObjects/Money.ts";
-import type { MovieId } from "../../Movies/Movie.ts";
 import type { 
     MovieTitle, 
     MovieDuration, 
@@ -10,7 +9,7 @@ import type {
 } from "../../Movies/mod.ts";
 
 export class MovieInfo extends ValueObject {
-    private readonly _movieId: MovieId;
+    private readonly _movieId: string;
     private readonly _title: MovieTitle;
     private readonly _duration: MovieDuration;
     private readonly _genres: Genre[];
@@ -19,7 +18,7 @@ export class MovieInfo extends ValueObject {
     private readonly _price: Money;
 
     private constructor(
-        movieId: MovieId,
+        movieId: string,
         title: MovieTitle,
         duration: MovieDuration,
         genres: Genre[],
@@ -38,7 +37,7 @@ export class MovieInfo extends ValueObject {
     }
 
     static create(
-        movieId: MovieId,
+        movieId: string,
         title: MovieTitle,
         duration: MovieDuration,
         genres: Genre[],
@@ -57,7 +56,7 @@ export class MovieInfo extends ValueObject {
         );
     }
 
-    get movieId(): MovieId { return this._movieId; }
+    get movieId(): string { return this._movieId; }
     get title(): MovieTitle { return this._title; }
     get duration(): MovieDuration { return this._duration; }
     get genres(): Genre[] { return this._genres; }
@@ -73,7 +72,7 @@ export class MovieInfo extends ValueObject {
         const genresEqual = this._genres.length === other._genres.length &&
             this._genres.every((g, index) => g.equals(other._genres[index]!));
 
-        return this._movieId.equals(other._movieId) &&
+        return this._movieId === other._movieId &&
                this._title.equals(other._title) &&
                this._duration.equals(other._duration) &&
                genresEqual &&
