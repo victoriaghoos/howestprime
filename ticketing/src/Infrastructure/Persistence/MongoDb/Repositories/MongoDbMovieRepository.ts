@@ -12,11 +12,15 @@ export class MongoDbMovieRepository extends MongoDbRepository<Movie, MovieId>
     implements MovieRepository {
     static override readonly collectionName: string = 'movies';
 
+    // keep a reference to the mapper so we can reconstitute documents
+    private readonly _mapper: MovieDocumentMapper;
+
     constructor(
         client: MongoDbClient,
         mapper: MovieDocumentMapper,
     ) {
         super(client, mapper, MongoDbMovieRepository.collectionName);
+        this._mapper = mapper;
     }
 
     override get entityName(): string {
@@ -40,10 +44,21 @@ export class MongoDbMovieRepository extends MongoDbRepository<Movie, MovieId>
                 ? rawDocument.id
                 : '';
 
-        if (internalId.trim().length === 0) {
-            return Optional.empty<Movie>();
+        // If we have a string internal id, try to use it; if it's not a valid UUID
+        // (e.g. external v7 id accidentally stored as _id), avoid calling MovieId.create
+        // which would parse and throw. In that case reconstitute directly from the
+        // document using the mapper.
+        if (internalId.trim().length > 0) {
+            try {
+                return await super.byId(MovieId.create(internalId));
+            } catch (_e) {
+                // fallthrough and reconstitute from raw document below
+            }
         }
 
-        return await super.byId(MovieId.create(internalId));
+        // Safely reconstitute without forcing internal id parsing
+        const movie = this._mapper.reconstitute(document.value as Document) as Movie;
+        // ensure the Optional is typed as Optional<Movie>
+        return Optional.of<Movie>(movie) as Optional<Movie>;
     }
 }
