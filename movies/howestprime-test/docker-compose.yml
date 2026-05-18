@@ -104,6 +104,6 @@ services:
       - howestprime-test
     depends_on:
       movies.howestprime.test:
-        condition: service_healthy
+        condition: service_started
       ticketing.howestprime.test:
-        condition: service_healthy
+        condition: service_started
