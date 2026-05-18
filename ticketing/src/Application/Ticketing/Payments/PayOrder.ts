@@ -19,7 +19,7 @@ export interface PayOrderInput {
     orderId: string;
     bookingId: string;
     externalId: string;
-    method: string;
+    paymentMethod: string;
     cardNumber: string;
     expiryDate: string;
     cvv: string;
@@ -60,7 +60,7 @@ export class PayOrder implements UseCase<PayOrderInput, string> {
             const orderId = OrderId.create(input.orderId);
             const bookingId = BookingId.create(input.bookingId);
             const externalId = ExternalId.create(input.externalId);
-            const method = PaymentMethod.create(input.method);
+            const method = PaymentMethod.create(input.paymentMethod);
             const cardNumber = CardNumber.create(input.cardNumber);
             const expiryDate = ExpiryDate.create(input.expiryDate);
             const cvv = CVV.create(input.cvv);
@@ -101,7 +101,7 @@ export class PayOrder implements UseCase<PayOrderInput, string> {
                 cardNumber: input.cardNumber,
                 expiryDate: input.expiryDate,
                 cvv: input.cvv,
-                paymentMethod: input.method
+                paymentMethod: input.paymentMethod
             });
 
             if (response.success) {
