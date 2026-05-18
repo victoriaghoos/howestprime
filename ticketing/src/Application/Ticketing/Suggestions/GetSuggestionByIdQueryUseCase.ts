@@ -17,7 +17,7 @@ export class GetSuggestionByIdQueryUseCase
     ) {}
 
     async execute(input: GetSuggestionByIdQueryUseCaseInput): Promise<SuggestionByIdReadModel> {
-        this._logger.debug('Getting suggestion by id', { suggestionId: input.suggestionId });
+        this._logger.info('Getting suggestion by id', { suggestionId: input.suggestionId });
 
         const suggestion = await this._getSuggestionByIdQueryPort.getSuggestionById(
             input.suggestionId,
