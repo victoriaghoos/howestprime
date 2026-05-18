@@ -76,9 +76,20 @@ export class CreateOrderFromBooking implements UseCase<CreateOrderFromBookingInp
             const bookingId = BookingId.create(input.bookingId);
             const order = Order.create(bookingId, tickets);
 
+            this._logger.info('Order aggregate created', {
+                orderId: order.orderId.value,
+                bookingId: order.bookingId.value,
+                ticketCount: order.tickets.length,
+            });
+
             await this._unitOfWork.save(order);
 
-            this._logger.info('Order created successfully', { orderId: order.orderId.value });
+            this._logger.info('Order created successfully', {
+                orderId: order.orderId.value,
+                bookingId: order.bookingId.value,
+                movieId: input.movieId,
+                ticketCount: order.tickets.length,
+            });
 
             return order.orderId.value;
         });
