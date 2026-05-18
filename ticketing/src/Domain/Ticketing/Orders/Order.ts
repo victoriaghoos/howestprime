@@ -131,7 +131,7 @@ export class Order extends AggregateRoot<OrderId> {
         
         const releasedTickets: ReleasedTicketData[] = this._tickets.map(ticket => ({
             ticketId: ticket.id.value,                
-            movieId: ticket.movieInfo.movieId.value,        
+            movieId: ticket.movieInfo.movieId,        
             room: ticket.room,
             seatNumber: ticket.seat.seatNumber,         
             visitorType: ticket.seat.visitorType,
