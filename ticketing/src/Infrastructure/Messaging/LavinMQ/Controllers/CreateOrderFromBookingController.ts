@@ -9,6 +9,11 @@ export class CreateOrderFromBookingController implements AmqpController<BookingO
 	) {}
 
 	async handle(message: BookingOpened): Promise<void> {
+		// Coerce seat numbers to integers in case the incoming message contains strings
+		const seatNumbers = Array.isArray(message.seatNumbers)
+			? message.seatNumbers.map(s => typeof s === 'string' ? parseInt(s, 10) : s)
+			: [];
+
 		await this._useCase.execute({
 			bookingId: message.bookingId,
 			movieId: message.movieId,
@@ -16,7 +21,7 @@ export class CreateOrderFromBookingController implements AmqpController<BookingO
 			showtime: new Date(message.showtime),
 			standardVisitors: message.standardVisitors,
 			discountedVisitors: message.discountedVisitors,
-			seatNumbers: message.seatNumbers,
+			seatNumbers,
 		});
 	}
 }
