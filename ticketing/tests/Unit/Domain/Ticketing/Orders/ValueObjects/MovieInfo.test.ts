@@ -1,7 +1,6 @@
 import { assertEquals, assertExists } from '@std/assert';
 import { MovieInfo } from '@/Domain/Ticketing/Orders/ValueObjects/MovieInfo.ts';
 import {
-    MovieId,
     MovieTitle,
     MovieDuration,
     Genre,
@@ -16,7 +15,7 @@ import { Money } from '@/Domain/Shared/ValueObjects/Money.ts';
 
 Deno.test('MovieInfo - create with valid parameters - returns instance with all fields', () => {
     // Arrange
-    const movieId = MovieId.create();
+    const movieId = '019e3bff-cd28-7d3c-9833-f3bc2736c0fd';
     const title = MovieTitle.create('The Matrix');
     const duration = MovieDuration.create(136);
     const genres = [Genre.create('Sci-Fi'), Genre.create('Action')];
@@ -40,7 +39,7 @@ Deno.test('MovieInfo - create with valid parameters - returns instance with all 
 
 Deno.test('MovieInfo - genres getter - returns genres array', () => {
     // Arrange
-    const movieId = MovieId.create();
+    const movieId = '019e3bff-cd28-7d3c-9833-f3bc2736c0fd';
     const title = MovieTitle.create('Inception');
     const duration = MovieDuration.create(148);
     const genres = [Genre.create('Sci-Fi'), Genre.create('Thriller')];
@@ -65,7 +64,7 @@ Deno.test('MovieInfo - genres getter - returns genres array', () => {
 
 Deno.test('MovieInfo - equals - returns true for identical movie info', () => {
     // Arrange
-    const movieId = MovieId.create('550e8400-e29b-41d4-a716-446655440000');
+    const movieId = '019e3bff-cd28-7d3c-9833-f3bc2736c0fd';
     const title = MovieTitle.create('Avatar');
     const duration = MovieDuration.create(162);
     const genres = [Genre.create('Sci-Fi'), Genre.create('Adventure')];
@@ -85,7 +84,7 @@ Deno.test('MovieInfo - equals - returns true for identical movie info', () => {
 
 Deno.test('MovieInfo - equals - returns false for different titles', () => {
     // Arrange
-    const movieId = MovieId.create();
+    const movieId = '019e3bff-cd28-7d3c-9833-f3bc2736c0fd';
     const duration = MovieDuration.create(120);
     const genres = [Genre.create('Action')];
     const poster = PosterUrl.create('https://example.com/poster.jpg');
@@ -104,7 +103,7 @@ Deno.test('MovieInfo - equals - returns false for different titles', () => {
 
 Deno.test('MovieInfo - equals - returns false for different prices', () => {
     // Arrange
-    const movieId = MovieId.create();
+    const movieId = '019e3bff-cd28-7d3c-9833-f3bc2736c0fd';
     const title = MovieTitle.create('Test Movie');
     const duration = MovieDuration.create(100);
     const genres = [Genre.create('Drama')];
@@ -123,7 +122,7 @@ Deno.test('MovieInfo - equals - returns false for different prices', () => {
 
 Deno.test('MovieInfo - equals - returns false for different genres', () => {
     // Arrange
-    const movieId = MovieId.create();
+    const movieId = '019e3bff-cd28-7d3c-9833-f3bc2736c0fd';
     const title = MovieTitle.create('Multi-Genre');
     const duration = MovieDuration.create(110);
     const poster = PosterUrl.create('https://example.com/poster.jpg');
@@ -142,7 +141,7 @@ Deno.test('MovieInfo - equals - returns false for different genres', () => {
 
 Deno.test('MovieInfo - equals - returns false when compared to different object type', () => {
     // Arrange
-    const movieId = MovieId.create();
+    const movieId = '019e3bff-cd28-7d3c-9833-f3bc2736c0fd';
     const title = MovieTitle.create('Test');
     const duration = MovieDuration.create(100);
     const genres = [Genre.create('Drama')];

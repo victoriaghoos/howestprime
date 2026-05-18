@@ -13,7 +13,6 @@ import {
     CustomerEmail,
 } from '@/Domain/Ticketing/Orders/mod.ts';
 import {
-    MovieId,
     MovieTitle,
     MovieDuration,
     Genre,
@@ -24,7 +23,7 @@ import { Money } from '@/Domain/Shared/ValueObjects/Money.ts';
 import { DomainException } from '@/Domain/Shared/mod.ts';
 
 function createTestOrder() {
-    const movieId = MovieId.create();
+    const movieId = '019e3bff-cd28-7d3c-9833-f3bc2736c0fd';
     const title = MovieTitle.create('Helper Movie');
     const duration = MovieDuration.create(100);
     const genres = [Genre.create('Drama')];
@@ -40,7 +39,7 @@ function createTestOrder() {
 }
 
 Deno.test('Order - create with single standard ticket - sets price and open status', () => {
-    const movieId = MovieId.create();
+    const movieId = '019e3bff-cd28-7d3c-9833-f3bc2736c0fd';
     const title = MovieTitle.create('Test Movie');
     const duration = MovieDuration.create(100);
     const genres = [Genre.create('Drama')];
@@ -62,7 +61,7 @@ Deno.test('Order - create with single standard ticket - sets price and open stat
 });
 
 Deno.test('Order - create with standard and discounted tickets - price sums correctly', () => {
-    const movieId = MovieId.create();
+    const movieId = '019e3bff-cd28-7d3c-9833-f3bc2736c0fd';
     const title = MovieTitle.create('Test Movie 2');
     const duration = MovieDuration.create(90);
     const genres = [Genre.create('Comedy')];
@@ -168,7 +167,7 @@ Deno.test('Order - markAsPaid on non-open order throws DomainException', () => {
 });
 
 Deno.test('Order - addCustomer, markAsPaid and releaseTickets lifecycle', () => {
-    const movieId = MovieId.create();
+    const movieId = '019e3bff-cd28-7d3c-9833-f3bc2736c0fd';
     const title = MovieTitle.create('Lifecycle Movie');
     const duration = MovieDuration.create(100);
     const genres = [Genre.create('Thriller')];

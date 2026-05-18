@@ -17,7 +17,6 @@ import {
     CustomerEmail,
 } from '@/Domain/Ticketing/Orders/mod.ts';
 import {
-    MovieId,
     MovieTitle,
     MovieDuration,
     Genre,
@@ -29,7 +28,7 @@ import { NotFoundDomainException, DomainException } from '@/Domain/Shared/mod.ts
 import { Optional } from '@domaincrafters/std';
 
 function createTestOrder(): Order {
-    const movieId = MovieId.create();
+    const movieId = '019e3bff-cd28-7d3c-9833-f3bc2736c0fd';
     const title = MovieTitle.create('Test Movie');
     const duration = MovieDuration.create(100);
     const genres = [Genre.create('Drama')];

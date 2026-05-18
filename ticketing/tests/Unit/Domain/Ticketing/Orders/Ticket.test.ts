@@ -7,7 +7,6 @@ import {
     VisitorType,
 } from '@/Domain/Ticketing/Orders/mod.ts';
 import {
-    MovieId,
     MovieTitle,
     MovieDuration,
     Genre,
@@ -22,7 +21,7 @@ import { InvalidRoomException } from '@/Domain/Ticketing/Orders/OrderExceptions.
 // ============================================
 
 function createTestMovieInfo(basePrice: number = 15): MovieInfo {
-    const movieId = MovieId.create();
+    const movieId = '019e3bff-cd28-7d3c-9833-f3bc2736c0fd';
     const title = MovieTitle.create('Test Movie');
     const duration = MovieDuration.create(100);
     const genres = [Genre.create('Drama')];
