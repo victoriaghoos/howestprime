@@ -15,7 +15,7 @@ const validInput: PayOrderInput = {
 	orderId: 'd1b8229d-4605-40f7-bae5-b80b0055b3a1',
 	bookingId: 'c679fd8f-67c3-46f6-9755-ee77557f13df',
 	externalId: 'ext-987654321',
-	method: 'Credit Card',
+	paymentMethod: 'Credit Card',
 	cardNumber: '4111111111111111',
 	expiryDate: '12/28',
 	cvv: '123',
@@ -83,7 +83,7 @@ Deno.test('PayOrder - execute - successful provider payment - marks as succeeded
 	assertEquals(providerRequest.cardNumber, validInput.cardNumber);
 	assertEquals(providerRequest.expiryDate, validInput.expiryDate);
 	assertEquals(providerRequest.cvv, validInput.cvv);
-	assertEquals(providerRequest.paymentMethod, validInput.method);
+	assertEquals(providerRequest.paymentMethod, validInput.paymentMethod);
 	assertEquals(logs.info.includes('Starting payment processing for order'), true);
 	assertEquals(logs.info.includes('Payment succeeded'), true);
 });
