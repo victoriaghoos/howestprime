@@ -11,7 +11,7 @@ export class ListSuggestionsQueryUseCase implements UseCase<void, SuggestionList
     ) {}
 
     async execute(_input: void): Promise<SuggestionListItemReadModel[]> {
-        this._logger.debug('Listing suggestions');
+        this._logger.info('Listing suggestions');
 
         const suggestions = await this._listSuggestionsQueryPort.listSuggestions();
 
