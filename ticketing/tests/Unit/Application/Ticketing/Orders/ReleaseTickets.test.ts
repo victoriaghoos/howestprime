@@ -17,7 +17,6 @@ import {
     CustomerEmail,
 } from '@/Domain/Ticketing/Orders/mod.ts';
 import {
-    MovieId,
     MovieTitle,
     MovieDuration,
     Genre,
