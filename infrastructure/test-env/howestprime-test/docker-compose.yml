@@ -12,6 +12,8 @@ services:
       - "40221:5000" 
     env_file:
       - .movies-db.howestprime.test.env
+    volumes:
+      - movies-data:/var/lib/postgresql/data
     networks:
       - howestprime-test
     healthcheck:
@@ -49,6 +51,18 @@ services:
       messagebroker.howestprime.test:
         condition: service_healthy
 
+  backoffice.howestprime.test:
+    image: howestprime-client-backoffice:latest
+    ports:
+      - "40250:8080" 
+    env_file:
+      - .client-backoffice.howestprime.test.env
+    networks:
+      - howestprime-test
+    depends_on:
+      movies.howestprime.test:
+        condition: service_started
+
   # --- PART II ---
   ticketing-db.howestprime.test:
     image: mongo:7.0
@@ -56,6 +70,8 @@ services:
       - "40231:5000" 
     env_file:
       - .ticketing-db.howestprime.test.env
+    volumes:
+      - ticketing-data:/data/db
     networks:
       - howestprime-test
     command: >
@@ -107,3 +123,7 @@ services:
         condition: service_started
       ticketing.howestprime.test:
         condition: service_started
+
+volumes:
+  movies-data:
+  ticketing-data:
