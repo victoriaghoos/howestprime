@@ -14,6 +14,8 @@ services:
       - .movies-db.howestprime.test.env
     networks:
       - howestprime-test
+    volumes:
+      - movies-data:/var/lib/postgresql/data
     healthcheck:
       test: pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB || exit 1 
       interval: 10s
@@ -58,6 +60,8 @@ services:
       - .ticketing-db.howestprime.test.env
     networks:
       - howestprime-test
+    volumes:
+      - ticketing-data:/data/db
     command: >
       bash -c "
         mongod --port 5000 --replSet rs0 --bind_ip_all &
@@ -107,3 +111,7 @@ services:
         condition: service_started
       ticketing.howestprime.test:
         condition: service_started
+
+volumes:
+  movies-data:
+  ticketing-data:
