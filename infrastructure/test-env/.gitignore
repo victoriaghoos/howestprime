@@ -2,3 +2,7 @@
 .vscode
 data
 DS_Store
+
+# dotenv files
+.env
+*.env
