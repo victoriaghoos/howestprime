@@ -1,5 +1,109 @@
-services:
-
 networks:
+  howestprime-test:
+    ipam:
+      config:
+        - subnet: 10.14.0.0/16 
 
-volumes:
+services:
+# --- PART I ---
+  movies-db.howestprime.test:
+    image: postgres:16
+    ports:
+      - "40221:5000" 
+    env_file:
+      - .movies-db.howestprime.test.env
+    networks:
+      - howestprime-test
+    healthcheck:
+      test: pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB || exit 1 
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 40s
+
+  messagebroker.howestprime.test:
+    image: cloudamqp/lavinmq
+    ports:
+      - "40200:5672"  
+      - "40201:15672" 
+    networks:
+      - howestprime-test
+    healthcheck:
+      test: ["CMD-SHELL", "lavinmqctl status | grep -q 'Uptime: ' || exit 1"] 
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 40s
+
+  movies.howestprime.test:
+    image: howestprime-movies:latest 
+    ports:
+      - "40220:8000" 
+    env_file:
+      - .movies.howestprime.test.env
+    networks:
+      - howestprime-test
+    depends_on:
+      movies-db.howestprime.test:
+        condition: service_healthy
+      messagebroker.howestprime.test:
+        condition: service_healthy
+
+  # --- PART II ---
+  ticketing-db.howestprime.test:
+    image: mongo:7.0
+    ports:
+      - "40231:5000" 
+    env_file:
+      - .ticketing-db.howestprime.test.env
+    networks:
+      - howestprime-test
+    command: >
+      bash -c "
+        mongod --port 5000 --replSet rs0 --bind_ip_all &
+        until mongosh --port 5000 --eval 'print(\"waited for connection\")'
+        do
+          sleep 1
+        done
+        mongosh --port 5000 --eval 'rs.initiate({
+          _id: \"rs0\",
+          members: [{ _id: 0, host: \"ticketing-db.howestprime.test:5000\" }]
+        })'
+        wait
+      "
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --port 5000 --eval 'db.adminCommand(\"ping\")'"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 40s
+
+  # 2. Ticketing Microservice
+  ticketing.howestprime.test:
+    image: howestprime-ticketing:latest 
+    ports:
+      - "40230:8000" 
+    env_file:
+      - .ticketing.howestprime.test.env
+    networks:
+      - howestprime-test
+    depends_on:
+      ticketing-db.howestprime.test:
+        condition: service_healthy
+      messagebroker.howestprime.test:
+        condition: service_healthy
+
+  # 3. Client Web App
+  client-webapp.howestprime.test:
+    image: hcr.technet.howest.be/howestprime-client-webapp:latest
+    ports:
+      - "10000:80"
+    env_file:
+      - .client-webapp.howestprime.test.env
+    networks:
+      - howestprime-test
+    depends_on:
+      movies.howestprime.test:
+        condition: service_started
+      ticketing.howestprime.test:
+        condition: service_started
