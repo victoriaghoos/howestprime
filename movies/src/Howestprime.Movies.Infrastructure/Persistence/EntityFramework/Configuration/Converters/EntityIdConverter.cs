@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Howestprime.Movies.Domain.Shared;
 
+// EF Core value converter for strongly-typed EntityId types.
 namespace Howestprime.Movies.Infrastructure.Persistence.EntityFramework.Configuration.Converters;
 
 public static class EntityIdConverter

@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Options;
 using Howestprime.Movies.Application.Contracts.Ports;
 
+// Infrastructure implementation of authorization checks used by the application.
 namespace Howestprime.Movies.Infrastructure.Security;
 
 public class AuthorizationOptions

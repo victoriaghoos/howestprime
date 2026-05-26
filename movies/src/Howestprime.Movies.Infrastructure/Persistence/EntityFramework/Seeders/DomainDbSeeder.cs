@@ -5,6 +5,7 @@ using Howestprime.Movies.Domain.Movies.ValueObjects;
 using Howestprime.Movies.Domain.Rooms;
 using Howestprime.Movies.Domain.Rooms.ValueObjects;
 using Howestprime.Movies.Infrastructure.Persistence.EntityFramework.Configuration;
+// Database seeder used to populate initial domain data for development/testing.
 namespace Howestprime.Movies.Infrastructure.Persistence.EntityFramework.Seeders;
 
 public class DomainDbSeeder(DomainDbContext context, ILogger<DomainDbSeeder> _logger)

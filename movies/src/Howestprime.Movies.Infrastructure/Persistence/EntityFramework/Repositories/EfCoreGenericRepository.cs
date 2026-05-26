@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Howestprime.Movies.Domain.Shared;
 using Howestprime.Movies.Infrastructure.Persistence.EntityFramework.Configuration;
 
+// Generic EF Core repository helpers used by concrete repository implementations.
 namespace Howestprime.Movies.Infrastructure.Persistence.EntityFramework.Repositories;
 
 public abstract class EfCoreGenericRepository<TAggregateRoot, TId>

@@ -3,6 +3,7 @@ using RabbitMQ.Client;
 using Howestprime.Movies.Infrastructure.Messaging.IntegrationEvents.Shared.Contracts;
 using Howestprime.Movies.Shared.Logging;
 
+// Configures AMQP broker exchanges, queues and bindings for integration messaging.
 namespace Howestprime.Movies.Infrastructure.Messaging.IntegrationEvents.Shared;
 
 public sealed class AmqpBrokerConfigurator

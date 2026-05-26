@@ -1,3 +1,4 @@
+// output DTO for Movie in query use case
 namespace Howestprime.Movies.Application.Contracts.Data;
 
 public sealed record MovieData

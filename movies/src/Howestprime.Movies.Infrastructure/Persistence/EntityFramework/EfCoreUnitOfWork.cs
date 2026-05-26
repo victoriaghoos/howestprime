@@ -4,6 +4,7 @@ using Howestprime.Movies.Domain.Shared;
 using Howestprime.Movies.Infrastructure.Persistence.EntityFramework.Configuration;
 using Howestprime.Movies.Shared.Logging;
 
+// Entity Framework Core Unit of Work coordinating repositories and DB commits.
 namespace Howestprime.Movies.Infrastructure.Persistence.EntityFramework;
 
 public sealed class EntityFrameworkUoW (

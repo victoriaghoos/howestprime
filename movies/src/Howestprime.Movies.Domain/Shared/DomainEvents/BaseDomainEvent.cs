@@ -1,5 +1,6 @@
 using Howestprime.Movies.Domain.Shared.DomainEvents;
 
+// Minimal base implementation composing an event FQDN and occurrence timestamp.
 namespace Howestprime.Movies.Domain.Shared;
 
 public class BaseDomainEvent(

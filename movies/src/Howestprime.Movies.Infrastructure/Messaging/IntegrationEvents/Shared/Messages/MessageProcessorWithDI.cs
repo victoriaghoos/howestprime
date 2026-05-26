@@ -1,3 +1,4 @@
+// Message processor that resolves handler dependencies via DI for incoming messages.
 namespace Howestprime.Movies.Infrastructure.Messaging.IntegrationEvents.Shared.Messages;
 
 using System;

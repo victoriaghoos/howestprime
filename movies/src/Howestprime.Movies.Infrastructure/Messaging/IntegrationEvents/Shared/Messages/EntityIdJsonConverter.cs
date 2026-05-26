@@ -2,6 +2,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Howestprime.Movies.Domain.Shared;
 
+// JSON converter for serializing/deserializing strongly-typed EntityId types.
 namespace Howestprime.Movies.Infrastructure.Messaging.IntegrationEvents.Shared.Messages;
 
 public class EntityIdJsonConverter : JsonConverterFactory

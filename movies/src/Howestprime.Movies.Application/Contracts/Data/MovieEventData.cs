@@ -1,3 +1,4 @@
+// output DTO representing scheduled movie event data in query use case
 namespace Howestprime.Movies.Application.Contracts.Data;
 
 public sealed record MovieEventData

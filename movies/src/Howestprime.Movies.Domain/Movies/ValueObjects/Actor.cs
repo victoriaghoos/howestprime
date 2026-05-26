@@ -1,5 +1,6 @@
 using Howestprime.Movies.Domain.Shared;
 
+// Value object representing an actor's name with validation.
 namespace Howestprime.Movies.Domain.Movies.ValueObjects;
 
 public sealed record Actor : ValueObject

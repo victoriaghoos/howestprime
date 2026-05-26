@@ -1,5 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 
+// Extension helpers for wiring and configuring the Web API application.
 namespace Howestprime.Movies.Infrastructure.WebApi.Shared;
 
 public static class WebApiExtensions

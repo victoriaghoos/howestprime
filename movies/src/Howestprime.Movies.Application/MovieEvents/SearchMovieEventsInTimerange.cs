@@ -2,11 +2,11 @@ using Howestprime.Movies.Application.Contracts.Data;
 using Howestprime.Movies.Application.Contracts.Data.Filters;
 using Howestprime.Movies.Application.Contracts.Ports;
 
+// Query use case: validate/default date bounds and return `MovieEventData` results for the time window.
 namespace Howestprime.Movies.Application.MovieEvents;
 
 public sealed record SearchMovieEventsInTimerangeInput(DateTime? FromDate, DateTime? ToDate);
 
-// query Use Case
 public sealed class SearchMovieEventsInTimerange : IUseCase<SearchMovieEventsInTimerangeInput, IReadOnlyList<MovieEventData>>
 {
     private readonly ISearchMovieEventsQuery _query;

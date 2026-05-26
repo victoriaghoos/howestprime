@@ -3,6 +3,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Howestprime.Movies.Infrastructure.Persistence.EntityFramework.Interceptors;
 
+// Postgres EF Core DbContext for domain model persistence.
 namespace Howestprime.Movies.Infrastructure.Persistence.EntityFramework.Configuration.Vendors;
 
 public sealed class PostgresDomainDbContext(

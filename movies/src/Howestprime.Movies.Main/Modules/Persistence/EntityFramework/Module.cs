@@ -1,4 +1,5 @@
 
+// Registers EF Core module that wires DbContexts, repositories, queries and migration/seed helpers into DI.
 namespace Howestprime.Movies.Main.Modules.Persistence.EntityFramework;
 
 public static class PersistenceModule

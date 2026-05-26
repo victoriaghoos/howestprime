@@ -1,10 +1,11 @@
 using Howestprime.Movies.Domain.Shared;
 
+// Unit of Work contract used by application services to coordinate persistence.
 namespace Howestprime.Movies.Application.Contracts.Ports;
 
 public interface IUnitOfWork
 {
-    // TODO: should this IUnitOfWork extend IDisposable or IAsyncDisposable?
+    // prefer IAsyncDisposable to support async cleanup (e.g., DisposeAsync on DbContext).
     Task Do();
     Task Save<TRepository>(IAggregateRoot aggregateRoot) where TRepository : IRepository;
     TRepository Repo<TRepository>() where TRepository : IRepository;

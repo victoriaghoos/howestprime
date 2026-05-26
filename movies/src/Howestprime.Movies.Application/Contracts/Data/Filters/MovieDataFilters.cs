@@ -1,3 +1,4 @@
+// Filters for querying movies
 namespace Howestprime.Movies.Application.Contracts.Data.Filters;
 
 public static class MovieDataFilters
@@ -6,7 +7,5 @@ public static class MovieDataFilters
         string Title, 
         IReadOnlyList<GenreData> Genres
     );
-
-    // Voor FR03
     public sealed record ById(Guid Id);
 }

@@ -4,6 +4,7 @@ using RabbitMQ.Client.Events;
 using Howestprime.Movies.Infrastructure.Messaging.IntegrationEvents.Shared.Contracts;
 using Howestprime.Movies.Shared.Logging;
 
+// Default AMQP broker wrapper used by the integration messaging components.
 namespace Howestprime.Movies.Infrastructure.Messaging.IntegrationEvents.Shared;
 
 public class DefaultAmqpBroker(

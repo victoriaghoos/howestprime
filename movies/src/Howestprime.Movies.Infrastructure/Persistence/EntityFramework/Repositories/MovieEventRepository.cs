@@ -4,6 +4,7 @@ using Howestprime.Movies.Domain.MovieEvents.ValueObjects;
 using Howestprime.Movies.Domain.Rooms;
 using Howestprime.Movies.Infrastructure.Persistence.EntityFramework.Configuration;
 
+// EF Core repository implementation for MovieEvent aggregates.
 namespace Howestprime.Movies.Infrastructure.Persistence.EntityFramework.Repositories;
 
 public sealed class MovieEventRepository(DomainDbContext context)

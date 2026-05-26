@@ -2,12 +2,11 @@ using Howestprime.Movies.Application.Contracts.Data;
 using Howestprime.Movies.Application.Contracts.Data.Filters;
 using Howestprime.Movies.Application.Contracts.Ports;
 
+// retrieve a Movie aggregate by id and map to DTO.
 namespace Howestprime.Movies.Application.Movies;
 
 // input DTO
 public sealed record FindMovieByIdInput(Guid MovieId, string UserRole);
-
-// use case
 public sealed class FindMovieById(
     ISearchMovieCatalogQuery searchMovieCatalogQuery,
     IAuthorizationService authorizationService

@@ -2,6 +2,7 @@ using Microsoft.Extensions.Logging;
 using Howestprime.Movies.Domain.Shared.DomainEvents;
 using Howestprime.Movies.Shared.Logging;
 
+// Infrastructure publisher that forwards domain events to registered listeners.
 namespace Howestprime.Movies.Infrastructure.Messaging.DomainEvents;
 
 public sealed class DomainEventPublisher(

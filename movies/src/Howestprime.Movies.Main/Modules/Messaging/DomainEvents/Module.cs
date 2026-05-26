@@ -1,6 +1,7 @@
 using Howestprime.Movies.Domain.Shared.DomainEvents;
 using Howestprime.Movies.Infrastructure.Messaging.DomainEvents;
 
+// Registers domain-event listeners and a domain-event publisher into DI to dispatch in-process domain events.
 namespace Howestprime.Movies.Main.Modules.Messaging.DomainEvents;
 
 public static class DomainEventModule

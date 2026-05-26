@@ -5,6 +5,7 @@ using Howestprime.Movies.Main.Modules.Persistence.EntityFramework;
 using Howestprime.Movies.Main.Modules.WebApi;
 using Howestprime.Movies.Main.Modules.Security; 
 
+// Aggregates and applies all application modules during startup (DI registrations and middleware initialization).
 namespace Howestprime.Movies.Main.Modules;
 
 public static class ModuleExtensions

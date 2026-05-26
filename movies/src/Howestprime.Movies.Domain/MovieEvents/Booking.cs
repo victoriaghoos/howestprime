@@ -2,9 +2,9 @@ using Howestprime.Movies.Domain.Shared;
 using Howestprime.Movies.Domain.MovieEvents.ValueObjects;
 using Howestprime.Movies.Domain.MovieEvents.Enums;
 
+// Child entity representing a booking owned by a MovieEvent aggregate.
 namespace Howestprime.Movies.Domain.MovieEvents;
 public readonly record struct BookingId(Guid Value) : IEntityId;
-
 public sealed class Booking : Entity<BookingId>
 {
     public BookingStatus BookingStatus { get; private set; }
@@ -13,8 +13,10 @@ public sealed class Booking : Entity<BookingId>
     public StandardVisitorCount StandardVisitors { get; private set; }
     public DiscountVisitorCount DiscountVisitors { get; private set; }
     
+    // Seat numbers are managed internally by the Booking entity.
     private readonly List<string> _seatNumbers = new();
     public IReadOnlyList<string> SeatNumbers => _seatNumbers.AsReadOnly();
+
     private Booking() : base(default) { }
 
     private Booking(
@@ -31,7 +33,6 @@ public sealed class Booking : Entity<BookingId>
         PaymentStatus = PaymentStatus.Pending;
     }
 
-    // alleen de MovieEvent aggregate mag een boeking aanmaken
     internal static Booking Create(
         BookingId id, 
         StandardVisitorCount standardVisitors, 

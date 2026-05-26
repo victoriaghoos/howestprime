@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Routing;
 using Howestprime.Movies.Infrastructure.WebApi.Controllers.Movies; 
 using Howestprime.Movies.Infrastructure.WebApi.Controllers.MovieEvents;
 
+// Web API route definitions for wiring application use cases to HTTP endpoints.
 namespace Howestprime.Movies.Infrastructure.WebApi;
 
 public static class Routes

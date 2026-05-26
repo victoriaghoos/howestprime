@@ -1,3 +1,4 @@
+// Filters for querying scheduled movie events
 namespace Howestprime.Movies.Application.Contracts.Data.Filters;
 
 public static class MovieEventDataFilters

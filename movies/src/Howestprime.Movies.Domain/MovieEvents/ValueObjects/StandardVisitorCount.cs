@@ -1,5 +1,6 @@
 using Howestprime.Movies.Domain.Shared;
 
+// Value object for standard visitor count with non-negative validation.
 namespace Howestprime.Movies.Domain.MovieEvents.ValueObjects;
 
 public record StandardVisitorCount

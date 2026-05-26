@@ -1,5 +1,6 @@
 using Aornis;
 
+// Generic repository interfaces (driven-port) for aggregate persistence.
 namespace Howestprime.Movies.Domain.Shared;
 
 public interface IRepository {}

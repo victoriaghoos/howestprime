@@ -2,6 +2,7 @@ using Howestprime.Movies.Domain.Shared.DomainEvents;
 using Howestprime.Movies.Infrastructure.Messaging.IntegrationEvents.Shared.Contracts;
 using Howestprime.Movies.Infrastructure.Messaging.IntegrationEvents.Shared.Messages;
 
+// AMQP topic publisher used to send integration events to the message broker.
 namespace Howestprime.Movies.Infrastructure.Messaging.IntegrationEvents.Shared;
 
 public sealed class AmqpTopicPublisher(

@@ -6,6 +6,7 @@ using Microsoft.Extensions.Logging;
 using Howestprime.Movies.Shared.Exceptions;
 using Howestprime.Movies.Shared.Logging;
 
+// Global HTTP exception handler mapping domain errors to proper HTTP responses.
 namespace Howestprime.Movies.Infrastructure.WebApi.Shared;
 
 public class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logger) : IExceptionHandler

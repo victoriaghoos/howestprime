@@ -4,18 +4,17 @@ using Howestprime.Movies.Domain.Rooms;
 using Howestprime.Movies.Domain.MovieEvents.ValueObjects; 
 using Howestprime.Movies.Domain.MovieEvents.Events; 
 
+// Aggregate modelling a scheduled screening (movie event) and booking behaviors.
 namespace Howestprime.Movies.Domain.MovieEvents;
-
 public readonly record struct MovieEventId(Guid Value) : IEntityId;
-
 public class MovieEvent : AggregateRoot<MovieEventId>
 {
+    // References to other aggregates via their ids
     public MovieId MovieId { get; private set; } = default!;
     public RoomId RoomId { get; private set; } = default!;
     public Showtime Showtime { get; private set; } = default!;
     public MovieEventCapacity Capacity { get; private set; } = default!;
     public int Visitors { get; private set; } = 0;
-    
     private readonly List<Booking> _bookings = new();
     public IReadOnlyList<Booking> Bookings => _bookings.AsReadOnly();
 
@@ -52,11 +51,13 @@ public class MovieEvent : AggregateRoot<MovieEventId>
         return movieEvent;
     }
 
+    /// Books seats for this movie event
     public BookingId Book(
         StandardVisitorCount standardVisitors,
         DiscountVisitorCount discountVisitors,
         string roomName) 
     {
+        // bookings only allowed within a sensible time window.
         var timeUntilEvent = Showtime.Value - DateTime.UtcNow;
         if (timeUntilEvent.TotalDays < 0 || timeUntilEvent.TotalDays > 14)
         {
@@ -65,13 +66,16 @@ public class MovieEvent : AggregateRoot<MovieEventId>
 
         var totalNewVisitors = standardVisitors.Value + discountVisitors.Value;
 
+        // Ensure at least one visitor is being booked.
         Asserts.EnsureGreaterThan(totalNewVisitors, 0, "Total visitors for a booking must be greater than 0.");
 
+        // Enforce capacity invariant at aggregate level.
         if (Visitors + totalNewVisitors > Capacity.Value)
         {
             throw new ArgumentException("The total number of visitors exceeds the room capacity.");
         }
 
+        // Simple seat numbering strategy
         var seatNumbers = new List<string>();
         for (int i = 1; i <= totalNewVisitors; i++)
         {
@@ -81,9 +85,11 @@ public class MovieEvent : AggregateRoot<MovieEventId>
         var bookingId = EntityId.New<BookingId>();
         var booking = Booking.Create(bookingId, standardVisitors, discountVisitors, seatNumbers);
 
+        // Add child entity and update aggregate counters so state stays consistent.
         _bookings.Add(booking);
         Visitors += totalNewVisitors;
 
+        // Raise event with serializable data for downstream systems.
         RaiseDomainEvent(new BookingOpened(
             bookingId.Value,
             MovieId.Value,
@@ -97,6 +103,7 @@ public class MovieEvent : AggregateRoot<MovieEventId>
         return bookingId;
     }
 
+    /// If the room and showtime are already scheduled for other movie, overwrite the movieId
     public void ChangeMovie(MovieId newMovieId)
     {
         MovieId = newMovieId;

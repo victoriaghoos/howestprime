@@ -4,9 +4,9 @@ using Microsoft.AspNetCore.Mvc;
 using Howestprime.Movies.Application.Contracts.Ports;
 using Howestprime.Movies.Application.MovieEvents;
 
+// HTTP endpoint that schedules a movie event; maps request body to input and resolves the scheduling use-case from DI.
 namespace Howestprime.Movies.Infrastructure.WebApi.Controllers.MovieEvents;
 
-// DTO voor JSON van inkomende HTTP POST verzoek
 public sealed record ScheduleMovieEventBody(
     Guid MovieId,
     Guid RoomId,
@@ -23,7 +23,6 @@ public static class ScheduleMovieEventController
     public static async Task<Created<Guid>> Invoke(
         [AsParameters] ScheduleMovieEventRequest request)
     {
-        // Vertaal HTTP request naar Use Case Input
         var input = new ScheduleMovieEventInput(
             request.Body.MovieId,
             request.Body.RoomId,

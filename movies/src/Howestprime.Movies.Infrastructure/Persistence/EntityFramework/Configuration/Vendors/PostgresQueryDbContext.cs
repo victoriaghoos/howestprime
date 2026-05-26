@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 
+// Postgres EF Core DbContext for read/query models.
 namespace Howestprime.Movies.Infrastructure.Persistence.EntityFramework.Configuration.Vendors;
 
 public sealed class PostgresQueryDbContext(

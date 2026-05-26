@@ -1,5 +1,6 @@
 using System.Runtime.CompilerServices;
 
+// Lightweight assertion helpers for enforcing domain invariants.
 namespace Howestprime.Movies.Domain.Shared;
 
 public static class Asserts

@@ -1,5 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 
+// Marker base type for immutable value objects.
 namespace Howestprime.Movies.Domain.Shared;
 
 #pragma warning disable S2094

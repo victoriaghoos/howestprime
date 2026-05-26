@@ -1,5 +1,6 @@
 namespace Howestprime.Movies.Domain.Shared;
 
+// Base entity providing identity, equality, and a validation contract.
 #pragma warning disable S4035 
 public abstract class Entity<TId> : IEquatable<Entity<TId>>
     where TId : struct, IEntityId

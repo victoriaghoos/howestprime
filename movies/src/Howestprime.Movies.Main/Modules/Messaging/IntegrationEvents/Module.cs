@@ -1,6 +1,7 @@
 using Howestprime.Movies.Infrastructure.Messaging.IntegrationEvents.Shared;
 using Howestprime.Movies.Infrastructure.Messaging.IntegrationEvents.Shared.Extensions;
 
+// Registers integration-event publishers, AMQP services and the messaging background worker into DI.
 namespace Howestprime.Movies.Main.Modules.Messaging.IntegrationEvents;
 
 public static class MessagingModule

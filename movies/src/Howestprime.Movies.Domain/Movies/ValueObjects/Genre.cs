@@ -1,5 +1,6 @@
 using Howestprime.Movies.Domain.Shared;
 
+// Value object for movie genre with simple non-empty validation.
 namespace Howestprime.Movies.Domain.Movies.ValueObjects;
 
 public sealed record Genre : ValueObject

@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Howestprime.Movies.Domain.Rooms;
 
+// EF Core mapping configuration for Room domain entity.
 namespace Howestprime.Movies.Infrastructure.Persistence.EntityFramework.Configuration.Domain;
 
 public sealed class RoomConfiguration : IEntityTypeConfiguration<Room>

@@ -3,6 +3,7 @@ using Howestprime.Movies.Domain.MovieEvents;
 using Howestprime.Movies.Domain.Rooms;
 using Howestprime.Movies.Domain.MovieEvents.ValueObjects;
 
+// Customer modifies an existing aggregate by adding a child entity (Booking); capacity is checked here and it triggers the Ticketing service.
 namespace Howestprime.Movies.Application.MovieEvents;
 
 // input DTO
@@ -12,7 +13,6 @@ public sealed record BookMovieEventInput(
     int DiscountVisitors
 );
 
-// command Use Case
 public class BookMovieEvent : IUseCase<BookMovieEventInput, Guid>
 {
     private readonly IUnitOfWork _unitOfWork;
@@ -27,6 +27,7 @@ public class BookMovieEvent : IUseCase<BookMovieEventInput, Guid>
         var movieEventRepo = _unitOfWork.Repo<IMovieEventRepository>();
         var roomRepo = _unitOfWork.Repo<IRoomRepository>();
 
+        // Wraps the primitive input Guid into a MovieEventId to ensure type safety before querying the repo.
         var movieEventId = new MovieEventId(input.MovieEventId);
 
         var movieEvent = (await movieEventRepo.ById(movieEventId))

@@ -2,6 +2,7 @@ using Howestprime.Movies.Application.Contracts.Data;
 using Howestprime.Movies.Application.Contracts.Data.Filters;
 using Howestprime.Movies.Application.Contracts.Ports;
 
+// Query use case: authorize request, normalize genres, and return `MovieData` DTOs from the catalog query.
 namespace Howestprime.Movies.Application.Movies;
 
 public sealed record SearchMovieCatalogInput(
@@ -10,7 +11,6 @@ public sealed record SearchMovieCatalogInput(
     string UserRole
 );
 
-// use case
 public sealed class SearchMovieCatalog(
     ISearchMovieCatalogQuery searchMovieCatalogQuery,
     IAuthorizationService authorizationService 
@@ -23,12 +23,10 @@ public sealed class SearchMovieCatalog(
             throw new UnauthorizedAccessException("You do not have permission to search the complete catalog.");
         }
 
-        // normaliseer string-lijst naar `GenreData` lijst
         IReadOnlyList<GenreData> normalizedGenres = input.Genres
             .Select(genre => new GenreData { Value = genre })
             .ToList();
 
-        // roep query port aan met filter object
         return await searchMovieCatalogQuery.Fetch(
             new MovieDataFilters.ByTitleAndGenres(input.Title, normalizedGenres)
         );

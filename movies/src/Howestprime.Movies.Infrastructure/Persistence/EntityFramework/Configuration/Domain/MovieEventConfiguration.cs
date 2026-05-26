@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Howestprime.Movies.Domain.MovieEvents;
 using Howestprime.Movies.Domain.MovieEvents.ValueObjects;
 
+// EF Core mapping configuration for MovieEvent domain entity.
 namespace Howestprime.Movies.Infrastructure.Persistence.EntityFramework.Configuration.Domain;
 
 public sealed class MovieEventConfiguration : IEntityTypeConfiguration<MovieEvent>

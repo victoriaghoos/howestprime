@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Howestprime.Movies.Application.Contracts.Data;
 
+// EF Core mapping for the MovieEvent read-model used by query ports; sets table, keys and FK relations for projections.
 namespace Howestprime.Movies.Infrastructure.Persistence.EntityFramework.Configuration.Data;
 
 public sealed class MovieEventDataConfiguration : IEntityTypeConfiguration<MovieEventData>

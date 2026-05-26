@@ -2,6 +2,7 @@ using System.Text.Json;
 using Howestprime.Movies.Domain.Shared.DomainEvents;
 using Howestprime.Movies.Infrastructure.Messaging.IntegrationEvents.Shared.Contracts;
 
+// Converts domain/integration messages to AMQP payloads and back.
 namespace Howestprime.Movies.Infrastructure.Messaging.IntegrationEvents.Shared.Messages;
 
 public static class AmqpMessageConverter

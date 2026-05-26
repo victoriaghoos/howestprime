@@ -1,5 +1,6 @@
 using Howestprime.Movies.Domain.Shared;
 
+// Value object representing a poster URL with basic validation.
 namespace Howestprime.Movies.Domain.Movies.ValueObjects;
 
 public sealed record PosterUrl : ValueObject

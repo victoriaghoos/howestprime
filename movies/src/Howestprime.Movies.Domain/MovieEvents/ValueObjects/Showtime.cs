@@ -1,5 +1,6 @@
 using Howestprime.Movies.Domain.Shared;
 
+// Value object representing a showtime with allowed hours and future-date guard.
 namespace Howestprime.Movies.Domain.MovieEvents.ValueObjects;
 
 public sealed record Showtime : ValueObject

@@ -1,6 +1,7 @@
 using Howestprime.Movies.Infrastructure.Messaging.IntegrationEvents.Shared.Contracts;
 using YamlDotNet.RepresentationModel;
 
+// Utility to parse AsyncAPI documents used for messaging contract generation/validation.
 namespace Howestprime.Movies.Infrastructure.Messaging.IntegrationEvents.Shared;
 
 public static class AsyncApiParser

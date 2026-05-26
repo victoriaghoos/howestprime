@@ -1,5 +1,6 @@
 using Howestprime.Movies.Domain.Shared;
 
+// Value object for age rating with non-negative validation.
 namespace Howestprime.Movies.Domain.Movies.ValueObjects;
 
 public sealed record AgeRating : ValueObject

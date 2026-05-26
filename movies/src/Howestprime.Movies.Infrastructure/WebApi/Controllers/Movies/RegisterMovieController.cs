@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Howestprime.Movies.Application.Contracts.Ports;
 using Howestprime.Movies.Application.Movies;
 
+// HTTP endpoint that registers a new movie; maps the JSON body to the input DTO and resolves the use-case from DI.
 namespace Howestprime.Movies.Infrastructure.WebApi.Controllers.Movies;
 
 // DTO voor inkomende JSON HTTP body

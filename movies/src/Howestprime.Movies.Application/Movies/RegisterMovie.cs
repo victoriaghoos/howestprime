@@ -3,6 +3,7 @@ using Howestprime.Movies.Application.Contracts.Ports;
 using Howestprime.Movies.Domain.Movies;
 using Howestprime.Movies.Domain.Movies.ValueObjects;
 
+// Manager registers a new Movie aggregate via domain factories
 namespace Howestprime.Movies.Application.Movies;
 
 public sealed record RegisterMovieInput(

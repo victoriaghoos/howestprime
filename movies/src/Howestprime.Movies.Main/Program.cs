@@ -1,3 +1,4 @@
+// Application entrypoint: builds the web host, registers modules via DI, and runs the web application.
 using Howestprime.Movies.Main.Modules;
 
 var builder = WebApplication.CreateBuilder(args);

@@ -6,6 +6,7 @@ using Howestprime.Movies.Domain.MovieEvents;
 using Howestprime.Movies.Domain.Rooms;
 using Howestprime.Movies.Infrastructure.Persistence.EntityFramework.Configuration.Domain;
 
+// EF Core DbContext for domain entities; queues domain events and registers value converters.
 namespace Howestprime.Movies.Infrastructure.Persistence.EntityFramework.Configuration;
 
 public abstract class DomainDbContext : DbContext

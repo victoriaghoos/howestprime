@@ -1,5 +1,6 @@
 using Howestprime.Movies.Application.Contracts.Data;
 
+// API response DTO for a single movie; maps `MovieData` read-model to a web-friendly response.
 namespace Howestprime.Movies.Infrastructure.WebApi.Controllers.Responses;
 
 public sealed record Movie(

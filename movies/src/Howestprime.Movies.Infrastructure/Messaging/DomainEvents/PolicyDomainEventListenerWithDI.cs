@@ -4,6 +4,7 @@ using Howestprime.Movies.Application.Contracts.Ports;
 using Howestprime.Movies.Domain.Shared.DomainEvents;
 using Howestprime.Movies.Shared.Logging;
 
+// Domain event listener that applies policy checks using DI-resolved services.
 namespace Howestprime.Movies.Infrastructure.Messaging.DomainEvents;
 public sealed class PolicyDomainEventListenerWithDI(
     IServiceProvider serviceProvider,

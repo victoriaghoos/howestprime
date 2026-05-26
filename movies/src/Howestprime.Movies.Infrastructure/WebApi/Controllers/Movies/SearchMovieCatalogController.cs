@@ -6,6 +6,7 @@ using Howestprime.Movies.Application.Contracts.Ports;
 using Howestprime.Movies.Application.Movies;
 using Howestprime.Movies.Infrastructure.WebApi.Controllers.Responses; 
 
+// HTTP endpoint that searches the movie catalog; resolves the search use-case from DI and maps read-model DTOs to responses.
 namespace Howestprime.Movies.Infrastructure.WebApi.Controllers.Movies;
 
 // request object

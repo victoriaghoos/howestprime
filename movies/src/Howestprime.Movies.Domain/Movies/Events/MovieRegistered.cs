@@ -1,5 +1,6 @@
 using Howestprime.Movies.Domain.Shared;
 
+// Domain event raised when a Movie aggregate is registered.
 namespace Howestprime.Movies.Domain.Movies.Events;
 
 public class MovieRegistered(

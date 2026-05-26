@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Howestprime.Movies.Domain.Movies;
 
+// EF Core configuration mapping for Movie domain entity.
 namespace Howestprime.Movies.Infrastructure.Persistence.EntityFramework.Configuration.Domain;
 
 public class MovieConfiguration : IEntityTypeConfiguration<Movie>

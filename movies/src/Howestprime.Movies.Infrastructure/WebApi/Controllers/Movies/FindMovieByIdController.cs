@@ -6,6 +6,7 @@ using Howestprime.Movies.Application.Contracts.Ports;
 using Howestprime.Movies.Application.Movies;
 using Howestprime.Movies.Infrastructure.WebApi.Controllers.Responses;
 
+// HTTP endpoint that returns a movie by id; resolves the query use-case from DI and maps the read-model to the response.
 namespace Howestprime.Movies.Infrastructure.WebApi.Controllers.Movies;
 
 public static class FindMovieByIdController
@@ -19,7 +20,6 @@ public static class FindMovieByIdController
 
     public static async Task<Ok<Movie>> Invoke([AsParameters] FindMovieByIdRequest request)
     {
-        // HTTP request naar Input DTO
         var input = new FindMovieByIdInput(request.MovieId, request.UserRole ?? string.Empty);
         
         var result = await request.UseCase.Execute(input);

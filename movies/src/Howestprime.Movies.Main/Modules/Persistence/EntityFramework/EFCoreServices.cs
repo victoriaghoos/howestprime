@@ -11,6 +11,7 @@ using Howestprime.Movies.Domain.Rooms;
 using Howestprime.Movies.Infrastructure.Persistence.EntityFramework.Queries;
 using Howestprime.Movies.Infrastructure.Persistence.EntityFramework.Repositories;
 
+// Provides EF Core service registrations (DbContexts, repositories, queries, interceptors, seeders and migrations) for DI.
 namespace Howestprime.Movies.Main.Modules.Persistence.EntityFramework;
 
 public static class EFCoreServices

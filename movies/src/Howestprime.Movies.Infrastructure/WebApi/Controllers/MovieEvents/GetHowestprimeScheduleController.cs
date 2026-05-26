@@ -6,9 +6,8 @@ using Howestprime.Movies.Application.Contracts.Ports;
 using Howestprime.Movies.Application.MovieEvents;
 using Howestprime.Movies.Infrastructure.WebApi.Controllers.Responses;
 
+// Retrieves the 14-day schedule via a query use case and maps the internal Read Model (MovieEventData) to a specific API Response format (HowestprimeSchedule).
 namespace Howestprime.Movies.Infrastructure.WebApi.Controllers.MovieEvents;
-
-// Use response DTOs from Responses namespace
 
 public static class GetHowestprimeScheduleController
 {

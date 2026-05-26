@@ -1,5 +1,6 @@
 using Howestprime.Movies.Application.Contracts.Data;
 
+// API response model for the Howestprime schedule; maps `MovieEventData` read-models to schedule and movie responses.
 namespace Howestprime.Movies.Infrastructure.WebApi.Controllers.Responses;
 
 public sealed record HowestprimeSchedule(IReadOnlyList<Guid> MovieIds, IReadOnlyList<MovieEvent> MovieEvents)

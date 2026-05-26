@@ -4,12 +4,12 @@ using Howestprime.Movies.Domain.Rooms;
 using Howestprime.Movies.Domain.MovieEvents;
 using Howestprime.Movies.Domain.MovieEvents.ValueObjects;
 
+//  Manager schedules a MovieEvent on a specific date/time in a specific room
 namespace Howestprime.Movies.Application.MovieEvents;
 
 // input DTO 
 public sealed record ScheduleMovieEventInput(Guid MovieId, Guid RoomId, DateTime Showtime);
 
-// command Use Case
 public class ScheduleMovieEvent : IUseCase<ScheduleMovieEventInput, Guid>
 {
     private readonly IUnitOfWork _unitOfWork;
@@ -30,7 +30,7 @@ public class ScheduleMovieEvent : IUseCase<ScheduleMovieEventInput, Guid>
         var showtime = Showtime.Create(input.Showtime);
 
         var movie = (await movieRepo.ById(movieId))
-            .OrElseThrow(() => new Exception($"Movie {input.MovieId} is niet geregistreerd.")); 
+            .OrElseThrow(() => new Exception($"Movie {input.MovieId} is not registered.")); 
 
         var existingEvent = await eventRepo.ByShowtimeAndRoomID(showtime, roomId);
 
@@ -46,7 +46,7 @@ public class ScheduleMovieEvent : IUseCase<ScheduleMovieEventInput, Guid>
         else
         {
             var room = (await roomRepo.ById(roomId))
-                .OrElseThrow(() => new Exception($"Room {input.RoomId} bestaat niet."));
+                .OrElseThrow(() => new Exception($"Room {input.RoomId} does not exist."));
 
             var capacity = MovieEventCapacity.Create(room.Capacity.Value);
 

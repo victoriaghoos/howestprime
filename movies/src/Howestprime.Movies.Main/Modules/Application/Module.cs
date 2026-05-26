@@ -3,6 +3,7 @@ using Howestprime.Movies.Application.Contracts.Data;
 using Howestprime.Movies.Application.Movies;
 using Howestprime.Movies.Application.MovieEvents;
 
+// Registers application services, use-cases and policies into the DI container.
 namespace Howestprime.Movies.Main.Modules.Application;
 
 public static class ApplicationModule

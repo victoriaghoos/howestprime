@@ -1,5 +1,6 @@
 using Howestprime.Movies.Domain.Shared;
 
+// Value object for release year with future-date guard.
 namespace Howestprime.Movies.Domain.Movies.ValueObjects;
 
 public sealed record ReleaseYear : ValueObject

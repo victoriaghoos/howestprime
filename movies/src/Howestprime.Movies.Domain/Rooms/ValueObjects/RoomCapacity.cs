@@ -1,7 +1,7 @@
 using Howestprime.Movies.Domain.Shared;
 
+// Value object for room capacity with positive-number validation.
 namespace Howestprime.Movies.Domain.Rooms.ValueObjects;
-
 public sealed record RoomCapacity : ValueObject
 {
     public int Value { get; }

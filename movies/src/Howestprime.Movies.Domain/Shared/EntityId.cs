@@ -1,3 +1,4 @@
+// Entity identifier interface and factory for creating strongly-typed IDs.
 namespace Howestprime.Movies.Domain.Shared;
 using System.Collections.Concurrent;
 using System.Linq.Expressions;

@@ -4,6 +4,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Howestprime.Movies.Domain.Shared;
 
+// JSON converter for single-property value objects used in integration message payloads.
 namespace Howestprime.Movies.Infrastructure.Messaging.IntegrationEvents.Shared.Messages;
 
 public class SinglePropertyValueObjectsJsonConverter : JsonConverterFactory

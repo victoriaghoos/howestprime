@@ -1,5 +1,6 @@
 using Howestprime.Movies.Domain.Shared.DomainEvents;
 
+// Base aggregate root and domain-event support for domain aggregates.
 namespace Howestprime.Movies.Domain.Shared;
 public interface IAggregateRoot
 {

@@ -4,15 +4,16 @@ using Microsoft.AspNetCore.Mvc;
 using Howestprime.Movies.Application.Contracts.Ports;
 using Howestprime.Movies.Application.MovieEvents;
 
+// HTTP controller that exposes the BookMovieEvent use case as an API endpoint.
 namespace Howestprime.Movies.Infrastructure.WebApi.Controllers.MovieEvents;
 
-// DTO voor inkomende JSON body
+// DTO voor inkomende JSON body (id in URL)
 public sealed record BookMovieEventBody(
     int StandardVisitors,
     int DiscountVisitors
 );
 
-// request record dat route-parameters, de body en Use Case combineert
+// The `[FromServices]` attribute tells ASP.NET Core to resolve `UseCase` from DI at runtime, keeping the controller decoupled from concrete implementations.
 public sealed record BookMovieEventRequest(
     [FromRoute(Name = "movieEventId")] Guid MovieEventId,
     [FromBody] BookMovieEventBody Body,
@@ -24,7 +25,7 @@ public static class BookMovieEventController
     // Invoke methode die endpoint afhandelt
     public static async Task<Created<Guid>> Invoke([AsParameters] BookMovieEventRequest request)
     {
-        // HTTP request naar Application Input DTO
+        // HTTP request naar Input DTO
         var input = new BookMovieEventInput(
             request.MovieEventId,
             request.Body.StandardVisitors,

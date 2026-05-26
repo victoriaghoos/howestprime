@@ -6,6 +6,7 @@ using Howestprime.Movies.Application.Contracts.Ports;
 using Howestprime.Movies.Application.MovieEvents;
 using Howestprime.Movies.Infrastructure.WebApi.Controllers.Responses;
 
+// HTTP endpoint that returns movie events for a given month; resolves the query use-case from DI and maps read-model DTOs to response.
 namespace Howestprime.Movies.Infrastructure.WebApi.Controllers.MovieEvents;
 
 public static class GetMovieEventsByMonthController

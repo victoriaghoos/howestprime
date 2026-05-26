@@ -2,6 +2,7 @@ using Microsoft.OpenApi;
 using Howestprime.Movies.Infrastructure.WebApi;
 using Howestprime.Movies.Infrastructure.WebApi.Shared;
 
+// Registers Web API controllers, OpenAPI and related web services into the DI container and configures the HTTP pipeline.
 namespace Howestprime.Movies.Main.Modules.WebApi;
 
 public static class WebApiModule
