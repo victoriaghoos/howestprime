@@ -1,4 +1,5 @@
-import { ValueObject } from '../../../Shared/mod.ts'; 
+// monetary VO for payments, validated > 0 and finite.
+import { ValueObject } from '../../../Shared/mod.ts';
 import { InvalidPaymentAmountException } from '../PaymentExceptions.ts';
 
 export class PaymentAmount extends ValueObject {

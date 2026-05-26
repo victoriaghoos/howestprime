@@ -1,3 +1,4 @@
+// public API for orders aggregates, VOs, events, ports and exceptions.
 // Entities & Aggregates
 export * from "./Order.ts";
 export * from "./Ticket.ts";

@@ -1,10 +1,4 @@
-/**
- * Fully Qualified Domain Name for Domain Events
- *
- * Represents the unique identifier for a domain event type across the system.
- * Format: Namespace.BoundedContext.EventName
- * Example: "Howestprime.Ticketing.TournamentCreated"
- */
+// canonical event type naming used to identify domain events across bounded contexts.
 export class EventFQDN {
     private readonly _value: string;
 

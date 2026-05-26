@@ -1,3 +1,4 @@
+// event published when tickets are released to the customer after payment.
 import { EventFQDN } from '../../../Shared/mod.ts';
 import { OrderDomainEvent } from './OrderDomainEvent.ts';
 

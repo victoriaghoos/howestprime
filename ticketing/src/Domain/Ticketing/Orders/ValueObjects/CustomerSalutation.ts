@@ -1,3 +1,4 @@
+// validated salutation VO (e.g., Mr., Ms., Mx.) used by Customer.
 import { ValueObject } from "../../../Shared/mod.ts";
 import { InvalidCustomerException } from "../OrderExceptions.ts";
 

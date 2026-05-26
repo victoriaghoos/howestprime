@@ -1,3 +1,4 @@
+// public API for movie aggregate, VOs, repositories and exceptions.
 export { Movie, MovieId } from './Movie.ts';
 
 export { MovieTitle } from './ValueObjects/MovieTitle.ts';

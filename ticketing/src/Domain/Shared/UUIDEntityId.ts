@@ -1,3 +1,4 @@
+// reusable UUID-based identity object for domain entities, ensuring stable identity semantics.
 /*
  * Copyright (c) 2024 Matthias Blomme and Dimitri Casier
  *

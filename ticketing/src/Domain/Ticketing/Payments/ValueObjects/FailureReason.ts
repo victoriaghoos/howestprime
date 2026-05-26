@@ -1,4 +1,5 @@
-import { ValueObject } from '../../../Shared/mod.ts'; 
+// descriptive VO for why a payment failed, validated non-empty.
+import { ValueObject } from '../../../Shared/mod.ts';
 import { InvalidFailureReasonException } from '../PaymentExceptions.ts';
 
 export class FailureReason extends ValueObject {

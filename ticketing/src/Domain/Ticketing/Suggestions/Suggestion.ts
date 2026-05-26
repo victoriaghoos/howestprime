@@ -1,3 +1,4 @@
+// Domain Aggregate (DDD/Clean Arch): `Suggestion` — aggregate root representing a user suggestion, enforces invariants and raises domain events.
 import { Email } from '@/Domain/Shared/ValueObjects/Email.ts';
 import { AggregateRoot, UUIDEntityId } from '@/Domain/Shared/mod.ts';
 import { SuggestionCreatedDomainEvent } from './Events/SuggestionCreatedDomainEvent.ts';

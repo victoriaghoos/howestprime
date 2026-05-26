@@ -1,3 +1,4 @@
+// composite VO encapsulating customer identity details used by Order aggregate.
 import { ValueObject } from "../../../Shared/mod.ts";
 import type { CustomerSalutation } from "./CustomerSalutation.ts";
 import type { CustomerFirstName } from "./CustomerFirstName.ts";

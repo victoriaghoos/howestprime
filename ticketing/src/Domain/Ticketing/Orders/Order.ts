@@ -1,3 +1,4 @@
+// aggregate root managing tickets, customer info, payment flow and domain invariants.
 import { AggregateRoot, UUIDEntityId } from '../../Shared/mod.ts';
 import { Money } from '../../Shared/ValueObjects/Money.ts';
 import type { BookingId } from './ValueObjects/BookingId.ts';

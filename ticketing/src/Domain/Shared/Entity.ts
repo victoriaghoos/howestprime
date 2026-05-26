@@ -1,3 +1,4 @@
+// base class providing identity and equality semantics for domain entities.
 /*
  * Copyright (c) 2024 Matthias Blomme and Dimitri Casier
  *

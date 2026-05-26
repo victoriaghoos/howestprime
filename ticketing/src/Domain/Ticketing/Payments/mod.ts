@@ -1,3 +1,4 @@
+// public surface exposing payment aggregate, VOs, events, exceptions and ports for adapters.
 // Entities & Aggregates
 export * from './Payment.ts';
 

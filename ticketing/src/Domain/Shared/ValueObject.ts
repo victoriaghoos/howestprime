@@ -1,3 +1,4 @@
+// immutable, self-validating objects compared by value and used across the domain.
 /**
  * Abstract base class for Value Objects in Domain-Driven Design.
  *

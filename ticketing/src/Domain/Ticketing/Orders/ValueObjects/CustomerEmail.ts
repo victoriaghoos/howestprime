@@ -1,3 +1,4 @@
+// validated email VO for customer contact details.
 import { ValueObject } from "../../../Shared/mod.ts";
 import { InvalidCustomerException } from "../OrderExceptions.ts";
 

@@ -1,3 +1,4 @@
+// event emitted when a payment completes successfully for an order.
 import { EventFQDN } from '@/Domain/Shared/mod.ts';
 import { PaymentDomainEvent } from './PaymentDomainEvent.ts';
 

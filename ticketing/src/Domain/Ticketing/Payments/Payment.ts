@@ -1,3 +1,4 @@
+// aggregate handling payment lifecycle, state transitions and raising payment domain events.
 import { AggregateRoot, UUIDEntityId } from '../../Shared/mod.ts';
 import {
     ExternalId,

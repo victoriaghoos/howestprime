@@ -1,3 +1,4 @@
+// state object encapsulating allowed payment transitions and current status.
 import { ValueObject } from '../../../Shared/mod.ts'; 
 import { 
     InvalidPaymentStatusException, 

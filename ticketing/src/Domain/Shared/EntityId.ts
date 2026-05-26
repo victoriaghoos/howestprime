@@ -1,3 +1,4 @@
+// abstraction for entity identity and equality semantics used across aggregates.
 /**
  * Represents a unique identifier for an entity within the context of Domain Driven Development.
  *

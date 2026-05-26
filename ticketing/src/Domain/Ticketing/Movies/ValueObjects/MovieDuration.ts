@@ -1,3 +1,4 @@
+// Movie duration VO encapsulating runtime rules and intermission logic for movies longer than 100 minutes.
 import { ValueObject } from "../../../Shared/mod.ts"; 
 import { InvalidMovieDurationException } from "../MovieExceptions.ts";
 

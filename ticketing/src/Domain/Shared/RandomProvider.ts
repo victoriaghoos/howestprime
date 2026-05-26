@@ -1,3 +1,4 @@
+// abstraction to enable deterministic/random strategies in domain logic and tests.
 /*
  * Copyright (c) 2024 Matthias Blomme and Dimitri Casier
  *

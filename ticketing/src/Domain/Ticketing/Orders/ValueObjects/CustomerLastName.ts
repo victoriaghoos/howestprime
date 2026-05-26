@@ -1,3 +1,4 @@
+// validated last name VO used within the Customer composite.
 import { ValueObject } from "../../../Shared/mod.ts";
 import { InvalidCustomerException } from "../OrderExceptions.ts";
 

@@ -1,3 +1,4 @@
+// Domain Event (DDD/Clean Arch): `SuggestionCreatedDomainEvent` — event raised when a Suggestion aggregate is created; used by application/adapters.
 import { EventFQDN } from '@/Domain/Shared/mod.ts';
 import { SuggestionDomainEvent } from './SuggestionDomainEvent.ts';
 

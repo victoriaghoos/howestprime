@@ -1,4 +1,5 @@
-import { ValueObject } from '../../../Shared/mod.ts'; 
+// validated card expiry VO (MM/YY or MM/YYYY).
+import { ValueObject } from '../../../Shared/mod.ts';
 import { InvalidExpiryDateException } from '../PaymentExceptions.ts';
 
 export class ExpiryDate extends ValueObject {

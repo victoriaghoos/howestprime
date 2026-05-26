@@ -1,3 +1,4 @@
+// entity within Order aggregate representing a reserved seat for a showtime.
 import { Entity, UUIDEntityId } from "../../Shared/mod.ts";
 import type { Money } from "../../Shared/ValueObjects/Money.ts";
 import type { MovieInfo } from "./ValueObjects/MovieInfo.ts";

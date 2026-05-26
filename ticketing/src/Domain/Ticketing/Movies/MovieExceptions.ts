@@ -1,3 +1,4 @@
+// movie-related business rule violations local to the Movies bounded context.
 import { DomainException } from "../../Shared/mod.ts"; 
 
 export class InvalidMovieTitleException extends DomainException {

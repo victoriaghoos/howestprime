@@ -1,4 +1,5 @@
-import { ValueObject } from '../../../Shared/mod.ts'; 
+// external payment provider ID VO used to map payments across systems.
+import { ValueObject } from '../../../Shared/mod.ts';
 import { InvalidExternalIdException } from '../PaymentExceptions.ts';
 
 export class ExternalId extends ValueObject {

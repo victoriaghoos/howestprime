@@ -1,3 +1,4 @@
+// event raised when customer info is attached to an order.
 import { EventFQDN } from '@/Domain/Shared/mod.ts';
 import { OrderDomainEvent } from './OrderDomainEvent.ts';
 

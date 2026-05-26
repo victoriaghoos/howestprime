@@ -1,3 +1,4 @@
+// Domain Value Object (DDD/Clean Arch): `SuggestionTitle` — validated short text value object used by Suggestion aggregate.
 import { DomainException, ValueObject } from '@/Domain/Shared/mod.ts';
 
 const MIN_TITLE_LENGTH = 3;

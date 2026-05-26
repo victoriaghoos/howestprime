@@ -1,3 +1,4 @@
+// validated URL VO representing movie poster location.
 import { ValueObject } from "../../../Shared/mod.ts"; 
 import { InvalidPosterUrlException } from "../MovieExceptions.ts";
 

@@ -1,3 +1,4 @@
+// base type for order-related domain events inside Ticketing bounded context.
 import { type DomainEvent, EventFQDN } from '../../../Shared/mod.ts';
 
 export abstract class OrderDomainEvent implements DomainEvent {

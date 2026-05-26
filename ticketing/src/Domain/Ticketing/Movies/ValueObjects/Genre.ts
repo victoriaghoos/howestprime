@@ -1,3 +1,4 @@
+// simple value object representing a movie genre validated by domain rules.
 import { ValueObject } from "../../../Shared/mod.ts"; 
 import { InvalidGenreException } from "../MovieExceptions.ts";
 

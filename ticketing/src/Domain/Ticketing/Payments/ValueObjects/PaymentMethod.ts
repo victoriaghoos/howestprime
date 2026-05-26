@@ -1,4 +1,5 @@
-import { ValueObject } from '../../../Shared/mod.ts'; 
+// VO describing allowed payment methods (e.g., credit card, bank transfer).
+import { ValueObject } from '../../../Shared/mod.ts';
 import { InvalidPaymentMethodException } from '../PaymentExceptions.ts';
 
 export class PaymentMethod extends ValueObject {

@@ -1,3 +1,4 @@
+// event emitted when a payment fails, carrying failure reason for adapters.
 import { EventFQDN } from '@/Domain/Shared/mod.ts';
 import { PaymentDomainEvent } from './PaymentDomainEvent.ts';
 

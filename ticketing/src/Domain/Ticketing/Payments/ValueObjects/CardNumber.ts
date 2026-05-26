@@ -1,4 +1,5 @@
-import { ValueObject } from '../../../Shared/mod.ts'; 
+// validated card number VO (digits-only, length constraints).
+import { ValueObject } from '../../../Shared/mod.ts';
 import { InvalidCardNumberException } from '../PaymentExceptions.ts';
 
 export class CardNumber extends ValueObject {

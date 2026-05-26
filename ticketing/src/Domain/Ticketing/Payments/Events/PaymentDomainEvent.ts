@@ -1,3 +1,4 @@
+// base type for payment events inside Ticketing bounded context.
 import { type DomainEvent, EventFQDN } from '../../../Shared/mod.ts';
 
 export abstract class PaymentDomainEvent implements DomainEvent {

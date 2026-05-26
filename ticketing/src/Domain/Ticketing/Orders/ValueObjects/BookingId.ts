@@ -1,3 +1,4 @@
+// external booking identifier wrapped as a VO to maintain domain identity semantics.
 import { ValueObject } from '@/Domain/Shared/mod.ts';
 
 export class BookingId extends ValueObject {

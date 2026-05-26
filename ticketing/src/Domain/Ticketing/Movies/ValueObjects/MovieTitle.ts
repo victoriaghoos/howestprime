@@ -1,3 +1,4 @@
+// validated short text VO for movie titles.
 import { ValueObject } from "../../../Shared/mod.ts"; 
 import { InvalidMovieTitleException } from "../MovieExceptions.ts";
 

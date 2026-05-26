@@ -1,3 +1,4 @@
+// immutable monetary value with validation and value-based equality
 import { DomainException, ValueObject } from '@/Domain/Shared/mod.ts';
 
 export class InvalidMoneyException extends DomainException {

@@ -1,3 +1,4 @@
+// numerical age rating VO enforcing non-negative integers.
 import { ValueObject } from "../../../Shared/mod.ts"; 
 import { InvalidAgeRatingException } from "../MovieExceptions.ts";
 

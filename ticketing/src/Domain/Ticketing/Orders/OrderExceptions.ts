@@ -1,3 +1,4 @@
+// order-related business rule violations local to the Orders bounded context.
 import { DomainException } from "../../Shared/mod.ts";
 
 export class InvalidOrderStatusTransitionException extends DomainException {

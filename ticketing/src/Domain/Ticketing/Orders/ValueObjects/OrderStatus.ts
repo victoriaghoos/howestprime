@@ -1,3 +1,4 @@
+// state VO encapsulating allowed order status transitions.
 import { ValueObject } from "../../../Shared/mod.ts";
 import { InvalidOrderStatusTransitionException } from "../OrderExceptions.ts";
 

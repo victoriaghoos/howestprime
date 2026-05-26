@@ -1,3 +1,5 @@
+// Aggregate representing a local snapshot of a Movie from the Movies microservice.
+// Used internally to calculate ticket prices and generate orders independently.
 import { AggregateRoot, UUIDEntityId } from "../../Shared/mod.ts"; 
 import { Money } from "../../Shared/ValueObjects/Money.ts"; 
 import { MovieTitle } from "./ValueObjects/MovieTitle.ts";
@@ -17,6 +19,7 @@ export class MovieId extends UUIDEntityId {
     }
 }
 
+// `externalMovieId` is stored as a correlation key to link incoming bookings to local movies
 export class Movie extends AggregateRoot<MovieId> {
     private readonly _externalMovieId: string;
     private readonly _title: MovieTitle;

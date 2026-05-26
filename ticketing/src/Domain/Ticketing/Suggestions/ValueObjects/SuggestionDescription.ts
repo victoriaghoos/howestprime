@@ -1,3 +1,4 @@
+// Domain Value Object (DDD/Clean Arch): `SuggestionDescription` — validated long-text value object carrying the suggestion details.
 import { DomainException, ValueObject } from '@/Domain/Shared/mod.ts';
 
 const MIN_DESCRIPTION_LENGTH = 10;

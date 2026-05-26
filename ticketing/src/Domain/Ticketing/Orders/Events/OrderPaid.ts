@@ -1,3 +1,4 @@
+// event raised when an order is successfully paid, used by adapters to trigger downstream processes.
 import { EventFQDN } from '../../../Shared/mod.ts';
 import { OrderDomainEvent } from './OrderDomainEvent.ts';
 

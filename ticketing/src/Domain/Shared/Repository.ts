@@ -1,3 +1,4 @@
+// persistence abstraction for aggregates, keeping domain independent from infrastructure.
 /*
  * Copyright (c) 2024 Matthias Blomme and Dimitri Casier
  *

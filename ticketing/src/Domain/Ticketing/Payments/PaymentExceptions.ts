@@ -1,3 +1,4 @@
+// payment-related business rule violations local to the Payments bounded context.
 import { DomainException } from "../../Shared/mod.ts";
 
 export class InvalidCardNumberException extends DomainException {

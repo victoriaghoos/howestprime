@@ -1,3 +1,4 @@
+// validated, normalized value object representing a contact email within domain rules.
 import { DomainException, ValueObject } from '@/Domain/Shared/mod.ts';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

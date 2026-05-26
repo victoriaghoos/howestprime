@@ -1,3 +1,4 @@
+// snapshot VO embedded in Order capturing movie details used for booking and pricing decisions.
 import { ValueObject } from "../../../Shared/mod.ts";
 import type { Money } from "../../../Shared/ValueObjects/Money.ts";
 import type { 

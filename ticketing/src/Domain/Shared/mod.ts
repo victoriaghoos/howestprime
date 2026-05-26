@@ -1,3 +1,4 @@
+// shared building blocks (entities, value objects, ids, exceptions) used across domain modules.
 export { type DomainEvent } from './DomainEvents/DomainEvent.ts';
 export { type DomainEventListener } from './DomainEvents/DomainEventListener.ts';
 export { type DomainEventPublisher } from './DomainEvents/DomainEventPublisher.ts';

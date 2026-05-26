@@ -1,3 +1,4 @@
+// seat VO representing seat number and visitor type within an order.
 import { ValueObject } from "../../../Shared/mod.ts";
 import type { VisitorType } from "./VisitorType.ts";
 import { InvalidSeatNumberException } from "../OrderExceptions.ts";

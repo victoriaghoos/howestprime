@@ -1,4 +1,5 @@
-import { ValueObject } from '../../../Shared/mod.ts'; 
+// validated 3-4 digit card security code VO.
+import { ValueObject } from '../../../Shared/mod.ts';
 import { InvalidCVVException } from '../PaymentExceptions.ts';
 
 export class CVV extends ValueObject {

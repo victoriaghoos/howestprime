@@ -1,3 +1,4 @@
+// domain-level missing-resource error, mapped by adapters to a 404.
 import { DomainException } from './DomainException.ts';
 
 /**

@@ -1,3 +1,4 @@
+// base for aggregates, manages invariants and domain events for consistency boundaries.
 /*
  * Copyright (c) 2024 Matthias Blomme and Dimitri Casier
  *
