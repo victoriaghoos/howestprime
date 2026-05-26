@@ -30,7 +30,7 @@ public class ScheduleMovieEvent : IUseCase<ScheduleMovieEventInput, Guid>
         var showtime = Showtime.Create(input.Showtime);
 
         var movie = (await movieRepo.ById(movieId))
-            .OrElseThrow(() => new Exception($"Movie {input.MovieId} is not registered.")); 
+            .OrElseThrow(() => new Exception($"Movie {input.MovieId} is niet geregistreerd.")); 
 
         var existingEvent = await eventRepo.ByShowtimeAndRoomID(showtime, roomId);
 
