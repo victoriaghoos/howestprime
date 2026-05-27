@@ -1,4 +1,13 @@
-// Implements the UnitOfWorkInterceptor port to publish domain events after a unit of work is committed in-memory.
+/**
+ * Exactly like its MongoDB counterpart, this interceptor runs after the 
+ * InMemoryUnitOfWork successfully completes its simulated transaction. 
+ * It extracts pending Domain Events from the tracked aggregates and 
+ * forwards them to the DomainEventPublisher.
+ * 
+ * It allows us to run fast unit and integration tests without 
+ * spinning up a real MongoDB container, while still perfectly simulating 
+ * the exact same Domain Event publishing flow.
+ */
 import type { DomainEventPublisher } from '@/Domain/Shared/mod.ts';
 import { UnitOfWorkInterceptor } from '@/Infrastructure/Persistence/Shared/mod.ts';
 import { InMemoryUnitOfWork } from '../Shared/mod.ts';

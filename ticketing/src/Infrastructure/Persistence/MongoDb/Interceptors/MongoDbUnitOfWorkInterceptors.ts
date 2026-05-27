@@ -1,4 +1,7 @@
-// Implements the UnitOfWorkInterceptor port to publish domain events after a unit of work is committed in MongoDB.
+// After a successful MongoDB transaction commit (in the post-hook), 
+// this interceptor iterates over all aggregates tracked by the MongoDbUnitOfWork. 
+// It extracts their pending Domain Events (via `pullDomainEvents()`) and 
+// forwards them to the DomainEventPublisher.
 import { DomainEventPublisher } from '@/Domain/Shared/mod.ts';
 import { UnitOfWorkInterceptor } from '@/Infrastructure/Persistence/Shared/mod.ts';
 import { MongoDbUnitOfWork } from '../Shared/mod.ts';
