@@ -1,3 +1,4 @@
+// Unit tests call the Use Case (the port) from the outside and mock Driven Ports (e.g., repositories) to test business logic in isolation.
 import { assertEquals, assertExists, assertRejects } from '@std/assert';
 import type { Logger } from '@/Application/Ports/mod.ts';
 import { SaveMovie, type SaveMovieInput } from '@/Application/Ticketing/Movies/mod.ts';
