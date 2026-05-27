@@ -1,3 +1,4 @@
+// Configures and registers the persistence layer, including repositories and units of work.
 import { ServiceCollection, ServiceProvider } from '@domaincrafters/di';
 
 import { Config } from '@/Infrastructure/Shared/mod.ts';

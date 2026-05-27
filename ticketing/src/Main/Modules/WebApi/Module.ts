@@ -1,3 +1,4 @@
+// Configures and registers all Web API related services, including the server, routes, and middleware.
 import { ServiceCollection, ServiceProvider } from '@domaincrafters/di';
 import { Config } from '@/Infrastructure/Shared/mod.ts';
 import { Module } from '@/Main/Modules/Shared/mod.ts';

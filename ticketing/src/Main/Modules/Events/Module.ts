@@ -1,3 +1,4 @@
+// Configures and registers all event-related services, including publishers, listeners, and the message broker.
 import { ServiceCollection, ServiceProvider } from '@domaincrafters/di';
 
 import { Config } from '@/Infrastructure/Shared/mod.ts';

@@ -1,3 +1,4 @@
+// Provides a DI-aware base class for the application's main entry point to manage modules and services.
 import {
     DIServiceCollection,
     DIServiceProvider,

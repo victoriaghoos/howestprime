@@ -1,3 +1,4 @@
+// Defines the contract for an application module, ensuring it can register and initialize services.
 import type { ServiceCollection, ServiceProvider } from '@domaincrafters/di';
 import { Config } from '@/Infrastructure/Shared/mod.ts';
 

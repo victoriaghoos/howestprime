@@ -1,3 +1,4 @@
+// Implements a factory for creating Web API controllers with their dependencies resolved.
 import { ServiceProvider } from '@domaincrafters/di';
 
 import {

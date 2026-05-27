@@ -5,6 +5,7 @@ import { ConsoleLogger } from '@/Infrastructure/Shared/ConsoleLogger.ts';
 import { Module } from '../Shared/mod.ts';
 
 export class Tools implements Module {
+    // Registers common tools like loggers into the dependency injection container.
     add(serviceCollection: ServiceCollection, _config: Config): void {
         serviceCollection.addSingleton(
             ConsoleLogger.name,

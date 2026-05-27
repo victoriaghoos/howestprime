@@ -1,3 +1,4 @@
+// Registers application-layer services like use cases and policies in the dependency injection container.
 import { ServiceCollection, ServiceProvider } from '@domaincrafters/di';
 
 import {

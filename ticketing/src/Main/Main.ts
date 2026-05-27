@@ -1,3 +1,4 @@
+// The main entry point of the application, responsible for initializing and loading all modules.
 import * as mod from '@/Main/Modules/mod.ts';
 import { DIAwareMain } from '@/Main/Modules/Shared/mod.ts';
 
