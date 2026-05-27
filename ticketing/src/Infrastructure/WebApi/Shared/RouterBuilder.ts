@@ -1,3 +1,4 @@
+// Provides a builder for creating Oak router configurations.
 import { Router, type RouterMiddleware } from '@oak/oak';
 import { IllegalStateException } from '@domaincrafters/std';
 import type { RouteHandler } from './mod.ts';

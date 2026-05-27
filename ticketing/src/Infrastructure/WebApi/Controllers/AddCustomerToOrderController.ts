@@ -1,3 +1,4 @@
+// Implements the WebApiController port to handle adding a customer to an order.
 import type { RouterContext } from '@oak/oak';
 import type { UseCase } from '@/Application/Ports/mod.ts';
 import type { AddCustomerToOrderInput } from '@/Application/Ticketing/Orders/mod.ts';

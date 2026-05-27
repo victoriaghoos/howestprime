@@ -1,3 +1,4 @@
+// Configures the AMQP broker based on an AsyncAPI specification.
 import { AMQPMessage } from '@cloudamqp/amqp-client';
 import { ParseOutput, Parser } from '@asyncapi/parser';
 import { IllegalStateException } from '@domaincrafters/std';

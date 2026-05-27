@@ -1,3 +1,4 @@
+// Implements the UnitOfWorkInterceptor port to publish domain events after a unit of work is committed in-memory.
 import type { DomainEventPublisher } from '@/Domain/Shared/mod.ts';
 import { UnitOfWorkInterceptor } from '@/Infrastructure/Persistence/Shared/mod.ts';
 import { InMemoryUnitOfWork } from '../Shared/mod.ts';

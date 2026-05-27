@@ -1,3 +1,4 @@
+// Implements the UnitOfWork port for in-memory persistence.
 import type { UnitOfWork } from '@/Application/Ports/mod.ts';
 import type { AggregateRoot, EntityId, Repository } from '@/Domain/Shared/mod.ts';
 import { type UnitOfWorkInterceptor } from '@/Infrastructure/Persistence/Shared/mod.ts';

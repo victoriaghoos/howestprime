@@ -1,3 +1,4 @@
+// Implements the Logger port for console logging.
 import { Logger } from '@/Application/Ports/mod.ts';
 
 // Infrastructure/Shared/ConsoleLogger.ts

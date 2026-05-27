@@ -1,3 +1,4 @@
+// Provides a standard way to create web API responses.
 import type { Context, RouterContext } from '@oak/oak';
 import { IllegalArgumentException, NotFoundException } from '@domaincrafters/std';
 import type { ResponseBody } from '@oak/oak/response';

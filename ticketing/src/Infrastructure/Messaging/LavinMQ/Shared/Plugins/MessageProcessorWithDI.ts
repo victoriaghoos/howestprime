@@ -1,3 +1,4 @@
+// Implements the AmqpMessageProcessor port to process messages using a dependency injection container.
 import { IllegalArgumentException } from '@domaincrafters/std';
 import { ServiceProvider } from '@domaincrafters/di';
 import type { ConsumerContext } from '../Amqp/AmqpBrokerConfigurator.ts';

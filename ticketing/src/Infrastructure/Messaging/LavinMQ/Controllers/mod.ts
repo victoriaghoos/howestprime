@@ -1,3 +1,4 @@
+// Barrel file for LavinMQ controllers.
 export {
     CreateSuggestionController,
     type CreateSuggestionRequest,

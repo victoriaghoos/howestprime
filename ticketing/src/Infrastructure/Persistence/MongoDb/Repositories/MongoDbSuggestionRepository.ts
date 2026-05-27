@@ -1,3 +1,4 @@
+// Implements the SuggestionRepository port for MongoDB persistence.
 import type { SuggestionRepository } from '@/Domain/Ticketing/Suggestions/mod.ts';
 import { Suggestion, SuggestionId } from '@/Domain/Ticketing/Suggestions/mod.ts';
 import {

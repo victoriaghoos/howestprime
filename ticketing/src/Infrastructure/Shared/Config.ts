@@ -1,3 +1,4 @@
+// Provides access to environment variables.
 export class Config {
     private readonly _environmentVariables: Deno.Env;
 

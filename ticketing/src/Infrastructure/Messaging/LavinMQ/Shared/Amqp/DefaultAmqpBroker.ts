@@ -1,3 +1,4 @@
+// Implements the AmqpBroker port for a default AMQP broker implementation.
 import { AMQPChannel, AMQPClient, AMQPMessage, type QueueOk } from '@cloudamqp/amqp-client';
 import { IllegalStateException } from '@domaincrafters/std';
 import type { AmqpBroker } from './AmqpBroker.ts';

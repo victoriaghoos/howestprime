@@ -1,3 +1,4 @@
+// Provides middleware for serving Swagger UI.
 import type { Middleware } from '@oak/oak';
 
 export class SwaggerUiMiddleware {

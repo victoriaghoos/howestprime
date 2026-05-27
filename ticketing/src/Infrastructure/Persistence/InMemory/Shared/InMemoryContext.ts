@@ -1,3 +1,4 @@
+// Provides an in-memory data store for aggregate roots.
 import { AggregateRoot, EntityId } from '@/Domain/Shared/mod.ts';
 
 export class InMemoryContext {

@@ -1,3 +1,4 @@
+// Implements the WebApiController port to handle getting an order by booking ID.
 import type { GetOrderByBookingIdInput } from '@/Application/Ticketing/Orders/GetOrderByBookingId.ts';
 import type { OrderData } from '@/Application/Ticketing/Orders/OrderData.ts';
 import type { UseCase } from '@/Application/Ports/mod.ts';

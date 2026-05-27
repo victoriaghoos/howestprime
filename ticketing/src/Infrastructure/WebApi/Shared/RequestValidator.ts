@@ -1,3 +1,4 @@
+// Provides a way to validate incoming requests.
 import { type Exception, type Guard, IllegalArgumentException } from '@domaincrafters/std';
 
 export type Rule = () => Guard<unknown>;

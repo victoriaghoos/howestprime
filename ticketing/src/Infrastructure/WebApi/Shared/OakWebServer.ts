@@ -1,3 +1,4 @@
+// Provides a web server using the Oak framework.
 import type { Application, Middleware, Router } from '@oak/oak';
 import type { ApplicationListenEvent } from '@oak/oak/application';
 

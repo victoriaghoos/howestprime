@@ -1,3 +1,4 @@
+// Implements the MovieRepository port for in-memory persistence.
 import { Optional } from '@domaincrafters/std';
 import { Movie, type MovieId, type MovieRepository } from '@/Domain/Ticketing/Movies/mod.ts';
 import { InMemoryContext } from '@/Infrastructure/Persistence/InMemory/Shared/mod.ts';

@@ -1,3 +1,4 @@
+// Implements the MovieRepository port for MongoDB persistence.
 import { Optional } from '@domaincrafters/std';
 import type { Document } from '@mongodb';
 import type { MovieRepository } from '@/Domain/Ticketing/Movies/mod.ts';

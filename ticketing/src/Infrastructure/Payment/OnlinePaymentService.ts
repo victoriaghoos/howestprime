@@ -1,3 +1,4 @@
+// Implements the PaymentService port for processing online payments.
 import type { PaymentRequest, PaymentResponse } from '@/Application/Ports/Gateways/PaymentService.ts';
 import type { PaymentService } from '@/Application/Ports/Gateways/PaymentService.ts';
 

@@ -1,3 +1,4 @@
+// Implements the Repository port for MongoDB persistence.
 import type { DeleteResult, Document, Filter } from '@mongodb';
 import { IllegalStateException, Optional } from '@domaincrafters/std';
 import type { MongoDbClient } from './MongoDbClient.ts';

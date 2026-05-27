@@ -1,3 +1,4 @@
+// Implements the AmqpController port to handle CreateSuggestionRequest messages and trigger the CreateSuggestion use case.
 import type { CreateSuggestionUseCaseInput } from '@/Application/Ticketing/Suggestions/mod.ts';
 import type { UseCase } from '@/Application/Ports/mod.ts';
 import type { AmqpController } from '@/Infrastructure/Messaging/LavinMQ/Shared/mod.ts';

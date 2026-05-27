@@ -1,3 +1,4 @@
+// Represents a web API request.
 import type { RouterContext } from '@oak/oak';
 import { Optional } from '@domaincrafters/std';
 

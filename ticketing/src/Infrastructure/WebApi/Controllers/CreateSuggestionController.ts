@@ -1,3 +1,4 @@
+// Implements the WebApiController port to handle creating a suggestion.
 import type { CreateSuggestionUseCaseInput } from '@/Application/Ticketing/Suggestions/mod.ts';
 import type { UseCase } from '@/Application/Ports/mod.ts';
 import {

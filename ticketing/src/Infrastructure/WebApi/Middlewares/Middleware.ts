@@ -1,3 +1,4 @@
+// Provides middleware for handling CORS and error handling.
 import { Context, Middleware, Next, WebApiResult } from '@/Infrastructure/WebApi/Shared/mod.ts';
 
 export class CorsRulesMiddleware {

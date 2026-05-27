@@ -1,3 +1,4 @@
+// Implements the DocumentMapper port to map between Suggestion domain objects and MongoDB documents.
 import type { Document } from '@mongodb';
 
 import { Suggestion, SuggestionId } from '@/Domain/Ticketing/Suggestions/mod.ts';

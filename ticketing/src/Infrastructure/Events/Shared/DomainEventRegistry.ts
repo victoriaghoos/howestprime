@@ -1,3 +1,4 @@
+// Manages the registration and subscription of domain event handlers.
 import { DomainEventListener } from '../../../Domain/Shared/mod.ts';
 
 export class DomainEventRegistry {

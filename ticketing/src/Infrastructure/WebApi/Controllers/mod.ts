@@ -1,3 +1,4 @@
+// Barrel file for web API controllers.
 export { CreateSuggestionController } from './CreateSuggestionController.ts';
 export { ListSuggestionsController } from './ListSuggestionsController.ts';
 export { GetSuggestionByIdController } from './GetSuggestionByIdController.ts';

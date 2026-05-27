@@ -1,3 +1,4 @@
+// Implements the WebApiController port to handle listing suggestions.
 import type { UseCase } from '@/Application/Ports/mod.ts';
 import type { SuggestionListItemReadModel } from '@/Application/Ports/Queries/mod.ts';
 import {

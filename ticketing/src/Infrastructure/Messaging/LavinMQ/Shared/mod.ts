@@ -1,3 +1,4 @@
+// Barrel file for shared LavinMQ components.
 export { AmqpBrokerConfigurator } from '@/Infrastructure/Messaging/LavinMQ/Shared/Amqp/AmqpBrokerConfigurator.ts';
 export type { ControllerFactory } from '@/Infrastructure/Messaging/LavinMQ/Shared/Amqp/ControllerFactory.ts';
 export type { AmqpMessageProcessor } from '@/Infrastructure/Messaging/LavinMQ/Shared/Amqp/MessageProcessors/AmqpMessageProcessor.ts';

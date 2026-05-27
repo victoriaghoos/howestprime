@@ -1,3 +1,4 @@
+// Implements the WebApiController port to handle paying for an order.
 import type { PayOrderInput } from '@/Application/Ticketing/Payments/mod.ts';
 import type { UseCase, Logger } from '@/Application/Ports/mod.ts';
 import {

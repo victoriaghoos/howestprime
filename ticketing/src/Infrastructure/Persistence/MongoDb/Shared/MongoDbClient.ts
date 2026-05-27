@@ -1,3 +1,4 @@
+// Provides a client for interacting with a MongoDB database.
 import type {
     ClientSession,
     Collection,

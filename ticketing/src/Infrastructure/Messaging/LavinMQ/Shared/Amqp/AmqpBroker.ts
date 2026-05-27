@@ -1,3 +1,4 @@
+// Defines the port for an AMQP message broker.
 import type { ConsumerConfig } from './DefaultAmqpBroker.ts';
 import type { AmqpMessageProcessor } from './MessageProcessors/AmqpMessageProcessor.ts';
 

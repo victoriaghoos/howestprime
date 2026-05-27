@@ -1,3 +1,4 @@
+// Implements the ListSuggestionsQueryPort port for MongoDB persistence.
 import { type Collection, type Document } from '@mongodb';
 
 import type {

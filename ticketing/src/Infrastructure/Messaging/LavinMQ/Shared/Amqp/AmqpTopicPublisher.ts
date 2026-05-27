@@ -1,3 +1,4 @@
+// Implements the DomainEventListener port to publish domain events to an AMQP topic exchange.
 import type { AmqpBroker } from './AmqpBroker.ts';
 import type { DomainEvent, DomainEventListener } from '@/Domain/Shared/mod.ts';
 

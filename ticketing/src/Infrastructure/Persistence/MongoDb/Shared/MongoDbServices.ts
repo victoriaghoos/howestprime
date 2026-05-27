@@ -1,3 +1,4 @@
+// Provides extension methods to register MongoDB services in the dependency injection container.
 import { MongoDbClient, MongoDbUnitOfWork } from './mod.ts';
 import { MongoClient } from '@mongodb';
 

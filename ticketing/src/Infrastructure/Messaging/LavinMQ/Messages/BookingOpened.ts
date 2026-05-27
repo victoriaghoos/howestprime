@@ -1,3 +1,4 @@
+// Defines the contract for the BookingOpened message.
 export interface BookingOpened {
 	bookingId: string;
 	movieId: string;

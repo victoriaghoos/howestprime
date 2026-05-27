@@ -1,3 +1,4 @@
+// Implements the OrderRepository port for MongoDB persistence.
 import type { OrderRepository } from '@/Domain/Ticketing/Orders/mod.ts';
 import { Order, OrderId } from '@/Domain/Ticketing/Orders/mod.ts';
 import {

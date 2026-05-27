@@ -1,3 +1,4 @@
+// Implements the OrderRepository port for in-memory persistence.
 import { Optional } from '@domaincrafters/std';
 import { Order, type OrderId, type OrderRepository } from '@/Domain/Ticketing/Orders/mod.ts';
 import { InMemoryContext } from '@/Infrastructure/Persistence/InMemory/Shared/mod.ts';

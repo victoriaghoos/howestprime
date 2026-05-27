@@ -1,3 +1,4 @@
+// Implements the AmqpController port to handle MovieRegistered messages from microservice movies and trigger the SaveMovie use case.
 import type { UseCase } from '@/Application/Ports/mod.ts';
 import type { SaveMovieInput } from '@/Application/Ticketing/Movies/mod.ts';
 import type { MovieRegistered } from '../Messages/MovieRegistered.ts';

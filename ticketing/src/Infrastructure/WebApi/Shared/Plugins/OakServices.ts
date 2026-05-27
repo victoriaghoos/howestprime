@@ -1,3 +1,4 @@
+// Provides extension methods to register Oak services in the dependency injection container.
 import type { ServiceCollection, ServiceDisposer, ServiceProvider } from '@domaincrafters/di';
 import type { Config } from '@/Infrastructure/Shared/mod.ts';
 import {

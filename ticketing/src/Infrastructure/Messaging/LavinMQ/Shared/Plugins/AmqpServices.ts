@@ -1,3 +1,4 @@
+// Provides extension methods to register AMQP services in the dependency injection container.
 import {
     ServiceCollection,
     ServiceDisposer,

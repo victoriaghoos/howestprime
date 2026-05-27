@@ -1,3 +1,4 @@
+// Implements the RouteHandler port to handle routes using a dependency injection container.
 import type { ServiceProvider } from '@domaincrafters/di';
 import type { Next, RouterContext } from '@oak/oak';
 import { type ControllerFactory, type RouteHandler, WebApiResult } from '../mod.ts';

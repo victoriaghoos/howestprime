@@ -1,3 +1,4 @@
+// Implements the DocumentMapper port to map between Movie domain objects and MongoDB documents.
 import type { Document } from '@mongodb';
 
 import { Movie, MovieId } from '@/Domain/Ticketing/Movies/mod.ts';

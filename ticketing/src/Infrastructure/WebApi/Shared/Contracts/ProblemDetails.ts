@@ -1,3 +1,4 @@
+// Represents a problem details object for HTTP APIs.
 export class ProblemDetails {
     public readonly type: string;
     public readonly title: string;

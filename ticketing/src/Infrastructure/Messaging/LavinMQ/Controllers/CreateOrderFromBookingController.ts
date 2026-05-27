@@ -1,3 +1,4 @@
+// Implements the AmqpController port to handle BookingOpened messages from microservice movies and trigger the CreateOrderFromBooking use case.
 import type { UseCase } from '@/Application/Ports/mod.ts';
 import type { CreateOrderFromBookingInput } from '@/Application/Ticketing/Orders/mod.ts';
 import type { AmqpController } from '@/Infrastructure/Messaging/LavinMQ/Shared/mod.ts';

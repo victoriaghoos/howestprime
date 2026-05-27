@@ -1,3 +1,4 @@
+// Implements the DocumentMapper port to map between Payment domain objects and MongoDB documents.
 import type { Document } from '@mongodb';
 
 import {

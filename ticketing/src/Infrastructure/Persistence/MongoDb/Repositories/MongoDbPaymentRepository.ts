@@ -1,3 +1,4 @@
+// Implements the PaymentRepository port for MongoDB persistence.
 import type { PaymentRepository } from '@/Domain/Ticketing/Payments/mod.ts';
 import { Payment, PaymentId } from '@/Domain/Ticketing/Payments/mod.ts';
 import {

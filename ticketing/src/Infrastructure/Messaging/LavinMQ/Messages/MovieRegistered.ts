@@ -1,3 +1,4 @@
+// Defines the contract for the MovieRegistered message.
 export interface MovieRegistered {
     movieId: string;
     title: string;

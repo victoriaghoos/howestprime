@@ -1,3 +1,4 @@
+// Implements the WebApiController port to handle getting a suggestion by ID.
 import type { GetSuggestionByIdQueryUseCaseInput } from '@/Application/Ticketing/Suggestions/mod.ts';
 import type { UseCase } from '@/Application/Ports/mod.ts';
 import type { SuggestionByIdReadModel } from '@/Application/Ports/Queries/mod.ts';

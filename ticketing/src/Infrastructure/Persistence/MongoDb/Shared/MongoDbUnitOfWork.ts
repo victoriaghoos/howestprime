@@ -1,3 +1,4 @@
+// Implements the UnitOfWork port for MongoDB persistence.
 import type { ClientSession, TransactionOptions } from '@mongodb';
 import type { UnitOfWork } from '@/Application/Ports/mod.ts';
 import type { AggregateRoot, EntityId, Repository } from '@/Domain/Shared/mod.ts';

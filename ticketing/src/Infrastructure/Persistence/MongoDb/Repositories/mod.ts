@@ -1,3 +1,4 @@
+// Barrel file for MongoDB repository components.
 export { SuggestionDocumentMapper } from './Mappers/SuggestionDocumentMapper.ts';
 export { MongoDbSuggestionRepository } from './MongoDbSuggestionRepository.ts';
 export { MovieDocumentMapper } from './Mappers/MovieDocumentMapper.ts';

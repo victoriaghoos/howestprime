@@ -1,3 +1,4 @@
+// Implements the DomainEventListener port to trigger policies based on domain events.
 import { DomainEvent, DomainEventListener } from '@/Domain/Shared/mod.ts';
 import type { ServiceProvider } from '@domaincrafters/di';
 import { Policy } from '@/Application/Ports/mod.ts';

@@ -1,3 +1,4 @@
+// Implements the GetSuggestionByIdQueryPort port for MongoDB persistence.
 import { type Collection, type Document, type Filter } from '@mongodb';
 import { Optional } from '@domaincrafters/std';
 

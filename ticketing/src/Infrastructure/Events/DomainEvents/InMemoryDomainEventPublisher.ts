@@ -1,3 +1,4 @@
+// Implements the DomainEventPublisher port for in-memory event handling.
 import { DomainEvent, DomainEventListener, DomainEventPublisher } from '@/Domain/Shared/mod.ts';
 
 export class InMemoryDomainEventPublisher implements DomainEventPublisher {
