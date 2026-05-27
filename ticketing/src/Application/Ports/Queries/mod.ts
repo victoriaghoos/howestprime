@@ -1,3 +1,4 @@
+// Re-exports query port contracts and read models used by application use cases.
 export {
     type ListSuggestionsQueryPort,
     type SuggestionListItemReadModel,

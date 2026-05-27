@@ -1,3 +1,4 @@
+// Attaches customer details to an existing order.
 import type { Logger, UnitOfWork, UseCase } from '@/Application/Ports/mod.ts';
 import { DomainException } from '@/Domain/Shared/mod.ts';
 import {

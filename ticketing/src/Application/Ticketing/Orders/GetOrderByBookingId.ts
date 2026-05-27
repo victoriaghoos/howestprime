@@ -1,3 +1,4 @@
+// Loads order data for a booking through the query port.
 import type { UseCase } from '@/Application/Ports/mod.ts';
 import type { OrderData } from './OrderData.ts';
 import type { GetOrderByBookingIdQueryPort } from '@/Application/Ports/Queries/GetOrderByBookingIdQueryPort.ts';

@@ -1,3 +1,4 @@
+// Creates a movie in response to a registered movie event from microservice movies
 import type { UseCase, UnitOfWork, Logger } from "../../Ports/mod.ts"; 
 import {
     Movie,

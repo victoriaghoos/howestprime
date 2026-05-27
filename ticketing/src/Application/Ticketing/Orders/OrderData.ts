@@ -1,3 +1,4 @@
+// Defines read models used to return order details.
 export interface CustomerData {
     salutation: string;
     firstname: string;

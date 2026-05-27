@@ -1,3 +1,4 @@
+// Releases reserved tickets after payment succeeds.
 import { type UseCase, type UnitOfWork, type Logger } from '../../Ports/mod.ts';
 import { OrderId } from '../../../Domain/Ticketing/Orders/Order.ts';
 import type { OrderRepository } from '../../../Domain/Ticketing/Orders/OrderRepository.ts';

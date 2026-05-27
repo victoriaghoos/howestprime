@@ -1,3 +1,4 @@
+// Declares the transactional unit-of-work port used by application services.
 import type { AggregateRoot, EntityId, Repository } from '@/Domain/Shared/mod.ts';
 
 export interface UnitOfWork {

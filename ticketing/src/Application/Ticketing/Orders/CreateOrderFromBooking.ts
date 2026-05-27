@@ -1,3 +1,4 @@
+// Creates an order from a booking and resolved movie data.
 import type { Logger, UnitOfWork, UseCase } from '@/Application/Ports/mod.ts';
 import { DomainException } from '@/Domain/Shared/mod.ts';
 import { Movie, type MovieRepository } from '@/Domain/Ticketing/Movies/mod.ts';

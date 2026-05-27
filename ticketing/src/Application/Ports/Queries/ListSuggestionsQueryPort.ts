@@ -1,3 +1,4 @@
+// Declares the read port for listing suggestion summaries.
 export interface SuggestionListItemReadModel {
     id: string;
     email: string;

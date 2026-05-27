@@ -1,3 +1,4 @@
+// Fetches a suggestion by id from the query port.
 import type { Logger, UseCase } from '@/Application/Ports/mod.ts';
 import type {
     GetSuggestionByIdQueryPort,

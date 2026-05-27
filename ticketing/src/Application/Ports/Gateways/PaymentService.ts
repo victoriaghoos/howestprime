@@ -1,3 +1,4 @@
+// Declares the payment gateway port used by the payment use case, implemented by OnlinePaymentService
 export interface PaymentRequest {
     amount: number;
     cardNumber: string;

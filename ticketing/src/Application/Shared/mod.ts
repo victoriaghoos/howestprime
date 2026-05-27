@@ -1,3 +1,4 @@
+// Re-exports shared application exceptions.
 export {
     ApplicationException,
     NotFoundApplicationException,

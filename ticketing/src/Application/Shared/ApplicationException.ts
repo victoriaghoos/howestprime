@@ -1,3 +1,4 @@
+// Defines application-level exceptions shared by use cases.
 export class ApplicationException extends Error {
     constructor(message: string) {
         super(message);

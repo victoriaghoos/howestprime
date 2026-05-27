@@ -5,6 +5,7 @@
  * https://opensource.org/licenses/MIT
  */
 
+// Declares the generic application use case contract.
 /**
  * Interface representing a Use Case.
  *

@@ -1,3 +1,4 @@
+// Coordinates payment execution for a confirmed order.
 import type { Logger, UnitOfWork, UseCase } from '@/Application/Ports/mod.ts';
 import type { PaymentService } from '@/Application/Ports/Gateways/PaymentService.ts';
 import type { PaymentRepository } from '@/Domain/Ticketing/Payments/mod.ts';

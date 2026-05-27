@@ -1,3 +1,4 @@
+// Logs suggestion-created events to the console.
 import type { Logger, Policy } from '@/Application/Ports/mod.ts';
 import { SuggestionCreatedDomainEvent } from '@/Domain/Ticketing/Suggestions/mod.ts';
 

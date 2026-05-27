@@ -1,3 +1,4 @@
+// Re-exports the order-related application use cases.
 export {
     CreateOrderFromBooking,
     type CreateOrderFromBookingInput,

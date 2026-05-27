@@ -1,3 +1,4 @@
+// Lists suggestions through the query port.
 import type { Logger, UseCase } from '@/Application/Ports/mod.ts';
 import type {
     ListSuggestionsQueryPort,

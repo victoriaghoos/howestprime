@@ -1,3 +1,4 @@
+// Creates a new suggestion from user input.
 import type { Logger, UnitOfWork, UseCase } from '@/Application/Ports/mod.ts';
 import { Suggestion } from '@/Domain/Ticketing/Suggestions/mod.ts';
 

@@ -1,3 +1,4 @@
+// Declares the domain-event policy port used by application handlers.
 import type { DomainEvent } from '@/Domain/Shared/DomainEvents/DomainEvent.ts';
 
 /**

@@ -1,3 +1,4 @@
+// Triggers ticket release when an order is paid.
 import { type Policy, type UseCase } from '../../Ports/mod.ts';
 import type { OrderPaid } from '@/Domain/Ticketing/Orders/Events/OrderPaid.ts';
 import type { ReleaseTicketsInput } from '../Orders/ReleaseTickets.ts';
