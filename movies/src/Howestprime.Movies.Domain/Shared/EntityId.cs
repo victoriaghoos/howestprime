@@ -1,3 +1,7 @@
+// STRONGLY TYPED ID:
+// Provides compile-time type safety. 
+// Prevents accidentally passing a RoomId to a method that expects a MovieId.
+
 // Entity identifier interface and factory for creating strongly-typed IDs.
 namespace Howestprime.Movies.Domain.Shared;
 using System.Collections.Concurrent;

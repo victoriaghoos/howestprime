@@ -4,6 +4,8 @@ using Howestprime.Movies.Domain.Rooms;
 using Howestprime.Movies.Domain.MovieEvents.ValueObjects; 
 using Howestprime.Movies.Domain.MovieEvents.Events; 
 
+// Acts as a transactional consistency boundary. 
+// Enforces business rules (invariants) and raises Domain Events in memory.
 // Aggregate modelling a scheduled screening (movie event) and booking behaviors.
 namespace Howestprime.Movies.Domain.MovieEvents;
 public readonly record struct MovieEventId(Guid Value) : IEntityId;

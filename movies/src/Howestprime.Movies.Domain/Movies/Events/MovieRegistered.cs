@@ -1,5 +1,10 @@
 using Howestprime.Movies.Domain.Shared;
 
+// DOMAIN EVENT:
+// An immutable fact about a business action that already happened (past tense).
+// Decouples side-effects. Raised locally by the Aggregate and published to LavinMQ
+// ONLY after a successful database commit (via the EF Core Interceptor).
+
 // Domain event raised when a Movie aggregate is registered.
 namespace Howestprime.Movies.Domain.Movies.Events;
 

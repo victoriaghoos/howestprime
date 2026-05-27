@@ -1,6 +1,9 @@
 using Howestprime.Movies.Domain.Shared;
 
-// Value object for movie duration (minutes) with validation.
+// VALUE OBJECT:
+// Immutable and has no unique identity (equality is based on value).
+// Validates its own state upon creation to prevent 'Primitive Obsession'.
+// Keeps validation logic out of the Application Use Cases.
 namespace Howestprime.Movies.Domain.Movies.ValueObjects;
 public sealed record MovieDuration : ValueObject
 {

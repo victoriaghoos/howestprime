@@ -1,3 +1,6 @@
+// Acts as a transactional consistency boundary. 
+// Enforces business rules (invariants) and raises Domain Events in memory.
+
 using Howestprime.Movies.Domain.Movies.Events;
 using Howestprime.Movies.Domain.Movies.ValueObjects;
 using Howestprime.Movies.Domain.Shared;

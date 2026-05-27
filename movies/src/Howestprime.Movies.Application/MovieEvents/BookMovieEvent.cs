@@ -45,6 +45,7 @@ public class BookMovieEvent : IUseCase<BookMovieEventInput, Guid>
             room.Name.Value 
         );
 
+        // save() to put the aggregate on the Unit of Work's radar. Without this call, the Unit of Work doesn't know to persist the changes to the database and forgets to send out Domain Events.
         await _unitOfWork.Save<IMovieEventRepository>(movieEvent);
         await _unitOfWork.Do();
 

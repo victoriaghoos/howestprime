@@ -2,7 +2,10 @@ using Howestprime.Movies.Domain.Shared;
 using Howestprime.Movies.Domain.MovieEvents.ValueObjects;
 using Howestprime.Movies.Domain.MovieEvents.Enums;
 
-// Child entity representing a booking owned by a MovieEvent aggregate.
+// CHILD ENTITY:
+// Has a unique identity (BookingId) and its own mutable lifecycle.
+// However, it belongs entirely to the MovieEvent Aggregate Root.
+// All database saves/mutations must go through the MovieEvent aggregate to protect invariants.
 namespace Howestprime.Movies.Domain.MovieEvents;
 public readonly record struct BookingId(Guid Value) : IEntityId;
 public sealed class Booking : Entity<BookingId>

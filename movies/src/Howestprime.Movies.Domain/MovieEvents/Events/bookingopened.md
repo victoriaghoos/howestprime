@@ -3,7 +3,7 @@
 ## Part 1 — Movies microservice (publisher)
 
 - Controller (BookMovieEventController): map HTTP → `BookMovieEventInput`, call `UseCase.Execute(input)`.
-- Use Case: load `MovieEvent` via `_unitOfWork.Repo<IMovieEventRepository>()` and call domain method.
+- Use Case BookMovieEvent: load `MovieEvent` via `_unitOfWork.Repo<IMovieEventRepository>()` and call domain method.
 - Aggregate: enforce invariants (check room capacity vs visitors), create `Booking` child entity, raise `BookingOpened` (in-memory).
 - Persistence: 
   - Use Case calls _unitOfWork.Save(movieEvent): This only tracks the changes in memory, it does not write to the database yet.

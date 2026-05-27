@@ -38,6 +38,7 @@ public class ScheduleMovieEvent : IUseCase<ScheduleMovieEventInput, Guid>
         {
             existingEvent.ChangeMovie(movieId); 
             
+            // save() to put the aggregate on the Unit of Work's radar. Without this call, the Unit of Work doesn't know to persist the changes to the database and forgets to send out Domain Events.
             await _unitOfWork.Save<IMovieEventRepository>(existingEvent);
             await _unitOfWork.Do();
 
@@ -52,6 +53,7 @@ public class ScheduleMovieEvent : IUseCase<ScheduleMovieEventInput, Guid>
 
             var newEvent = MovieEvent.Create(movieId, roomId, showtime, capacity);
             
+            // You call save() to put the aggregate on the Unit of Work's radar. Without this call, the Unit of Work doesn't know to persist the changes to the database and forgets to send out your Domain Events.
             await _unitOfWork.Save<IMovieEventRepository>(newEvent);
             await _unitOfWork.Do();
 
