@@ -2,7 +2,12 @@ using Microsoft.Extensions.Logging;
 using Howestprime.Movies.Domain.Shared.DomainEvents;
 using Howestprime.Movies.Shared.Logging;
 
-// Infrastructure publisher that forwards domain events to registered listeners.
+/// implementation of the IDomainEventPublisher port for internal event routing.
+/// 
+/// It acts as an in-memory mediator (internal event bus). It holds a list of registered
+/// IDomainEventListeners. When Publish() is called (typically by the EF Core interceptor 
+/// after a successful database commit), it passes the event to all registered 
+/// listeners (such as policies or the AmqpTopicPublisher).
 namespace Howestprime.Movies.Infrastructure.Messaging.DomainEvents;
 
 public sealed class DomainEventPublisher(

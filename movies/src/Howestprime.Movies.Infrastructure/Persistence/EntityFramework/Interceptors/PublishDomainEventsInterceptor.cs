@@ -5,7 +5,10 @@ using Howestprime.Movies.Domain.Shared.DomainEvents;
 using Howestprime.Movies.Infrastructure.Persistence.EntityFramework.Configuration;
 using Howestprime.Movies.Shared.Logging;
 
-// EF Core SaveChanges interceptor that publishes aggregate domain events after commit.
+/// 1. Pre-commit (SavingChangesAsync): Extracts pending domain events from all tracked 
+///    Aggregate Roots and temporarily queues them in the DomainDbContext.
+/// 2. Post-commit (SavedChangesAsync): Publishes the queued events via the 
+///    IDomainEventPublisher.
 namespace Howestprime.Movies.Infrastructure.Persistence.EntityFramework.Interceptors;
 
 public sealed class PublishDomainEventsInterceptor(
