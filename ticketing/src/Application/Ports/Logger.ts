@@ -1,4 +1,4 @@
-// Declares the logging port used by application services.
+// driven port.Declares the logging port used by application services.
 export interface Logger {
     debug(message: string, context?: Record<string, unknown>): void;
     info(message: string, context?: Record<string, unknown>): void;
