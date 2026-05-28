@@ -1,6 +1,6 @@
 using Howestprime.Movies.Domain.Shared;
 
-// Unit of Work contract used by application services to coordinate persistence.
+// Driven port Unit of Work contract used by application services to coordinate persistence.
 namespace Howestprime.Movies.Application.Contracts.Ports;
 
 public interface IUnitOfWork

@@ -4,7 +4,8 @@ using Microsoft.AspNetCore.Mvc;
 using Howestprime.Movies.Application.Contracts.Ports;
 using Howestprime.Movies.Application.MovieEvents;
 
-// HTTP endpoint that schedules a movie event; maps request body to input and resolves the scheduling use-case from DI.
+// PRIMARY ADAPTER (DRIVING)
+// This controller is a primary adapter. It receives an HTTP request and calls the corresponding use case. HTTP endpoint that schedules a movie event; maps request body to input and resolves the scheduling use-case from DI.
 namespace Howestprime.Movies.Infrastructure.WebApi.Controllers.MovieEvents;
 
 public sealed record ScheduleMovieEventBody(

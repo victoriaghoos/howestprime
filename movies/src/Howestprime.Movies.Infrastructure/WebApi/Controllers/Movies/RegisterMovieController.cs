@@ -19,6 +19,8 @@ public sealed record RegisterMovieBody(
     string PosterUrl
 );
 
+// PRIMARY ADAPTER (DRIVING)
+// This controller is a primary adapter. It receives an HTTP request and calls the corresponding use case.
 public static class RegisterMovieController
 {
     // request object dat de body en usecase combineert via Dependency Injection

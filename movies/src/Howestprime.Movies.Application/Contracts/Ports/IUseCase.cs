@@ -1,4 +1,5 @@
-// Generic interface for application use cases / input ports.
+// PRIMARY PORT (DRIVING)
+// Defines the 'front door' of the application layer for a specific use case.
 namespace Howestprime.Movies.Application.Contracts.Ports;
 
 public interface IUseCase<in Input, Output>
