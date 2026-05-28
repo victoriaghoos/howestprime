@@ -2,7 +2,7 @@
 import type { DomainEvent } from '@/Domain/Shared/DomainEvents/DomainEvent.ts';
 
 /**
- * Domain Policy Interface
+ * Driving/primary port. Domain Policy Interface
  *
  * Policies react to domain events and enforce consistency or side effects.
  *

@@ -5,7 +5,7 @@
  * https://opensource.org/licenses/MIT
  */
 
-// Declares the generic application use case contract.
+// Driving/primary port. Declares the generic application use case contract.
 /**
  * Interface representing a Use Case.
  *
