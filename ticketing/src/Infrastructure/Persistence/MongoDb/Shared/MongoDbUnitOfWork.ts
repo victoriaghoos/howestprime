@@ -49,7 +49,6 @@ export enum MongoErrorCode {
  * 5. Ensures proper cleanup on both success and failure paths
  */
 export class MongoDbUnitOfWork implements UnitOfWork {
-    private readonly _session: ClientSession;
     private readonly _repositories: Map<string, Repository<AggregateRoot<EntityId>, EntityId>> =
         new Map();
     private readonly _retryConfig: RetryConfig;
@@ -57,11 +56,10 @@ export class MongoDbUnitOfWork implements UnitOfWork {
     private _trackedEntities: AggregateRoot<EntityId>[] = [];
 
     constructor(
-        session: ClientSession,
+        _session: ClientSession,
         _transactionOptions: TransactionOptions = DEFAULT_TRANSACTION_OPTIONS,
         retryConfig: RetryConfig = DEFAULT_RETRY_CONFIG,
     ) {
-        this._session = session;
         this._retryConfig = retryConfig;
     }
 
