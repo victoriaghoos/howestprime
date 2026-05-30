@@ -1,5 +1,6 @@
 import { assertEquals, assertExists } from '@std/assert';
 import { TicketsReleased } from '@/Domain/Ticketing/Orders/Events/TicketsReleased.ts';
+import type { ReleasedTicketData } from '@/Domain/Ticketing/Orders/Events/TicketsReleased.ts';
 
 Deno.test('TicketsReleased - create with customer - getters return expected values and tickets are copied', () => {
     const tickets = [
@@ -49,7 +50,7 @@ Deno.test('TicketsReleased - create with customer - getters return expected valu
 });
 
 Deno.test('TicketsReleased - create without customer - customer is undefined', () => {
-    const tickets = [];
+    const tickets: ReleasedTicketData[] = [];
     const event = TicketsReleased.create('order-999', tickets);
 
     assertEquals(event.orderId, 'order-999');
