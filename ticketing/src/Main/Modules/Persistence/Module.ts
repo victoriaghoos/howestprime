@@ -175,6 +175,8 @@ export class Persistence implements Module {
                     (await serviceProvider.getService<MongoDbClient>('MongoDbClient')).getOrThrow();
                 const mapper = new SuggestionDocumentMapper();
 
+                await mongoClient.createCollection(MongoDbSuggestionRepository.collectionName);
+
                 return new MongoDbSuggestionRepository(mongoClient, mapper);
             },
         );
