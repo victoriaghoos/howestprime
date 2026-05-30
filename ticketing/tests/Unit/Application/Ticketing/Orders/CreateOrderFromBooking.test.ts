@@ -318,3 +318,59 @@ Deno.test('CreateOrderFromBooking - seat count mismatch (excess seats) - throws 
 
     assertEquals(mockOrderRepository.saveCalled, false);
 });
+
+Deno.test('CreateOrderFromBooking - logger.info throws during movieIds logging - does not fail and saves order', async () => {
+    // Arrange
+    const externalMovieId = '550e8400-e29b-41d4-a716-446655440010';
+    const testMovie = createTestMovie(externalMovieId, 'Logger Throws Movie');
+
+    const mockMovieRepository = createMockMovieRepository({
+        byExternalMovieId: async (value: string) => {
+            if (value === externalMovieId) {
+                return Optional.of(testMovie) as Optional<Movie>;
+            }
+            return Optional.empty<Movie>();
+        },
+    } as any);
+
+    const mockOrderRepository = new MockOrderRepository();
+
+    const repositories = new Map<string, unknown>();
+    repositories.set('Movie', mockMovieRepository);
+    repositories.set('Order', mockOrderRepository);
+
+    const unitOfWork = createMockUnitOfWork({
+        repositories: repositories as unknown as Map<string, any>,
+    });
+
+    // Logger that throws only when logging the movieIds debug/info
+    const throwingLogger: Logger = {
+        debug: () => {},
+        info: (message?: unknown) => {
+            if (message === 'Order tickets movieIds') {
+                throw new Error('simulated logger failure');
+            }
+        },
+        warn: () => {},
+        error: () => {},
+    };
+
+    const useCase = new CreateOrderFromBooking(unitOfWork, throwingLogger);
+
+    const input: CreateOrderFromBookingInput = {
+        bookingId: '550e8400-e29b-41d4-a716-446655440011',
+        movieId: externalMovieId,
+        room: 'Room G',
+        showtime: new Date('2024-06-21T19:00:00Z'),
+        standardVisitors: 2,
+        discountedVisitors: 0,
+        seatNumbers: [20, 21],
+    };
+
+    // Act
+    const orderId = await useCase.execute(input);
+
+    // Assert
+    assertExists(orderId);
+    assertEquals(mockOrderRepository.saveCalled, true);
+});
