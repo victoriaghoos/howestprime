@@ -14,7 +14,7 @@ resource "azurerm_key_vault_secret" "movies_db_password" {
     azurerm_key_vault.howestprime,
     azurerm_postgresql_flexible_server.movies,
     azurerm_postgresql_flexible_server_database.movies,
-    azurerm_role_assignment.terraform_kv_admin # Voeg deze regel toe!
+    azurerm_role_assignment.terraform_kv_admin
   ]
 }
 

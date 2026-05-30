@@ -152,7 +152,8 @@ resource "azurerm_key_vault_secret" "ticketing_db_password" {
   depends_on = [
     azurerm_cosmosdb_account.ticketing,
     azurerm_cosmosdb_mongo_database.ticketing,
-    azurerm_key_vault.howestprime
+    azurerm_key_vault.howestprime,
+    azurerm_role_assignment.terraform_kv_admin 
   ]
 }
 
