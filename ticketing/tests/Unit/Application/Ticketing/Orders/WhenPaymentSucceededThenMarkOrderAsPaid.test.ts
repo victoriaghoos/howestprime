@@ -1,6 +1,6 @@
 import { assertEquals, assertExists } from '@std/assert';
 import { WhenPaymentSucceededThenMarkOrderAsPaid } from '@/Application/Ticketing/Orders/WhenPaymentSucceededThenMarkOrderAsPaid.ts';
-import type { UseCase } from '@/Application/Ports/mod.ts';
+import type { UseCase, Logger } from '@/Application/Ports/mod.ts';
 import type { MarkOrderAsPaidInput } from '@/Application/Ticketing/Orders/MarkOrderAsPaid.ts';
 import { PaymentSucceeded } from '@/Domain/Ticketing/Payments/Events/PaymentSucceeded.ts';
 
@@ -47,4 +47,54 @@ Deno.test('WhenPaymentSucceededThenMarkOrderAsPaid - handle - policy extracts co
 
     assertExists(receivedInput);
     assertEquals((receivedInput as MarkOrderAsPaidInput).orderId, orderId);
+});
+
+Deno.test('WhenPaymentSucceededThenMarkOrderAsPaid - handle - logs when logger provided and executes use case', async () => {
+    let executeWasCalled = false;
+    let receivedInput: MarkOrderAsPaidInput | undefined;
+
+    const mockUseCase: UseCase<MarkOrderAsPaidInput, void> = {
+        execute: async (input: MarkOrderAsPaidInput) => {
+            executeWasCalled = true;
+            receivedInput = input;
+        },
+    } as unknown as UseCase<MarkOrderAsPaidInput, void>;
+
+    const logCalls: Array<{ message: unknown; meta?: unknown }> = [];
+    const mockLogger: Logger = {
+        debug: () => {},
+        info: (message?: unknown, meta?: unknown) => {
+            logCalls.push({ message, meta });
+        },
+        warn: () => {},
+        error: () => {},
+    } as unknown as Logger;
+
+    const policy = new WhenPaymentSucceededThenMarkOrderAsPaid(mockUseCase, mockLogger);
+
+    const paymentId = 'pay-1';
+    const orderId = 'order-2';
+    const bookingId = 'book-3';
+
+    const event = PaymentSucceeded.create(paymentId, orderId, bookingId);
+
+    await policy.handle(event);
+
+    assertEquals(executeWasCalled, true);
+    assertEquals(logCalls.length, 3);
+    assertEquals(logCalls[0].message, 'WhenPaymentSucceededThenMarkOrderAsPaid.handle triggered');
+    // meta passed in first log contains paymentId, orderId, bookingId
+    const firstMeta: any = logCalls[0].meta;
+    assertExists(firstMeta);
+    assertEquals(firstMeta.orderId, orderId);
+
+    assertEquals(logCalls[1].message, 'About to execute MarkOrderAsPaid use case');
+    const secondMeta: any = logCalls[1].meta;
+    assertExists(secondMeta);
+    assertEquals(secondMeta.orderId, orderId);
+
+    assertEquals(logCalls[2].message, 'MarkOrderAsPaid use case completed');
+    const thirdMeta: any = logCalls[2].meta;
+    assertExists(thirdMeta);
+    assertEquals(thirdMeta.orderId, orderId);
 });
