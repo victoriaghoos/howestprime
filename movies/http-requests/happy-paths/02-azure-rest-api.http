@@ -3,31 +3,31 @@
 ### FR01 - Film registreren
 POST {{baseUrl}}/api/movie-catalog
 Content-Type: application/json
+x-user-role: Manager
 
 {
-  "Title": "Interstellar Dawn",
-  "Description": "A crew crosses a collapsing stellar gate to save the last habitable colony.",
-  "Duration": 148,
-  "ReleaseYear": 2025,
+  "Title": "Titanic",
+  "Description": "A seventeen-year-old aristocrat falls in love with a kind but poor artist aboard the luxurious, ill-fated R.M.S. Titanic.",
+  "Duration": 194,
+  "ReleaseYear": 1997,
   "Genres": [
-    "Science Fiction",
-    "Adventure"
+    "Romance",
+    "Drama"
   ],
   "Actors": [
-    "Ariana Vale",
-    "Jonas Mercer",
-    "Leah Winters"
+    "Leonardo DiCaprio",
+    "Kate Winslet"
   ],
   "AgeRating": 12,
-  "PosterUrl": "https://m.media-amazon.com/images/S/pv-target-images/14db27b1570a8703e3975fddaa6b624bb2ca77ac7dbff925802102995b46420d.jpg"
+  "PosterUrl": "https://m.media-amazon.com/images/S/pv-target-images/9f19eb6ea0ba87e2bdec5082e3e014b34fc805a0f620d43b656ea39211c9accb.jpg"
 }
 
 ### FR02 - Film zoeken
-GET {{baseUrl}}/api/movie-catalog?title=Interstellar
+GET {{baseUrl}}/api/movie-catalog?title=Titanic
 x-user-role: Manager
 
 ### FR03 - Film ophalen op ID
-GET {{baseUrl}}/api/movie-catalog/019e79ec-2d2c-7d2a-ba5f-cf48be85085e
+GET {{baseUrl}}/api/movie-catalog/019e7a1b-d19b-71a9-9d25-66dcb9a4f50a
 x-user-role: Manager
 
 ### FR04 - Filmevenement inplannen
@@ -35,7 +35,7 @@ POST {{baseUrl}}/api/movies-events
 Content-Type: application/json
 
 {
-  "MovieId": "019e79ec-2d2c-7d2a-ba5f-cf48be85085e",
+  "MovieId": "019e7a1b-d19b-71a9-9d25-66dcb9a4f50a",
   "RoomId": "019d059e-d220-71db-8a1a-ec7569492999",
   "Showtime": "2026-06-06T15:00:00Z"
 }
