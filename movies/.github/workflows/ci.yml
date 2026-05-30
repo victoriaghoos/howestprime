@@ -9,34 +9,27 @@ on:
 jobs:
   unit-tests:
     runs-on: ubuntu-latest
-    
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
-
     - name: Setup .NET SDK
       uses: actions/setup-dotnet@v4
       with:
         dotnet-version: '10.0.x'
-
     - name: Restore dependencies
       run: dotnet restore
-
     - name: Run unit tests
       run: dotnet test --configuration Release --verbosity normal
 
   coverage:
     runs-on: ubuntu-latest
-    
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
-
     - name: Setup .NET SDK
       uses: actions/setup-dotnet@v4
       with:
         dotnet-version: '10.0.x'
-
     - name: Check code coverage
       run: |
         dotnet test --configuration Release \
@@ -47,40 +40,31 @@ jobs:
         '/p:Include="[Howestprime.Movies.Application]*,[Howestprime.Movies.Domain]*"' \
         '/p:ExcludeByAttribute="CompilerGeneratedAttribute"'
 
-    - name: Upload coverage report
-      uses: actions/upload-artifact@v4
-      if: always()
-      with:
-        name: coverage-report
-        path: '**/coverage.opencover.xml'
-
   build:
     runs-on: ubuntu-latest
     needs: [unit-tests, coverage]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
-
-    - name: Log in to Azure
-      uses: azure/login@v2
-      with:
-        creds: ${{ secrets.HOWESTPRIME_WIDE_CI_SERVICE_PRINCIPAL }}
-
-    - name: Log in to Azure Container Registry
-      run: az acr login --name ${{ vars.AZ_CONTAINER_REGISTRY }}
 
     - name: Setup .NET SDK
       uses: actions/setup-dotnet@v4
       with:
         dotnet-version: '10.0.x'
 
-    - name: Publish container image
+    - name: Log in to Azure Container Registry
+      uses: azure/docker-login@v1
+      with:
+        login-server: ${{ vars.AZ_CONTAINER_REGISTRY }}
+        username: ${{ secrets.HOWESTPRIME_WIDE_CI_SERVICE_PRINCIPAL }}
+        password: ${{ secrets.HOWESTPRIME_WIDE_CI_SERVICE_PRINCIPAL_PASSWORD }}
+
+    - name: Publish .NET app to ACR
       run: >
         dotnet publish src/Howestprime.Movies.Main/Howestprime.Movies.Main.csproj
+        --os linux --configuration Release
         /t:PublishContainer
-        --configuration Release
         -p:PublishProfile=production
         -p:ContainerRegistry=${{ vars.AZ_CONTAINER_REGISTRY }}
 
@@ -88,14 +72,13 @@ jobs:
     runs-on: ubuntu-latest
     needs: build
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-
     steps:
     - name: Log in to Azure
       uses: azure/login@v2
       with:
-        creds: ${{ secrets.HOWESTPRIME_WIDE_CI_SERVICE_PRINCIPAL }}
+        creds: '{"clientId":"${{ secrets.HOWESTPRIME_WIDE_CI_SERVICE_PRINCIPAL }}","clientSecret":"${{ secrets.HOWESTPRIME_WIDE_CI_SERVICE_PRINCIPAL_PASSWORD }}","tenantId":"${{ vars.AZ_TENANT_ID }}","subscriptionId":"${{ vars.AZ_SUBSCRIPTION_ID }}"}'
 
-    - name: Create container app
+    - name: Deploy to Azure Container Apps
       run: |
         az containerapp create \
           --name microservice-movies \
@@ -106,24 +89,20 @@ jobs:
           --registry-username ${{ secrets.HOWESTPRIME_WIDE_CI_SERVICE_PRINCIPAL }} \
           --registry-password ${{ secrets.HOWESTPRIME_WIDE_CI_SERVICE_PRINCIPAL_PASSWORD }} \
           --user-assigned "${{ vars.HOWESTPRIME_WIDE_MI_KEYVAULTREADER_URI }}" \
-          --ingress external \
-          --target-port 8000 \
-          --secrets \
-            "db-password=keyvaultref:${{ vars.HOWESTPRIME_MOVIES_P_SQLSRV_PASSWORD_URI }},identityref:${{ vars.HOWESTPRIME_WIDE_MI_KEYVAULTREADER_URI }}" \
-            "mb-password=keyvaultref:${{ vars.HOWESTPRIME_WIDE_P_MESSAGEBROKER_PASSWORD_URI }},identityref:${{ vars.HOWESTPRIME_WIDE_MI_KEYVAULTREADER_URI }}" \
+          --secrets "db-password=keyvaultref:${{ vars.HOWESTPRIME_MOVIES_P_SQLSRV_PASSWORD_URI }},identityref:${{ vars.HOWESTPRIME_WIDE_MI_KEYVAULTREADER_URI }}" "mb-password=keyvaultref:${{ vars.HOWESTPRIME_WIDE_P_MESSAGEBROKER_PASSWORD_URI }},identityref:${{ vars.HOWESTPRIME_WIDE_MI_KEYVAULTREADER_URI }}" \
           --env-vars \
             ASPNETCORE_ENVIRONMENT=Production \
             Database__Provider=PostgreSQL \
-            Database__ConnectionString=${{ vars.HOWESTPRIME_MOVIES_P_PSQL_CONNECTION_STRING }} \
-            Database__Username=${{ vars.HOWESTPRIME_MOVIES_P_PSQL_LOGIN }} \
+            Database__Username="${{ vars.HOWESTPRIME_MOVIES_P_PSQL_LOGIN }}" \
             Database__Password=secretref:db-password \
-            MessageBroker__Hostname=${{ vars.HOWESTPRIME_WIDE_P_MESSAGEBROKER_HOSTNAME }} \
+            Database__ConnectionString="${{ vars.HOWESTPRIME_MOVIES_P_PSQL_CONNECTION_STRING }}" \
+            MessageBroker__Hostname="${{ vars.HOWESTPRIME_WIDE_P_MESSAGEBROKER_HOSTNAME }}" \
             MessageBroker__Port=5672 \
-            MessageBroker__VirtualHost=${{ vars.HOWESTPRIME_WIDE_P_MESSAGEBROKER_VHOST }} \
-            MessageBroker__Username=${{ vars.HOWESTPRIME_WIDE_P_MESSAGEBROKER_LOGIN }} \
+            MessageBroker__VirtualHost="${{ vars.HOWESTPRIME_WIDE_P_MESSAGEBROKER_VHOST }}" \
+            MessageBroker__Username="${{ vars.HOWESTPRIME_WIDE_P_MESSAGEBROKER_LOGIN }}" \
             MessageBroker__Password=secretref:mb-password
 
-    - name: Enable ingress on port 8000
+    - name: Enable Ingress
       run: |
         az containerapp ingress enable \
           --name microservice-movies \
