@@ -51,12 +51,10 @@ Deno.test('WhenPaymentSucceededThenMarkOrderAsPaid - handle - policy extracts co
 
 Deno.test('WhenPaymentSucceededThenMarkOrderAsPaid - handle - logs when logger provided and executes use case', async () => {
     let executeWasCalled = false;
-    let receivedInput: MarkOrderAsPaidInput | undefined;
 
     const mockUseCase: UseCase<MarkOrderAsPaidInput, void> = {
-        execute: async (input: MarkOrderAsPaidInput) => {
+        execute: async (_input: MarkOrderAsPaidInput) => {
             executeWasCalled = true;
-            receivedInput = input;
         },
     } as unknown as UseCase<MarkOrderAsPaidInput, void>;
 
@@ -82,19 +80,26 @@ Deno.test('WhenPaymentSucceededThenMarkOrderAsPaid - handle - logs when logger p
 
     assertEquals(executeWasCalled, true);
     assertEquals(logCalls.length, 3);
-    assertEquals(logCalls[0].message, 'WhenPaymentSucceededThenMarkOrderAsPaid.handle triggered');
+
+    const entry0 = logCalls[0];
+    assertExists(entry0);
+    assertEquals(entry0.message, 'WhenPaymentSucceededThenMarkOrderAsPaid.handle triggered');
     // meta passed in first log contains paymentId, orderId, bookingId
-    const firstMeta: any = logCalls[0].meta;
+    const firstMeta: any = entry0.meta;
     assertExists(firstMeta);
     assertEquals(firstMeta.orderId, orderId);
 
-    assertEquals(logCalls[1].message, 'About to execute MarkOrderAsPaid use case');
-    const secondMeta: any = logCalls[1].meta;
+    const entry1 = logCalls[1];
+    assertExists(entry1);
+    assertEquals(entry1.message, 'About to execute MarkOrderAsPaid use case');
+    const secondMeta: any = entry1.meta;
     assertExists(secondMeta);
     assertEquals(secondMeta.orderId, orderId);
 
-    assertEquals(logCalls[2].message, 'MarkOrderAsPaid use case completed');
-    const thirdMeta: any = logCalls[2].meta;
+    const entry2 = logCalls[2];
+    assertExists(entry2);
+    assertEquals(entry2.message, 'MarkOrderAsPaid use case completed');
+    const thirdMeta: any = entry2.meta;
     assertExists(thirdMeta);
     assertEquals(thirdMeta.orderId, orderId);
 });
