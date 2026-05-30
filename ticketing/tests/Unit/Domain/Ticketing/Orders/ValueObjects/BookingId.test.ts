@@ -42,6 +42,9 @@ Deno.test('BookingId - equals returns false for other ValueObject subclass', () 
     class OtherVO extends ValueObject {
         constructor(private _value: string) { super(); }
         get value() { return this._value; }
+        equals(other: ValueObject): boolean {
+            return other instanceof OtherVO && this._value === (other as OtherVO).value;
+        }
     }
 
     const a = BookingId.create('same-id');
