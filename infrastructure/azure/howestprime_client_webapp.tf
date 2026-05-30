@@ -33,8 +33,7 @@ resource "azurerm_linux_web_app" "client_webapp" {
   app_settings = {
     "DOCKER_REGISTRY_URL" = "https://hcr.technet.howest.be"
     "WEBSITES_ENABLE_APP_SERVICE_STORAGE" = "false"
-    # URL's later updaten wanneer microservices klaar zijn:
-    "VITE_APP_TICKETING_API_URL" = "https://<TICKETING_APP_URL>"
-    "VITE_APP_MOVIES_BASE_API_URL" = "https://<MOVIES_APP_URL>"
+    "VITE_APP_TICKETING_API_URL" = "https://microservice-ticketing.blacksea-df2af2c2.francecentral.azurecontainerapps.io"
+    "VITE_APP_MOVIES_BASE_API_URL" = "https://microservice-movies.blacksea-df2af2c2.francecentral.azurecontainerapps.io"
   }
 }
