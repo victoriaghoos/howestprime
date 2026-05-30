@@ -42,7 +42,7 @@ jobs:
         dotnet test --configuration Release \
         /p:CollectCoverage=true \
         /p:CoverletOutputFormat=opencover \
-        /p:Threshold=97 \
+        /p:Threshold=100 \
         /p:ThresholdType=line \
         '/p:Include="[Howestprime.Movies.Application]*,[Howestprime.Movies.Domain]*"' \
         '/p:ExcludeByAttribute="CompilerGeneratedAttribute"'
