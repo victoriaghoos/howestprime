@@ -1,5 +1,6 @@
 import { assertEquals, assertExists, assertThrows } from '@std/assert';
 import { BookingId } from '@/Domain/Ticketing/Orders/mod.ts';
+import { ValueObject } from '@/Domain/Shared/mod.ts';
 
 // ============================================
 // Creation Tests
@@ -20,4 +21,31 @@ Deno.test('BookingId - create with specific UUID - stores that UUID', () => {
     // Assert
     assertExists(id);
     assertEquals(id.value, specificUuid);
+});
+
+Deno.test('BookingId - create trims whitespace from value', () => {
+    const id = BookingId.create('  abc-123  ');
+    assertExists(id);
+    assertEquals(id.value, 'abc-123');
+});
+
+Deno.test('BookingId - equals true for same value, false for different value', () => {
+    const a = BookingId.create('id-1');
+    const b = BookingId.create('id-1');
+    const c = BookingId.create('id-2');
+
+    assertEquals(a.equals(b), true);
+    assertEquals(a.equals(c), false);
+});
+
+Deno.test('BookingId - equals returns false for other ValueObject subclass', () => {
+    class OtherVO extends ValueObject {
+        constructor(private _value: string) { super(); }
+        get value() { return this._value; }
+    }
+
+    const a = BookingId.create('same-id');
+    const other = new OtherVO('same-id');
+
+    assertEquals(a.equals(other as unknown as ValueObject), false);
 });
