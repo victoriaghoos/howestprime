@@ -1,0 +1,53 @@
+@baseUrl = https://microservice-movies.blacksea-df2af2c2.francecentral.azurecontainerapps.io
+
+### FR01 - Film registreren
+POST {{baseUrl}}/api/movie-catalog
+Content-Type: application/json
+
+{
+  "Title": "Interstellar Dawn",
+  "Description": "A crew crosses a collapsing stellar gate to save the last habitable colony.",
+  "Duration": 148,
+  "ReleaseYear": 2025,
+  "Genres": [
+    "Science Fiction",
+    "Adventure"
+  ],
+  "Actors": [
+    "Ariana Vale",
+    "Jonas Mercer",
+    "Leah Winters"
+  ],
+  "AgeRating": 12,
+  "PosterUrl": "https://m.media-amazon.com/images/S/pv-target-images/14db27b1570a8703e3975fddaa6b624bb2ca77ac7dbff925802102995b46420d.jpg"
+}
+
+### FR02 - Film zoeken
+GET {{baseUrl}}/api/movie-catalog?title=Interstellar
+x-user-role: Manager
+
+### FR03 - Film ophalen op ID
+GET {{baseUrl}}/api/movie-catalog/019e79ec-2d2c-7d2a-ba5f-cf48be85085e
+x-user-role: Manager
+
+### FR04 - Filmevenement inplannen
+POST {{baseUrl}}/api/movies-events
+Content-Type: application/json
+
+{
+  "MovieId": "019e79ec-2d2c-7d2a-ba5f-cf48be85085e",
+  "RoomId": "019d059e-d220-71db-8a1a-ec7569492999",
+  "Showtime": "2026-06-06T15:00:00Z"
+}
+
+### FR05 - Schema ophalen
+GET {{baseUrl}}/api/howestprime-schedule
+
+### FR07 - Boeking maken
+POST {{baseUrl}}/api/movie-events/019e79f5-7782-7630-bc81-0336e4837f28/bookings
+Content-Type: application/json
+
+{
+  "StandardVisitors": 4,
+  "DiscountVisitors": 2
+}
