@@ -116,3 +116,33 @@ Deno.test('Movie - genres getter - returns a copy to protect internal state', ()
     assertEquals(movie.genres.length, 1);
     assertEquals(returnedGenres.length, 2);
 });
+
+Deno.test('Movie - create with undefined genres - throws EmptyGenresException', () => {
+    const externalMovieId = '550e8400-e29b-41d4-a716-446655440014';
+    const title = MovieTitle.create('Test');
+    const duration = MovieDuration.create(90);
+    const ageRating = AgeRating.create(12);
+    const posterUrl = PosterUrl.create('https://example.com/test.jpg');
+
+    // Pass undefined at runtime to trigger the null/undefined branch
+    const undefinedGenres: any = undefined;
+
+    assertThrows(
+        () => Movie.create(externalMovieId, title, duration, undefinedGenres, ageRating, posterUrl),
+        EmptyGenresException,
+    );
+});
+
+Deno.test('Movie - create with empty externalMovieId - throws Error', () => {
+    const externalMovieId = '   ';
+    const title = MovieTitle.create('Test Empty ID');
+    const duration = MovieDuration.create(90);
+    const genres = [Genre.create('Drama')];
+    const ageRating = AgeRating.create(12);
+    const posterUrl = PosterUrl.create('https://example.com/test.jpg');
+
+    assertThrows(
+        () => Movie.create(externalMovieId, title, duration, genres, ageRating, posterUrl),
+        Error,
+    );
+});
