@@ -1,26 +1,32 @@
 terraform {
-  required_version = "1.14.7" 
+  required_version = "1.14.7"
   required_providers {
+    #  resources beheerd via Azure Resource Manager in een subscription/resource group — bv. VM's, Storage Accounts, Virtual Networks, App Services.
     azurerm = {
       source  = "hashicorp/azurerm"
       version = "4.61.0"
     }
+    # om CloudAMQP resources te beheren
     cloudamqp = {
       source  = "cloudamqp/cloudamqp"
       version = "~> 1.42"
     }
+    # om GitHub resources zoals repos en workflows te beheren
     github = {
       source  = "integrations/github"
       version = "~> 6.0"
     }
+    # voor willekeurige of unieke waarden
     random = {
       source  = "hashicorp/random"
       version = "~> 3.6"
     }
+    #  om Azure AD resources / Service Principals te beheren
     azuread = {
       source  = "hashicorp/azuread"
       version = "~> 2.50"
     }
+    # voor resources die met timing of vertraging werken
     time = {
       source  = "hashicorp/time"
       version = "~> 0.12"
@@ -28,12 +34,14 @@ terraform {
   }
 }
 
+# configuratie (creds) waarmee terraform de providers echt gebruikt
+
 provider "azurerm" {
   subscription_id = var.howestprime_subscription_id
   tenant_id       = var.howestprime_tenant_id
   client_id       = var.service_principal_terraform_client_id
   client_secret   = var.service_principal_terraform_secret
-  
+
   resource_providers_to_register = ["Microsoft.App"]
 
   features {
