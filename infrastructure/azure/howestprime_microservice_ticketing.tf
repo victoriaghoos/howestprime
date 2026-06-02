@@ -1,3 +1,6 @@
+# Microservice Ticketing: beheert Cosmos DB for MongoDB en CI/CD configuratie.
+# Leest connectiedata uit de connection string en stuurt secrets/variabelen door naar GitHub.
+
 # 1. Cosmos DB Account
 resource "azurerm_cosmosdb_account" "ticketing" {
   name                = var.resource_names["azurerm_cosmosdb_account_ticketing"]

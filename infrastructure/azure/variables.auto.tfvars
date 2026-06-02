@@ -1,3 +1,6 @@
+# Invulling van niet-gevoelige variabelen met concrete projectwaarden.
+# Bevat o.a. locatie, resource_names en toegelaten IP-ranges.
+
 location = "francecentral"
 
 resource_names = {

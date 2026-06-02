@@ -1,3 +1,6 @@
+# Front-end backoffice: maakt App Service Plan + Linux Web App voor de Blazor backoffice.
+# Zet bijkomende GitHub Actions variabelen en secrets voor build/deploy.
+
 # 1. Service Plan (Hosting)
 resource "azurerm_service_plan" "backoffice" {
   name                = var.resource_names["azurerm_service_plan_backoffice"]

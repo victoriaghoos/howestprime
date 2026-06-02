@@ -1,3 +1,6 @@
+# Gedeelde wide-resource: LavinMQ message broker via CloudAMQP.
+# Haalt credentials op en bewaart het broker-wachtwoord veilig in Azure Key Vault.
+
 # 1. De Message Broker instantie
 resource "cloudamqp_instance" "howestprime" {
   name     = var.resource_names["cloudamqp_instance_howestprime"]

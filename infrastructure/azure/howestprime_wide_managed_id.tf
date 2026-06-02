@@ -1,3 +1,6 @@
+# Gedeelde wide-resource: user-assigned managed identity voor veilige toegang tot Key Vault secrets.
+# Microservices kunnen deze identity aannemen zonder eigen credentials te beheren.
+
 # De Managed Identity (de identiteit die de microservices gaan aannemen)
 resource "azurerm_user_assigned_identity" "keyvaultreader" {
   name                = var.resource_names["azurerm_user_assigned_identity_keyvaultreader"]

@@ -1,3 +1,6 @@
+# Gedeelde wide-resource: Azure Key Vault voor centrale en veilige secretopslag.
+# Gebruikt RBAC-auth en voorziet Terraform van beheertoegang voor secretbeheer.
+
 # De Key Vault resource
 resource "azurerm_key_vault" "howestprime" {
   name                        = var.resource_names["azurerm_key_vault_howestprime"]

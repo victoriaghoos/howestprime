@@ -1,3 +1,6 @@
+# Microservice Movies: beheert PostgreSQL server/database, secrets en CI/CD variabelen.
+# Genereert wachtwoord via random provider en slaat gevoelige waarden op in Key Vault.
+
 # 1. Genereer een random wachtwoord
 resource "random_password" "movies_db_password" {
   length           = 16

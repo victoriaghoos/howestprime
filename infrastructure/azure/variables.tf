@@ -1,3 +1,6 @@
+# Declaratiebestand voor alle variabelen en hun datatype.
+# Gevoelige variabelen staan met sensitive = true zodat waarden niet zichtbaar zijn in output.
+
 # --- Basis Azure authenticatie ---
 variable "howestprime_subscription_id" { 
   type = string 
