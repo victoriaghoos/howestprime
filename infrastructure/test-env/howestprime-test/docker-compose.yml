@@ -1,3 +1,12 @@
+## - Simuleert de productie-omgeving zo nauw mogelijk voor integratietests.
+## - Start alle services: LavinMQ broker, 2 databases, 2 microservices en de
+##   client web-app.
+## - Zorgt voor juiste opstartvolgorde via `depends_on` + `condition: service_healthy`.
+
+## - Creëert het afgezonderde `howestprime-test` netwerk zodat containers
+##   via interne DNS-namen met elkaar kunnen communiceren.
+## - Beheert data persistentie via named volumes (`movies-data`, `ticketing-data`).
+
 networks:
   howestprime-test:
     ipam:
@@ -62,6 +71,11 @@ services:
       - ticketing-data:/data/db
     networks:
       - howestprime-test
+    # Replica Set forcing: Voor MongoDB bevat dit bestand een complex
+    # bash-script dat de container forceert om lokaal als een "Replica Set"
+    # te draaien, wat cruciaal is om in Ticketing met transacties te kunnen werken.
+    # om de illusie van een cluster te creëren zodat transacties lokaal werken
+    # PostGreSQL heeft dit niet nodig: als je de container opstart, werken transacties onmiddellijk zonder dat je daar speciale scripts voor nodig hebt.
     command: >
       bash -c "
         mongod --port 5000 --replSet rs0 --bind_ip_all &
