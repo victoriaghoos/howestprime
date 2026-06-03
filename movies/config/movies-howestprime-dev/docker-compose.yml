@@ -1,29 +1,37 @@
+# Docker Compose voor development (movies-howestprime-dev)
+# - Networks: geïsoleerd netwerk voor alle services
+# - Volumes: persistente opslag voor de database
+# - Services: database en message broker
+# poorten zijn in `host:container` formaat
+
 networks:
   movies-howestprime-dev:
     name: movies-howestprime-dev
     ipam:
       config:
-        - subnet: 10.13.0.0/16
+        - subnet: 10.13.0.0/16  # Subnet voor het compose-netwerk
 
 volumes:
-  movies-db-data:
+  movies-db-data:  # Volume voor persistente Postgres-data
 
 services:
+  # Postgres database service
   movies-db.howestprime.dev:
     image: postgres:16
     env_file:
-      - .movies-db.howestprime.dev.env
+      - .movies-db.howestprime.dev.env  # Omgevingsvariabelen (credentials/config)
     volumes:
-      - movies-db-data:/var/lib/postgresql/data
+      - movies-db-data:/var/lib/postgresql/data  # Persistente data directory in de container
     networks:
       - movies-howestprime-dev
     ports:
-      - "40021:5000"
+      - "40021:5000"  # Hostpoort 40021 naar containerpoort 5000 (host:container)
 
+  # Message broker service (Lavinder/RabbitMQ compatible)
   messagebroker.howestprime.dev:
     image: cloudamqp/lavinmq
     networks:
       - movies-howestprime-dev
     ports:
-      - "40000:5672"  
-      - "40001:15672" 
+      - "40000:5672"  # AMQP poort (host:container)
+      - "40001:15672"  # Management UI poort (host:container)
