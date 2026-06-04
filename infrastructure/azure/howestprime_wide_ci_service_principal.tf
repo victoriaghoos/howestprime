@@ -1,7 +1,5 @@
 # Gedeelde wide-resource: CI/CD Service Principal voor GitHub Actions.
 # Bevat secretrotatie (180 dagen) en kent enkel AcrPush + Contributor toe via RBAC.
-
-# CI/CD Service Principal voor GitHub Actions
 # wordt door pipelines gebruikt om images te pushen en deployments uit te voeren.
 
 # 1. Applicatie-registratie in Entra ID voor GitHub Actions
