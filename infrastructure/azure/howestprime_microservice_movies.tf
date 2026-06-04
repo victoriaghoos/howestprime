@@ -23,6 +23,8 @@ resource "azurerm_key_vault_secret" "movies_db_password" {
 }
 
 # 3. De PostgreSQL server
+// De `azurerm_postgresql_flexible_server` maakt de PostgreSQL-engine (compute, versie, opslag).
+// De database wordt aangemaakt met `azurerm_postgresql_flexible_server_database` zodat je meerdere databases of specifieke DB-instellingen binnen dezelfde server kunt beheren.
 resource "azurerm_postgresql_flexible_server" "movies" {
   name                   = var.resource_names["azurerm_postgresql_flexible_server_movies"]
   resource_group_name    = azurerm_resource_group.howestprime.name
@@ -44,6 +46,8 @@ resource "azurerm_postgresql_flexible_server" "movies" {
 }
 
 # 4. De database zelf in die server
+// De `azurerm_postgresql_flexible_server_database` creëert de logische
+// database 'movies' binnen de eerder aangemaakte server.
 resource "azurerm_postgresql_flexible_server_database" "movies" {
   name      = "movies"
   server_id = azurerm_postgresql_flexible_server.movies.id
