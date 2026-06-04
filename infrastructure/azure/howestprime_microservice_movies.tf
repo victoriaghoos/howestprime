@@ -9,6 +9,7 @@ resource "random_password" "movies_db_password" {
 }
 
 # 2. Sla dit wachtwoord op in de Key Vault
+# via `depends_on` wacht dit secret totdat de Terraform Service Principal de Key Vault Administrator-rol (`terraform_kv_admin`) heeft gekregen.
 resource "azurerm_key_vault_secret" "movies_db_password" {
   name         = "movies-db-password"
   value        = random_password.movies_db_password.result

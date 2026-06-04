@@ -36,6 +36,7 @@ resource "azurerm_cosmosdb_mongo_database" "ticketing" {
 locals {
   howestprime_repo_ticketing = "st-microservice-ticketing-victoriamarinus"
 
+  # Azure genereert het Cosmos DB-wachtwoord; hier halen we het uit de connection string.
   mongo_pwd = regex("mongodb://[^:]+:([^@]+)@", azurerm_cosmosdb_account.ticketing.primary_mongodb_connection_string)[0]
   mongo_host     = regex("mongodb://[^:]+:[^@]+@([^:]+):", 
     azurerm_cosmosdb_account.ticketing.primary_mongodb_connection_string)[0]
@@ -48,6 +49,7 @@ locals {
   ticketing_messagebroker_password_uri = regex("(https://[^/]+/secrets/[^/]+)", 
     azurerm_key_vault_secret.messagebroker_password.id)[0]
 
+  # GitHub Actions secrets voor de CI/CD Service Principal van Ticketing.
   howestprime-ticketing-gh-action-variables = {
     howestprime_wide_messagebroker_login = {
       variable_name = "howestprime_wide_p_messagebroker_login"
@@ -148,6 +150,8 @@ locals {
 }
 
 # 3. Wachtwoord in Key Vault
+# Opmerking: via `depends_on` zorgen we dat Terraform wacht tot de
+# `terraform_kv_admin` rol is toegewezen voordat het secret wordt weggeschreven.
 resource "azurerm_key_vault_secret" "ticketing_db_password" {
   name         = "ticketing-db-password"
   value        = local.mongo_pwd

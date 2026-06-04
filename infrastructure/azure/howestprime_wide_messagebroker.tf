@@ -14,6 +14,7 @@ data "cloudamqp_credentials" "local-admin" {
 }
 
 # 3. wachtwoord opslaan in Key Vault
+# wacht met schrijven van dit secret totdat Terraform de Key Vault admin-rol heeft toegewezen (zie `terraform_kv_admin`).
 resource "azurerm_key_vault_secret" "messagebroker_password" {
   name         = "messagebroker-password"
   value        = data.cloudamqp_credentials.local-admin.password

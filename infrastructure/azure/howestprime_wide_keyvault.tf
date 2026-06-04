@@ -17,6 +17,7 @@ resource "azurerm_key_vault" "howestprime" {
 }
 
 # De rol-toewijzing
+# Deze role_assignment geeft de Terraform Service Principal de Key Vault Administrator-rechten. Secrets resources gebruiken `depends_on` op deze role_assignment om te garanderen dat schrijven naar Key Vault niet faalt.
 resource "azurerm_role_assignment" "terraform_kv_admin" {
   scope                = azurerm_key_vault.howestprime.id
   role_definition_name = "Key Vault Administrator"
