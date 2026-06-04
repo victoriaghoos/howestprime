@@ -1,5 +1,4 @@
-# Hoofdbestand en startpunt van dit Terraform project.
-# Dit bestand configureert de providers (azurerm, cloudamqp, azuread, github, random, time)
+# configureert de providers (azurerm, cloudamqp, azuread, github, random, time)
 # en koppelt ze aan de juiste authenticatie en context (subscription, tenant, tokens).
 
 terraform {

@@ -36,6 +36,7 @@ resource "azurerm_postgresql_flexible_server" "movies" {
   administrator_password = random_password.movies_db_password.result
 
   # Lifecycle toegevoegd om zone recreation te voorkomen
+  # voorkomt ongewenste downtime of vernietigen van database-server door Terraform bij een update van de infrastructuur
   lifecycle {
     ignore_changes = [zone]
   }
