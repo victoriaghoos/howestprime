@@ -37,8 +37,8 @@ resource "azurerm_linux_web_app" "client_webapp" {
     }
   }
 
-  # WEBSITES_ENABLE_APP_SERVICE_STORAGE = false: Koppel geen permanente Azure Files netwerkschijf aan mijn container
-  
+  # WEBSITES_ENABLE_APP_SERVICE_STORAGE = false: Koppel geen permanente Azure Files netwerkschijf aan mijn container. web-app en microservices zijn stateless (Application Containers) en hoeven zelf geen bestanden permanent op te slaan
+
   app_settings = {
     "DOCKER_REGISTRY_URL" = "https://hcr.technet.howest.be"
     "WEBSITES_ENABLE_APP_SERVICE_STORAGE" = "false"
