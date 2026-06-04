@@ -1,4 +1,4 @@
-## - Simuleert de productie-omgeving zo nauw mogelijk voor integratietests.
+## - Simuleert de productie-omgevingvoor integratietests.
 ## - Start alle services: LavinMQ broker, 2 databases, 2 microservices en de
 ##   client web-app.
 ## - Zorgt voor juiste opstartvolgorde via `depends_on` + `condition: service_healthy`.
@@ -8,7 +8,7 @@
 ## - Beheert data persistentie via named volumes (`movies-data`, `ticketing-data`).
 
 ## Microservices houd je best minimaal en veilig (zonder curl):  service_started in plaats van interne healthcheck-commando’s.
-## Voor infrastructuur zoals PostgreSQL/MongoDB gebruik je wél service_healthy, terwijl in productie (Azure/Kubernetes) de orchestrator zelf healthchecks doet via liveness/readiness probes.
+## Voor infrastructuur zoals PostgreSQL/MongoDB gebruik je wel service_healthy, terwijl in productie (Azure/Kubernetes) de orchestrator zelf healthchecks doet via liveness/readiness probes.
 
 networks:
   howestprime-test:
