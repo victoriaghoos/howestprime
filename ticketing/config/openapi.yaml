@@ -1,0 +1,533 @@
+openapi: 3.0.3
+info:
+    title: Suggestion Service Web API
+    version: 1.0.0
+    description: |
+        HTTP API for creating and querying suggestions.
+
+servers:
+    - url: http://localhost:8000
+      description: Local development server
+
+paths:
+    /api/suggestions:
+        get:
+            tags:
+                - Suggestions
+            summary: List suggestions
+            operationId: listSuggestions
+            responses:
+                '200':
+                    description: Suggestions retrieved
+                    content:
+                        application/json:
+                            schema:
+                                type: array
+                                items:
+                                    $ref: '#/components/schemas/SuggestionResponse'
+                            examples:
+                                suggestions:
+                                    value:
+                                        - id: 8fdd8b8e-8de4-4b9a-8e16-868b72f4f469
+                                          email: jane.doe@example.com
+                                          title: Improve onboarding flow
+                                          description: Add contextual hints for first-time users.
+                                        - id: 7f6a0c4b-c0dd-4f6f-9ff5-7ef69ef9f6f4
+                                          email: john.smith@example.com
+                                          title: Add export feature
+                                          description: Allow exporting reports to CSV and PDF.
+                '500':
+                    $ref: '#/components/responses/InternalServerErrorProblem'
+
+        post:
+            tags:
+                - Suggestions
+            summary: Create suggestion
+            operationId: createSuggestion
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CreateSuggestionRequest'
+                        examples:
+                            createSuggestion:
+                                value:
+                                    email: user@example.com
+                                    title: Improve booking performance
+                                    description: Cache frequently requested movie data to reduce latency.
+            responses:
+                '201':
+                    description: Suggestion created
+                    headers:
+                        Location:
+                            $ref: '#/components/headers/Location'
+                '400':
+                    $ref: '#/components/responses/BadRequestProblem'
+                '500':
+                    $ref: '#/components/responses/InternalServerErrorProblem'
+
+    /api/suggestions/{suggestionId}:
+        get:
+            tags:
+                - Suggestions
+            summary: Get suggestion by id
+            operationId: getSuggestionById
+            parameters:
+                - $ref: '#/components/parameters/SuggestionId'
+            responses:
+                '200':
+                    description: Suggestion found
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/SuggestionResponse'
+                            examples:
+                                suggestion:
+                                    value:
+                                        id: 8fdd8b8e-8de4-4b9a-8e16-868b72f4f469
+                                        email: user@example.com
+                                        title: Improve booking performance
+                                        description: Cache frequently requested movie data to reduce latency.
+                '400':
+                    $ref: '#/components/responses/BadRequestProblem'
+                '404':
+                    $ref: '#/components/responses/NotFoundProblem'
+                '500':
+                    $ref: '#/components/responses/InternalServerErrorProblem'
+
+    /api/orders/{bookingId}:
+        get:
+            tags:
+                - Orders
+            summary: Get order by booking id
+            operationId: getOrderByBookingId
+            parameters:
+                - $ref: '#/components/parameters/BookingId'
+            responses:
+                '200':
+                    description: Order found
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/OrderDataResponse'
+                            examples:
+                                order:
+                                    value:
+                                        orderId: d1b8229d-4605-40f7-bae5-b80b0055b3a1
+                                        bookingId: c679fd8f-67c3-46f6-9755-ee77557f13df
+                                        status: Open
+                                        email: john.doe@example.com
+                                        tickets:
+                                            - ticketId: t-001
+                                              seatNumber: 7
+                                              visitorType: Adult
+                                              price: 14.99
+                                              movieId: 77e3f782-56c5-4f21-9c06-0f1f445f5618
+                                              room: Room 1
+                                              showtime: '2026-05-14T19:30:00Z'
+                '400':
+                    $ref: '#/components/responses/BadRequestProblem'
+                '404':
+                    $ref: '#/components/responses/NotFoundProblem'
+                '500':
+                    $ref: '#/components/responses/InternalServerErrorProblem'
+
+    /api/orders/{orderId}/customer:
+        post:
+            tags:
+                - Orders
+            summary: Associate a customer with an order
+            operationId: createOrderCustomer
+            parameters:
+                - $ref: '#/components/parameters/OrderId'
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CreateOrderCustomerRequest'
+                        examples:
+                            createCustomer:
+                                value:
+                                    salutation: Mr.
+                                    firstName: John
+                                    lastName: Doe
+                                    email: john.doe@example.com
+                                    agreeToTerms: true
+            responses:
+                '201':
+                    description: Customer associated with order
+                    headers:
+                        Location:
+                            $ref: '#/components/headers/Location'
+                '400':
+                    $ref: '#/components/responses/BadRequestProblem'
+                '404':
+                    $ref: '#/components/responses/NotFoundProblem'
+                '500':
+                    $ref: '#/components/responses/InternalServerErrorProblem'
+
+    /api/orders/{orderId}/payments:
+        post:
+            tags:
+                - Payments
+            summary: Pay an order
+            operationId: payOrder
+            parameters:
+                - $ref: '#/components/parameters/OrderId'
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/PayOrderRequest'
+                        examples:
+                            payOrder:
+                                value:
+                                    bookingId: c679fd8f-67c3-46f6-9755-ee77557f13df
+                                    externalId: ext-987654321
+                                    method: Credit Card
+                                    cardNumber: '4111111111111111'
+                                    expiryDate: 12/28
+                                    cvv: '123'
+                                    amount: 29.97
+            responses:
+                '201':
+                    description: Payment created and processed
+                    headers:
+                        Location:
+                            $ref: '#/components/headers/Location'
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/PayOrderResponse'
+                            examples:
+                                paymentCreated:
+                                    value:
+                                        paymentId: 9d5f3b9a-4f5d-4a74-ae2c-8f0f6b6cf4f7
+                '400':
+                    $ref: '#/components/responses/BadRequestProblem'
+                '500':
+                    $ref: '#/components/responses/InternalServerErrorProblem'
+
+components:
+    parameters:
+        SuggestionId:
+            name: suggestionId
+            in: path
+            required: true
+            description: Suggestion identifier
+            schema:
+                $ref: '#/components/schemas/UUID'
+        OrderId:
+            name: orderId
+            in: path
+            required: true
+            description: Order identifier
+            schema:
+                $ref: '#/components/schemas/UUID'
+        BookingId:
+            name: bookingId
+            in: path
+            required: true
+            description: Booking identifier
+            schema:
+                $ref: '#/components/schemas/UUID'
+
+    headers:
+        Location:
+            description: URI of the created resource
+            schema:
+                type: string
+                format: uri-reference
+            example: /api/suggestions/8fdd8b8e-8de4-4b9a-8e16-868b72f4f469
+
+    responses:
+        BadRequestProblem:
+            description: Validation or domain/application error
+            content:
+                application/problem+json:
+                    schema:
+                        $ref: '#/components/schemas/ProblemDetails'
+        NotFoundProblem:
+            description: Resource not found
+            content:
+                application/problem+json:
+                    schema:
+                        $ref: '#/components/schemas/ProblemDetails'
+        InternalServerErrorProblem:
+            description: Unhandled server error
+            content:
+                application/problem+json:
+                    schema:
+                        $ref: '#/components/schemas/ProblemDetails'
+
+    schemas:
+        CreateSuggestionRequest:
+            type: object
+            required:
+                - email
+                - title
+                - description
+            properties:
+                email:
+                    type: string
+                    format: email
+                    maxLength: 254
+                    example: user@example.com
+                title:
+                    type: string
+                    minLength: 3
+                    maxLength: 120
+                    example: Improve booking performance
+                description:
+                    type: string
+                    minLength: 10
+                    maxLength: 2000
+                    example: Cache frequently requested movie data to reduce latency.
+
+        SuggestionResponse:
+            type: object
+            required:
+                - id
+                - email
+                - title
+                - description
+            properties:
+                id:
+                    $ref: '#/components/schemas/UUID'
+                email:
+                    type: string
+                    format: email
+                    maxLength: 254
+                    example: user@example.com
+                title:
+                    type: string
+                    minLength: 3
+                    maxLength: 120
+                    example: Improve booking performance
+                description:
+                    type: string
+                    minLength: 10
+                    maxLength: 2000
+                    example: Cache frequently requested movie data to reduce latency.
+
+        ProblemDetails:
+            type: object
+            required:
+                - type
+                - title
+                - status
+                - detail
+                - instance
+            properties:
+                type:
+                    type: string
+                    format: uri
+                    example: https://tools.ietf.org/html/rfc7231#section-6.5.1
+                title:
+                    type: string
+                    example: Bad Request
+                status:
+                    type: integer
+                    format: int32
+                    minimum: 100
+                    maximum: 599
+                    example: 400
+                detail:
+                    type: string
+                    example: "SuggestionTitle has invalid value: ''."
+                instance:
+                    type: string
+                    format: uri
+                    example: http://localhost:8000/api/suggestions
+
+        UUID:
+            type: string
+            format: uuid
+
+        PayOrderRequest:
+            type: object
+            required:
+                - bookingId
+                - externalId
+                - method
+                - cardNumber
+                - expiryDate
+                - cvv
+                - amount
+            properties:
+                bookingId:
+                    $ref: '#/components/schemas/UUID'
+                externalId: 
+                    type: string
+                    description: The external identifier from the payment provider.
+                    example: 'ext-987654321'
+                method:
+                    type: string
+                    enum:
+                        - Credit Card
+                        - Bank Transfer
+                    example: Credit Card
+                cardNumber:
+                    type: string
+                    minLength: 12
+                    maxLength: 19
+                    example: '4111111111111111'
+                expiryDate:
+                    type: string
+                    example: 12/28
+                cvv:
+                    type: string
+                    minLength: 3
+                    maxLength: 4
+                    example: '123'
+                amount:
+                    type: number
+                    format: double
+                    minimum: 0.01
+                    example: 29.97
+
+        PayOrderResponse:
+            type: object
+            required:
+                - paymentId
+            properties:
+                paymentId:
+                    $ref: '#/components/schemas/UUID'
+            
+        CreateOrderCustomerRequest:
+            type: object
+            required:
+                - salutation
+                - firstName
+                - lastName
+                - email
+                - agreeToTerms
+            properties:
+                salutation:
+                    type: string
+                    enum: 
+                        - Mr.
+                        - Ms.
+                        - Mx.
+                    example: Mr.
+                firstName:
+                    type: string
+                    minLength: 1
+                    maxLength: 100
+                    example: John
+                lastName:
+                    type: string
+                    minLength: 1
+                    maxLength: 100
+                    example: Doe
+                email:
+                    type: string
+                    format: email
+                    maxLength: 254
+                    example: john.doe@example.com
+                agreeToTerms:
+                    type: boolean
+                    example: true
+
+        OrderCustomerResponse:
+            type: object
+            required:
+                - salutation
+                - firstname
+                - lastname
+                - email
+            properties:
+                salutation:
+                    type: string
+                    enum:
+                        - Mr.
+                        - Ms.
+                        - Mx.
+                    example: Mr.
+                firstname:
+                    type: string
+                    minLength: 1
+                    maxLength: 100
+                    example: John
+                lastname:
+                    type: string
+                    minLength: 1
+                    maxLength: 100
+                    example: Doe
+                email:
+                    type: string
+                    format: email
+                    maxLength: 254
+                    example: john.doe@example.com
+
+        OrderTicketResponse:
+            type: object
+            required:
+                - ticketId
+                - seatNumber
+                - visitorType
+                - price
+                - movieId
+                - room
+                - showtime
+            properties:
+                ticketId:
+                    type: string
+                    example: t-001
+                seatNumber:
+                    type: integer
+                    format: int32
+                    minimum: 1
+                    example: 7
+                visitorType:
+                    type: string
+                    example: standard 
+                price:
+                    type: number
+                    format: double
+                    example: 14.99
+                movieId:
+                    $ref: '#/components/schemas/UUID'
+                room:
+                    type: string
+                    example: Room 1
+                showtime:
+                    type: string
+                    format: date-time
+                    example: '2026-05-14T19:30:00Z'
+
+        OrderDataResponse:
+            type: object
+            required:
+                - id 
+                - bookingId
+                - status
+                - price
+                - agreeToTerms
+                - tickets
+            properties:
+                id: 
+                    $ref: '#/components/schemas/UUID'
+                bookingId:
+                    $ref: '#/components/schemas/UUID'
+                status:
+                    type: string
+                    example: open 
+                price:
+                    type: number
+                    format: double
+                    example: 29.97
+                agreeToTerms:
+                    type: boolean
+                    example: true
+                customer:
+                    nullable: true
+                    allOf:
+                        - $ref: '#/components/schemas/OrderCustomerResponse'
+                tickets:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/OrderTicketResponse'

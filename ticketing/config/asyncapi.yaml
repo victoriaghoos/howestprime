@@ -1,0 +1,502 @@
+asyncapi: 3.1.0
+info:
+    title: Howestprime.Ticketing
+    version: 1.0.0
+    description: |
+        This AsyncAPI specification describes the message broker configuration
+        for suggestion create request/response flows in the Howestprime.Ticketing SAAS.
+    x-metadata:
+        BoundedContext: Ticketing
+
+defaultContentType: application/json
+
+servers:
+    messageBroker:
+        host: '{host}'
+        protocol: amqp
+        description: Local AMQP message broker
+        variables:
+            host:
+                default: localhost:5672
+                description: Host and port of the AMQP broker
+        bindings:
+            amqp:
+                virtualHost: /
+
+channels:
+    Howestprime.Movies.Movie.MovieRegistered:
+        address: howestprime.movies.movie.movieregistered
+        title: Receive Movie Registered
+        messages:
+            MovieRegistered:
+                $ref: '#/components/messages/MovieRegistered'
+        bindings:
+            amqp:
+                is: routingKey
+                exchange:
+                    name: howestprime
+                    type: topic
+                    routingKey: howestprime.movies.movie.movieregistered
+
+    Howestprime.Movies.MovieEvent.BookingOpened:
+        address: howestprime.movies.movieevent.bookingopened
+        title: Receive Booking Opened
+        messages:
+            BookingOpened:
+                $ref: '#/components/messages/BookingOpened'
+        bindings:
+            amqp:
+                is: routingKey
+                exchange:
+                    name: howestprime
+                    type: topic
+                    routingKey: howestprime.movies.movieevent.bookingopened
+
+    thirdparty.service.suggestions.sendcreatesuggestion:
+        address: thirdparty.service.suggestions.sendcreatesuggestion
+        title: Send create suggestion
+        messages:
+            SuggestionSendCreateSuggestion:
+                $ref: '#/components/messages/SuggestionSendCreateSuggestion'
+        bindings:
+            amqp:
+                is: routingKey
+                exchange:
+                    name: howestprime
+                    type: topic
+                    routingKey: thirdparty.service.suggestions.sendcreatesuggestion
+
+    howestprime.ticketing.suggestions.created:
+        address: howestprime.ticketing.suggestions.created
+        title: Suggestion created
+        messages:
+            SuggestionCreated:
+                $ref: '#/components/messages/SuggestionCreated'
+        bindings:
+            amqp:
+                is: routingKey
+                exchange:
+                    name: howestprime
+                    type: topic
+                    routingKey: howestprime.ticketing.suggestions.created
+
+    howestprime.ticketing.payment.paymentsuccess:
+        address: howestprime.ticketing.payment.paymentsuccess
+        title: Payment success
+        messages:
+            PaymentSuccess:
+                $ref: '#/components/messages/PaymentSuccess'
+        bindings:
+            amqp:
+                is: routingKey
+                exchange:
+                    name: howestprime
+                    type: topic
+                    routingKey: howestprime.ticketing.payment.paymentsuccess
+
+    howestprime.ticketing.payment.paymentfailed:
+        address: howestprime.ticketing.payment.paymentfailed
+        title: Payment failed
+        messages:
+            PaymentFailed:
+                $ref: '#/components/messages/PaymentFailed'
+        bindings:
+            amqp:
+                is: routingKey
+                exchange:
+                    name: howestprime
+                    type: topic
+                    routingKey: howestprime.ticketing.payment.paymentfailed
+
+    howestprime.ticketing.order.ticketsreleased:
+        address: howestprime.ticketing.order.ticketsreleased
+        title: Tickets released
+        messages:
+            TicketsReleased:
+                $ref: '#/components/messages/TicketsReleased'
+        bindings:
+            amqp:
+                is: routingKey
+                exchange:
+                    name: howestprime
+                    type: topic
+                    routingKey: howestprime.ticketing.order.ticketsreleased
+
+operations:
+    WhenMovieRegisteredSaveMovie:
+        action: receive
+        channel:
+            $ref: '#/channels/Howestprime.Movies.Movie.MovieRegistered'
+        description: |
+            Triggered when the Movies microservice registers a new movie. 
+            Consumes the message and saves the movie snapshot in the Ticketing database.
+        messages:
+            - $ref: '#/channels/Howestprime.Movies.Movie.MovieRegistered/messages/MovieRegistered'
+
+    WhenBookingOpenedCreateOrderFromBooking:
+        action: receive
+        channel:
+            $ref: '#/channels/Howestprime.Movies.MovieEvent.BookingOpened'
+        description: |
+            Triggered when a booking is opened to create a new order.
+        messages:
+            - $ref: '#/channels/Howestprime.Movies.MovieEvent.BookingOpened/messages/BookingOpened'
+
+    WhenSuggestionSendCreateSuggestion:
+        action: receive
+        channel:
+            $ref: '#/channels/thirdparty.service.suggestions.sendcreatesuggestion'
+        description: |
+            Triggered when an external producer requests suggestion creation.
+            Consumes the message and delegates to the CreateSuggestion command use case.
+        messages:
+            - $ref: '#/channels/thirdparty.service.suggestions.sendcreatesuggestion/messages/SuggestionSendCreateSuggestion'
+
+    sendSuggestionCreated:
+        action: send
+        channel:
+            $ref: '#/channels/howestprime.ticketing.suggestions.created'
+        description: |
+            Triggered after a suggestion is created successfully.
+            Publishes the created suggestion payload for downstream consumers.
+        messages:
+            - $ref: '#/channels/howestprime.ticketing.suggestions.created/messages/SuggestionCreated'
+
+    sendPaymentSuccess:
+        action: send
+        channel:
+            $ref: '#/channels/howestprime.ticketing.payment.paymentsuccess'
+        description: |
+            Triggered after a payment succeeds.
+            Publishes the payment success payload for downstream consumers.
+        messages:
+            - $ref: '#/channels/howestprime.ticketing.payment.paymentsuccess/messages/PaymentSuccess'
+
+    sendPaymentFailed:
+        action: send
+        channel:
+            $ref: '#/channels/howestprime.ticketing.payment.paymentfailed'
+        description: |
+            Triggered after a payment fails.
+            Publishes the payment failure payload for downstream consumers.
+        messages:
+            - $ref: '#/channels/howestprime.ticketing.payment.paymentfailed/messages/PaymentFailed'
+
+    sendTicketsReleased:
+        action: send
+        channel:
+            $ref: '#/channels/howestprime.ticketing.order.ticketsreleased'
+        description: |
+            Triggered after tickets are released for an order.
+            Publishes the tickets released payload for downstream consumers.
+        messages:
+            - $ref: '#/channels/howestprime.ticketing.order.ticketsreleased/messages/TicketsReleased'
+
+components:
+    messages:
+        MovieRegistered:
+            name: MovieRegistered
+            title: Movie Registered Event
+            summary: Event published when a new movie is registered.
+            payload:
+                type: object
+                additionalProperties: false
+                required:
+                    - movieId
+                    - title
+                    - releaseYear      
+                    - duration
+                    - genres
+                    - actors           
+                    - ageRating
+                    - posterUrl
+                properties:
+                    movieId:
+                        type: string
+                        format: uuid
+                    title:
+                        type: string
+                    releaseYear:
+                        type: integer
+                    duration:
+                        type: integer
+                    genres:
+                        type: string  
+                    actors:
+                        type: string  
+                    ageRating:
+                        type: integer
+                    posterUrl:
+                        type: string
+
+        BookingOpened:
+            name: BookingOpened
+            title: Booking Opened
+            summary: A booking was opened in the movies microservice.
+            payload:
+                type: object
+                additionalProperties: false
+                required:
+                    - bookingId
+                    - movieId
+                    - room
+                    - showtime
+                    - standardVisitors
+                    - discountedVisitors
+                    - seatNumbers
+                properties:
+                    bookingId:
+                        type: string
+                        format: uuid
+                    movieId:
+                        type: string
+                        format: uuid
+                    room:
+                        type: string
+                    showtime:
+                        type: string
+                        format: date-time
+                    standardVisitors:
+                        type: integer
+                    discountedVisitors:
+                        type: integer
+                    seatNumbers:
+                        type: array
+                        items:
+                            type: integer
+
+        SuggestionSendCreateSuggestion:
+            name: SuggestionSendCreateSuggestion
+            title: Suggestion create request
+            summary: Request message to create a suggestion.
+            payload:
+                $ref: '#/components/schemas/SuggestionSendCreateSuggestionPayload'
+
+        SuggestionCreated:
+            name: SuggestionCreated
+            title: Suggestion created
+            summary: Event message emitted after a suggestion is created.
+            payload:
+                $ref: '#/components/schemas/SuggestionCreatedPayload'
+
+        PaymentSuccess:
+            name: PaymentSuccess
+            title: Payment success
+            summary: Event message emitted after a payment succeeds.
+            payload:
+                $ref: '#/components/schemas/PaymentSuccessPayload'
+
+        PaymentFailed:
+            name: PaymentFailed
+            title: Payment failed
+            summary: Event message emitted after a payment fails.
+            payload:
+                $ref: '#/components/schemas/PaymentFailedPayload'
+
+        TicketsReleased:
+            name: TicketsReleased
+            title: Tickets released
+            summary: Event message emitted after tickets are released for an order.
+            payload:
+                $ref: '#/components/schemas/TicketsReleasedPayload'
+
+    schemas:
+        SuggestionSendCreateSuggestionPayload:
+            type: object
+            required:
+                - email
+                - title
+                - description
+            properties:
+                email:
+                    type: string
+                    format: email
+                    maxLength: 254
+                    description: Email address of the suggestion author.
+                    example: user@example.com
+                title:
+                    type: string
+                    minLength: 3
+                    maxLength: 120
+                    description: Short title of the suggestion.
+                    example: Improve booking performance
+                description:
+                    type: string
+                    minLength: 10
+                    maxLength: 2000
+                    description: Detailed suggestion text.
+                    example: Cache frequently requested movie data to reduce latency.
+
+        SuggestionCreatedPayload:
+            type: object
+            required:
+                - suggestionId
+                - email
+                - title
+                - description
+                - occurredOn
+            properties:
+                suggestionId:
+                    type: string
+                    format: uuid
+                    description: Identifier of the created suggestion.
+                    example: 8fdd8b8e-8de4-4b9a-8e16-868b72f4f469
+                email:
+                    type: string
+                    format: email
+                    maxLength: 254
+                    description: Email address of the suggestion author.
+                    example: user@example.com
+                title:
+                    type: string
+                    minLength: 3
+                    maxLength: 120
+                    description: Short title of the suggestion.
+                    example: Improve booking performance
+                description:
+                    type: string
+                    minLength: 10
+                    maxLength: 2000
+                    description: Detailed suggestion text.
+                    example: Cache frequently requested movie data to reduce latency.
+                occurredOn:
+                    type: string
+                    format: date-time
+                    description: UTC timestamp when the event occurred.
+                    example: '2026-03-24T10:15:30.000Z'
+
+        PaymentSuccessPayload:
+            type: object
+            additionalProperties: false
+            required:
+                - paymentId
+                - orderId
+                - bookingId
+            properties:
+                paymentId:
+                    type: string
+                    format: uuid
+                    description: Identifier of the processed payment.
+                    example: 9d5f3b9a-4f5d-4a74-ae2c-8f0f6b6cf4f7
+                orderId:
+                    type: string
+                    format: uuid
+                    description: Identifier of the related order.
+                    example: d1b8229d-4605-40f7-bae5-b80b0055b3a1
+                bookingId:
+                    type: string
+                    format: uuid
+                    description: Identifier of the related booking.
+                    example: c679fd8f-67c3-46f6-9755-ee77557f13df
+
+        PaymentFailedPayload:
+            type: object
+            additionalProperties: false
+            required:
+                - paymentId
+                - orderId
+                - bookingId
+                - reason
+            properties:
+                paymentId:
+                    type: string
+                    format: uuid
+                    description: Identifier of the processed payment.
+                    example: 9d5f3b9a-4f5d-4a74-ae2c-8f0f6b6cf4f7
+                orderId:
+                    type: string
+                    format: uuid
+                    description: Identifier of the related order.
+                    example: d1b8229d-4605-40f7-bae5-b80b0055b3a1
+                bookingId:
+                    type: string
+                    format: uuid
+                    description: Identifier of the related booking.
+                    example: c679fd8f-67c3-46f6-9755-ee77557f13df
+                reason:
+                    type: string
+                    description: Why the payment failed.
+                    example: Payment gateway declined the transaction.
+
+        TicketsReleasedPayload:
+            type: object
+            additionalProperties: false
+            required:
+                - orderId
+                - tickets
+            properties:
+                orderId:
+                    type: string
+                    format: uuid
+                    description: Identifier of the order for which tickets are released.
+                    example: d1b8229d-4605-40f7-bae5-b80b0055b3a1
+                customer:
+                    type: object
+                    additionalProperties: false
+                    nullable: true
+                    description: Optional customer information.
+                    properties:
+                        salutation:
+                            type: string
+                            description: Salutation of the customer (e.g., Mr., Mrs., Ms.).
+                            example: Mr.
+                        firstName:
+                            type: string
+                            description: First name of the customer.
+                            example: John
+                        lastName:
+                            type: string
+                            description: Last name of the customer.
+                            example: Doe
+                        email:
+                            type: string
+                            format: email
+                            description: Email address of the customer.
+                            example: john.doe@example.com
+                tickets:
+                    type: array
+                    minItems: 1
+                    description: Array of released tickets.
+                    items:
+                        type: object
+                        additionalProperties: false
+                        required:
+                            - ticketId
+                            - movieId
+                            - room
+                            - seatNumber
+                            - visitorType
+                            - price
+                            - showtime
+                        properties:
+                            ticketId:
+                                type: string
+                                format: uuid
+                                description: Unique identifier of the ticket.
+                                example: 8fdd8b8e-8de4-4b9a-8e16-868b72f4f469
+                            movieId:
+                                type: string
+                                format: uuid
+                                description: Identifier of the movie for which the ticket was issued.
+                                example: 7abc1234-5678-90ab-cdef-1234567890ab
+                            room:
+                                type: string
+                                description: Movie theater room number or name.
+                                example: Room A
+                            seatNumber:
+                                type: integer
+                                description: Seat number in the room.
+                                example: 15
+                            visitorType:
+                                type: string
+                                description: Type of visitor (e.g., standard, discounted).
+                                example: standard
+                            price:
+                                type: number
+                                description: Price of the ticket in decimal format.
+                                example: 12.50
+                            showtime:
+                                type: string
+                                format: date-time
+                                description: UTC timestamp of the movie showtime.
+                                example: '2026-04-15T19:30:00.000Z'
