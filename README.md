@@ -8,28 +8,75 @@ A cinema ticketing platform built as two event-driven microservices, with its Az
 ## Architecture
 
 ```mermaid
-flowchart LR
-    subgraph Movies["Movies service · C# / .NET"]
-        MAPI[REST API] --> MAPP[Application<br/>use cases]
-        MAPP --> MDOM[Domain]
-        MAPP --> MDB[(PostgreSQL)]
-    end
+flowchart TB
+    client(["Clients"])
 
-    subgraph Ticketing["Ticketing service · TypeScript / Deno"]
-        TAPI[REST API] --> TAPP[Application<br/>use cases]
-        TAPP --> TDOM[Domain]
-        TAPP --> TDB[(MongoDB)]
-    end
+    movies["<b>Movies service</b><br/>C# · .NET<br/>REST API"]
+    ticketing["<b>Ticketing service</b><br/>TypeScript · Deno<br/>REST API"]
 
-    MB{{LavinMQ<br/>message broker}}
+    pg[("PostgreSQL")]
+    mq{{"LavinMQ<br/>message broker"}}
+    cosmos[("MongoDB<br/>Cosmos DB")]
 
-    Movies -- "MovieRegistered<br/>BookingOpened" --> MB
-    MB --> Ticketing
-    Ticketing -- "PaymentSuccess<br/>PaymentFailed" --> MB
-    MB --> Movies
+    client --> movies
+    client --> ticketing
+    movies --> pg
+    movies <-->|events| mq
+    ticketing <-->|events| mq
+    ticketing --> cosmos
+
+    classDef movies fill:#6D28D9,stroke:#C4B5FD,color:#fff,stroke-width:2px
+    classDef ticketing fill:#2563EB,stroke:#BFDBFE,color:#fff,stroke-width:2px
+    classDef data fill:#0F766E,stroke:#99F6E4,color:#fff
+    classDef broker fill:#A855F7,stroke:#E9D5FF,color:#fff,stroke-width:2px
+    classDef neutral fill:#475569,stroke:#CBD5E1,color:#fff
+    class movies movies
+    class ticketing ticketing
+    class pg,cosmos data
+    class mq broker
+    class client neutral
 ```
 
 Both services follow the same **hexagonal architecture**: the domain and application layers do not depend on frameworks or databases. They talk to the outside world through ports (interfaces), and the infrastructure layer provides the adapters: web API, persistence, messaging.
+
+```mermaid
+flowchart LR
+    subgraph driving["Driving adapters"]
+        direction TB
+        api["Web API<br/>controllers"]
+        consumer["Message<br/>consumers"]
+    end
+
+    subgraph core["Application core"]
+        direction TB
+        uc["Use cases"]
+        domain["Domain<br/>entities · rules · events"]
+        ports["Ports<br/>interfaces"]
+        uc --> domain
+        uc --> ports
+    end
+
+    subgraph driven["Driven adapters"]
+        direction TB
+        db["Persistence<br/>EF Core · MongoDB"]
+        pub["Message publisher<br/>LavinMQ"]
+        pay["Payment service"]
+    end
+
+    api --> uc
+    consumer --> uc
+    ports -.->|implemented by| db
+    ports -.->|implemented by| pub
+    ports -.->|implemented by| pay
+
+    classDef core fill:#6D28D9,stroke:#C4B5FD,color:#fff,stroke-width:2px
+    classDef adapter fill:#475569,stroke:#CBD5E1,color:#fff
+    class uc,domain,ports core
+    class api,consumer,db,pub,pay adapter
+    style driving fill:none,stroke:#8b84c9
+    style core fill:none,stroke:#8b84c9
+    style driven fill:none,stroke:#8b84c9
+```
 
 ```
 src/
@@ -46,7 +93,37 @@ src/
 | [`movies/`](movies) | C#, .NET, PostgreSQL | Movie catalog, scheduling movie events in rooms, bookings |
 | [`ticketing/`](ticketing) | TypeScript, Deno, MongoDB | Orders, payments, tickets, movie suggestions |
 
-**Event flow:** registering a movie or opening a booking in *Movies* publishes an event. *Ticketing* turns a booking into an order and handles payment. It then publishes `PaymentSuccess` or `PaymentFailed`, and *Movies* closes the booking accordingly. The message contracts are documented with AsyncAPI (`config/asyncapi.yaml` in each service).
+**Event flow:** the services never call each other directly; they only exchange events through LavinMQ. The message contracts are documented with AsyncAPI (`config/asyncapi.yaml` in each service).
+
+```mermaid
+sequenceDiagram
+    actor C as Client
+    participant M as Movies
+    participant B as LavinMQ
+    participant T as Ticketing
+
+    C->>M: Register movie
+    M-)B: MovieRegistered
+    B-)T: MovieRegistered
+    Note over T: Save local copy of movie
+
+    C->>M: Book movie event
+    M-)B: BookingOpened
+    B-)T: BookingOpened
+    Note over T: Create order from booking
+
+    C->>T: Pay order
+    alt payment succeeds
+        T-)B: PaymentSuccess
+        B-)M: PaymentSuccess
+        Note over M: Close booking
+        Note over T: Mark order as paid,<br/>release tickets
+    else payment fails
+        T-)B: PaymentFailed
+        B-)M: PaymentFailed
+        Note over M: Close booking
+    end
+```
 
 ## Infrastructure (`infrastructure/`)
 
